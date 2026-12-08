@@ -20,14 +20,26 @@ codeunit 73731981 "Fulfillment Sync Run ori"
     var
         SalesShipmentHeader: Record "Sales Shipment Header";
         SyncReport: Report "Shpfy Sync Shipm. to Shopify";
+        Handled: Boolean;
     begin
         SalesShipmentHeader.SetRange("No.", ShipmentNo);
-        SyncReport.SetTableView(SalesShipmentHeader);
-        SyncReport.UseRequestPage(false);
-        SyncReport.RunModal();
+        OnBeforeRunConnector(ShipmentNo, Handled);
+        if not Handled then begin
+            SyncReport.SetTableView(SalesShipmentHeader);
+            SyncReport.UseRequestPage(false);
+            SyncReport.RunModal();
+        end;
         SalesShipmentHeader.Get(ShipmentNo);
         if SalesShipmentHeader."Shpfy Fulfillment Id" <= 0 then
             Error(NoFulfillmentErr, ShipmentNo);
+    end;
+
+    /// <summary>Allows tests to replace the connector with a credential-free stand-in.</summary>
+    /// <param name="SelectedShipmentNo">The selected posted sales shipment.</param>
+    /// <param name="Handled">Set true when the connector is replaced.</param>
+    [IntegrationEvent(false, false)]
+    internal procedure OnBeforeRunConnector(SelectedShipmentNo: Code[20]; var Handled: Boolean)
+    begin
     end;
 
     /// <summary>Sets the posted sales shipment that is synced.</summary>

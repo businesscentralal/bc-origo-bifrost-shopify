@@ -233,3 +233,15 @@ Key rules always in effect:
 | Test Codeunit | 97581 | Shopify Status Fixture ori |
 
 Main and all open PRs (none) checked before allocation.
+
+## Issue 90 test support objects
+
+| Type | ID | Object |
+| --- | --- | --- |
+| Test Codeunit | 97582 | Shopify Success Tests ori |
+| Codeunit | 97583 | Shopify Success Support ori |
+| Test Codeunit | 97584 | Shopify Success Capture ori |
+| Codeunit | 97585 | Shopify Success Stub ori |
+| Report | 97582 | Shopify Import Mock ori |
+
+Main and all open PRs (none) checked before allocation. A manually bound subscriber to ReportManagement.OnAfterSubstituteReport replaces connector report 30104 with a test-only mock report; the same manual subscriber handles the internal Fulfillment Sync Run connector event; no new production message type or credential state. See `test/MOCK-SUCCESS.md`.
