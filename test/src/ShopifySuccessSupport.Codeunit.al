@@ -111,7 +111,8 @@ codeunit 97583 "Shopify Success Support ori"
     begin
         Commit();
         RequestContent.AddText(RequestText);
-        Dispatcher.Execute(MessageType, MessageVersion, '', '', 'application/json', RequestContent, ResponseContent, ResponseContentType);
+        // The fulfillment runner owns a Codeunit.Run transaction; allow normal dispatcher commits.
+        Dispatcher.Execute(MessageType, MessageVersion, '', '', 'application/json', RequestContent, ResponseContent, ResponseContentType, false);
         ResponseContent.GetSubText(ResponseText, 1);
         Response.ReadFrom(ResponseText);
     end;
