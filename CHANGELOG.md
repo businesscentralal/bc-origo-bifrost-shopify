@@ -4,6 +4,8 @@
 
 ### Added
 
+- Test-only deterministic success support for order import and fulfillment sync (#90): real dispatcher and runners, manually bound import-report substitution and internal fulfillment runner seam, bilingual regression coverage, removable screenshot fixture. New test/helper codeunits 97582–97585 and mock report 97582; production contracts are unchanged.
+
 - Reports local Shopify setup to `Help.Apps.Get`: create a shop, then enable at least one shop. Includes bilingual next steps and read-only status checks; Foundation dependency floor 28.0.22.0. New subscriber codeunit 73731957, Dispatcher tests 97580 and removable MCP fixture 97581 (#86).
 
 - `Shopify.Catalog.SyncPrices` (#22): sends prices for selected catalogs with Sync Prices enabled through connector report 30116. Supports catalog, type and Shopify company filters, typed refusals, new skipped-record counts and mock-only tests. Adds codeunits 73732082–73732083, enum extension/value 73732082 (reassigned during the #21 merge to avoid its Catalog.Sync object IDs) and test/helper codeunits 97520–97523.
