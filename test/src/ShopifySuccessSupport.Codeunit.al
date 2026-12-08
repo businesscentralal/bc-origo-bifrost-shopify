@@ -108,11 +108,15 @@ codeunit 97583 "Shopify Success Support ori"
         ResponseContentType: Text[100];
         MessageVersion: Enum "Message Version ori";
         ResponseText: Text;
+        EmptyTaskId: Guid;
+        MessageId: Guid;
+        ResponseTime: Duration;
     begin
         Commit();
         RequestContent.AddText(RequestText);
+        // Execute uses the setup default language; queue explicitly in the requested test language.
         // The fulfillment runner owns a Codeunit.Run transaction; allow normal dispatcher commits.
-        Dispatcher.Execute(MessageType, MessageVersion, '', '', 'application/json', RequestContent, ResponseContent, ResponseContentType, false);
+        Dispatcher.EnqueueAndProcess(MessageType, MessageVersion, '', '', 'application/json', RequestContent, EmptyTaskId, GlobalLanguage(), MessageId, ResponseContent, ResponseContentType, ResponseTime, false);
         ResponseContent.GetSubText(ResponseText, 1);
         Response.ReadFrom(ResponseText);
     end;
