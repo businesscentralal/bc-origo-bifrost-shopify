@@ -34,6 +34,27 @@ codeunit 97582 "Shopify Success Tests ori"
         VerifySuccess(1039);
     end;
 
+    /// <summary>The real runner validates the newly created fulfillment independently of dispatcher error handling.</summary>
+    [Test]
+    procedure Scenario_AC02_RunnerCreatesFulfillment()
+    var
+        SyncRun: Codeunit "Fulfillment Sync Run ori";
+    begin
+        // Story #90, AC02 | Time: no date assumptions | Risk: seam and real positive-ID guard.
+        Support.Seed();
+        Support.ImportOrders();
+        Commit();
+        Clear(ConnectorStub);
+        BindSubscription(ConnectorStub);
+        SyncRun.SetShipmentNo('XMOCK90-S1');
+        if not SyncRun.Run() then
+            Error('Mock fulfillment runner failed: %1', GetLastErrorText());
+        Assert.AreEqual(1, ConnectorStub.GetFulfillmentCalls(), 'The real runner reaches the bound seam.');
+        UnbindSubscription(ConnectorStub);
+        Support.Cleanup();
+        Support.AssertClean();
+    end;
+
     /// <summary>Malformed requests are refused before either connector report runs in both languages.</summary>
     [Test]
     procedure Scenario_AC03_InvalidInputDoesNotRunConnector()
