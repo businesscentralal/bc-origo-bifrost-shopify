@@ -134,9 +134,9 @@ codeunit 97582 "Shopify Success Tests ori"
             Assert.AreEqual('BusinessCentralError', Support.ReadText(Response, 'code'), 'Zero Id is refused by the real runner.');
             Assert.AreEqual('Error', Support.ReadText(Response, 'status'), 'Empty connector result is an error.');
             if LanguageId = 1033 then
-                Assert.IsTrue(Format(Response).Contains('Shopify did not create a fulfillment for shipment XMOCK90-S1.'), 'The real NoFulfillmentErr must reach the dispatcher.')
+                Assert.IsTrue(Support.ReadText(Response, 'error').Contains('Shopify did not create a fulfillment for shipment XMOCK90-S1.'), 'The real NoFulfillmentErr must reach the dispatcher.')
             else
-                Assert.IsTrue(Format(Response).Contains('Shopify bjó ekki til afgreiðslu fyrir vöruafhendingu XMOCK90-S1.'), 'The Icelandic NoFulfillmentErr must reach the dispatcher.');
+                Assert.IsTrue(Support.ReadText(Response, 'error').Contains('Shopify bjó ekki til afgreiðslu fyrir vöruafhendingu XMOCK90-S1.'), 'The Icelandic NoFulfillmentErr must reach the dispatcher.');
             Shipment.SetLoadFields("Shpfy Fulfillment Id");
             Shipment.Get('XMOCK90-S1');
             Assert.AreEqual(0L, Shipment."Shpfy Fulfillment Id", 'No fulfillment stored.');
