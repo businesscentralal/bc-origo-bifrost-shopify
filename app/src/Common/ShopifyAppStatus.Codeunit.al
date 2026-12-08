@@ -9,7 +9,10 @@ codeunit 73731957 "Shopify App Status ori"
     Access = Internal;
 
     [EventSubscriber(ObjectType::Codeunit, Codeunit::"Help Apps Events ori", OnGetAppStatus, '', false, false)]
-    local procedure GetAppStatus(AppId: Guid; Detail: Boolean; var AppStatus: Codeunit "Help App Status ori")
+    local procedure GetAppStatus(
+        AppId: Guid;
+        Detail: Boolean;
+        var AppStatus: Codeunit "Help App Status ori")
     var
         Shop: Record "Shpfy Shop";
         AppInfo: ModuleInfo;
@@ -26,6 +29,7 @@ codeunit 73731957 "Shopify App Status ori"
         if AppId <> AppInfo.Id() then
             exit;
 
+        Shop.ReadIsolation := IsolationLevel::ReadCommitted;
         Shop.SetLoadFields(Enabled);
         HasShop := not Shop.IsEmpty();
         Shop.SetRange(Enabled, true);
