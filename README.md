@@ -138,3 +138,5 @@ site repository and is published at <https://docs.bifrost.origo.is>.
 | `Shopify.Order.ForceSync` | Re-imports one existing order with expectedCount = 1; overwrites local order data, refuses Shopify write paths, and rolls back failed runs. |
 
 `Shopify.Company.Sync` synchronizes one shop’s B2B companies and BC customer links according to its company settings. Call with `{"shopCode":"WEBSHOP"}`; the response echoes import/export settings and local company counts. Full permission is required. The runtime contract supplies Overview, Notes and Examples.
+
+`Help.Apps.Get` reports this app's setup status: create a Shopify shop, then enable it; the check reads local setup without contacting Shopify.

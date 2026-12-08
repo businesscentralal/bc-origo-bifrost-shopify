@@ -180,7 +180,7 @@ Repository: bc-origo-bifrost-shopify
 Default branch: main
 
 ## Dependencies
-- Bifrost Foundation (`7505e808-6e52-4b96-a328-82573391297a`, 28.0.15.807, current Foundation release 28.0.15)
+- Bifrost Foundation (`7505e808-6e52-4b96-a328-82573391297a`, 28.0.22.0, current Foundation release 28.0.22)
 - Shopify Connector (Microsoft, 29.0.0.0; application floor 29.0.0.0)
 
 ## Naming Rules
@@ -223,3 +223,13 @@ Key rules always in effect:
 
 ## Testing Through the MCP Server
 - Keep MCP calls serial - parallel bursts crash the server.
+
+## Issue 86 objects
+
+| Type | ID | Object |
+| --- | --- | --- |
+| Codeunit | 73731957 | Shopify App Status ori |
+| Test Codeunit | 97580 | Shopify App Status Tests ori |
+| Test Codeunit | 97581 | Shopify Status Fixture ori |
+
+Main and all open PRs (none) checked before allocation.
