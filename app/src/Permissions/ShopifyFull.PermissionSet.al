@@ -19,7 +19,7 @@ permissionset 73731952 "SHOPIFY Full ori"
                   codeunit "Catalog Sync Impl ori" = X,
                   codeunit "Catalog Sync Run ori" = X,
                   table "Order Paid Marker ori" = X,
-                  tabledata "Order Paid Marker ori" = RIM,
+                  tabledata "Order Paid Marker ori" = RIMD,
                   codeunit "Order MarkPaid Impl ori" = X,
                   codeunit "Order MarkPaid Run ori" = X,
                   codeunit "Company Sync Impl ori" = X,

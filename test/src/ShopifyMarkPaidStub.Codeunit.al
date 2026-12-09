@@ -10,6 +10,7 @@ codeunit 97531 "Shpfy MarkPaid Stub ori"
     local procedure StandIn(OrderId: BigInteger; ShopCode: Code[20]; var IsHandled: Boolean; var FullyPaid: Boolean)
     var
         OrderHeader: Record "Shpfy Order Header";
+        Capture: Codeunit "Shpfy MarkPaid Capture ori";
     begin
         if not (ShopCode in ['X26ON', 'X26OFF', 'X26MISSING']) then
             exit;
@@ -17,6 +18,7 @@ codeunit 97531 "Shpfy MarkPaid Stub ori"
             Error('Unexpected fixture order; never contact Shopify.');
         if ShopCode <> 'X26ON' then
             Error('A refused fixture reached the connector.');
+        Capture.Entered(OrderId);
         IsHandled := true;
         FullyPaid := true;
         if OrderId in [975300002, 975300003] then begin
@@ -25,8 +27,11 @@ codeunit 97531 "Shpfy MarkPaid Stub ori"
             OrderHeader.Modify();
             Commit(); // Must be ignored by the product runner: prove rollback across connector commits.
             FullyPaid := false;
+            Capture.Completed(OrderId, 'false-after-modify-and-commit');
             if OrderId = 975300003 then
                 Error('Mock connector exception after a local write and explicit commit.');
+            exit;
         end;
+        Capture.Completed(OrderId, 'true');
     end;
 }
