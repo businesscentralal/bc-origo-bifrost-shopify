@@ -21,6 +21,10 @@
 
 - Raised the floor to Business Central 29.0: version, application and platform 29.0.0.0, runtime 18.0, Shopify Connector 29.0.0.0, and the CI artifacts on 29.0 (main and floor projects; Test Current on 29.1). Gunnar 26.11.2026.
 
+### Fixed
+
+- Test-only: `FailedRetrievalLeftAsLastErrorIsReported` (codeunit 97450) checks the Shopify customer-sync connector last-error refusal in explicit languages 1033 and 1039. The stand-in cause is the locked label returned by codeunit 97453 `RetrievalFailedText`. No product object, field or caption change (Refs #95, #93).
+
 ## [28.0.0.0] - Unreleased
 
 ### Added

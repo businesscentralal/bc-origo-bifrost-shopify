@@ -33,4 +33,10 @@ codeunit 97453 "Shpfy Cust Fail Step ori"
     begin
         Failure := NewFailure;
     end;
+
+    /// <summary>Returns the locked stand-in text for a failed retrieval of a Shopify customer.</summary>
+    procedure RetrievalFailedText(): Text
+    begin
+        exit(RetrievalFailedErr);
+    end;
 }

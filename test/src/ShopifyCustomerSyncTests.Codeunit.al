@@ -235,24 +235,55 @@ codeunit 97450 "Shpfy Cust Sync Test ori"
     /// <summary>
     /// The stand-in connector updates customer 1, then the retrieval of the existing customer 2 fails before anything is
     /// written, and it is the last customer, so only the connector's last error is left. The answer is BusinessCentralError
-    /// with that error, not Success.
+    /// with that error, not Success. The same refusal is checked in 1033 and in 1039.
     /// </summary>
     [Test]
     procedure FailedRetrievalLeftAsLastErrorIsReported()
     var
+        FailStep: Codeunit "Shpfy Cust Fail Step ori";
+        Response: JsonObject;
         Message: Text;
+        EnglishMessage: Text;
+        IcelandicMessage: Text;
+        Cause: Text;
     begin
+        Cause := FailStep.RetrievalFailedText();
+
         Initialize();
         SeedImportShop("Shpfy Customer Import Range"::AllCustomers, true, true);
         InsertShopifyCustomer(1600001, InsertCustomer('BIFT16A'));
         InsertShopifyCustomer(1600002, InsertCustomer('BIFT16B'));
         Commit();
         Sleep(50);
-        Message := ExecuteScenarioExpectingError('LASTERROR');
-        Assert.IsTrue(Message.Contains('could not import or update a Shopify customer'), 'The connector error must be reported: ' + Message);
-        Assert.IsTrue(Message.Contains('retrieval of the Shopify customer failed'), 'The connector error text must be included: ' + Message);
+        Response := ExecuteScenarioExpectingErrorInLanguage('LASTERROR', 1033);
+        Message := ReadText(Response, 'error');
+        EnglishMessage := Message;
+        Assert.AreEqual('shopCode', ReadText(Response, 'parameter'), 'Parameter.');
+        Assert.IsTrue(Message.Contains(ShopCodeTok), 'The connector error must name the shop: ' + Message);
+        Assert.IsTrue(Message.Contains(Cause), 'The connector error text must be included: ' + Message);
+        Assert.IsFalse(Message.Contains('1600001'), 'The connector error must not name customer 1600001: ' + Message);
+        Assert.IsFalse(Message.Contains('1600002'), 'The connector error must not name customer 1600002: ' + Message);
         Assert.IsTrue(MarkersRemoved(), 'The call removes its markers.');
         Cleanup();
+
+        Initialize();
+        SeedImportShop("Shpfy Customer Import Range"::AllCustomers, true, true);
+        InsertShopifyCustomer(1600001, InsertCustomer('BIFT16A'));
+        InsertShopifyCustomer(1600002, InsertCustomer('BIFT16B'));
+        Commit();
+        Sleep(50);
+        Response := ExecuteScenarioExpectingErrorInLanguage('LASTERROR', 1039);
+        Message := ReadText(Response, 'error');
+        IcelandicMessage := Message;
+        Assert.AreEqual('shopCode', ReadText(Response, 'parameter'), 'Parameter.');
+        Assert.IsTrue(Message.Contains(ShopCodeTok), 'The connector error must name the shop: ' + Message);
+        Assert.IsTrue(Message.Contains(Cause), 'The connector error text must be included: ' + Message);
+        Assert.IsFalse(Message.Contains('1600001'), 'The connector error must not name customer 1600001: ' + Message);
+        Assert.IsFalse(Message.Contains('1600002'), 'The connector error must not name customer 1600002: ' + Message);
+        Assert.IsTrue(MarkersRemoved(), 'The call removes its markers.');
+        Cleanup();
+
+        Assert.AreNotEqual(EnglishMessage, IcelandicMessage, 'The 1039 answer must be the translated refusal, not the 1033 text');
     end;
 
     local procedure ExecuteScenarioExpectingError(Scenario: Text) Message: Text
@@ -264,6 +295,33 @@ codeunit 97450 "Shpfy Cust Sync Test ori"
         BindSubscription(Stub);
         Response := ExecuteRaw('{"shopCode":"' + ShopCodeTok + '"}');
         UnbindSubscription(Stub);
+        Message := ReadText(Response, 'error');
+        Assert.AreEqual('Error', ReadText(Response, 'status'), 'A failed customer must not answer Success: ' + Message);
+        Assert.AreEqual('BusinessCentralError', ReadText(Response, 'code'), 'Failure code.');
+        Assert.AreEqual('IU', Stub.GetPasses(), 'Import pass first, then the update pass.');
+    end;
+
+    local procedure ExecuteScenarioExpectingErrorInLanguage(Scenario: Text; LanguageId: Integer) Response: JsonObject
+    var
+        Stub: Codeunit "Shpfy Cust Sync Stub ori";
+        Dispatcher: Codeunit "Dispatcher ori";
+        RequestContent: BigText;
+        ResponseContent: BigText;
+        ContentType: Text[100];
+        Version: Enum "Message Version ori";
+        EmptyTaskId: Guid;
+        MessageId: Guid;
+        ResponseTime: Duration;
+        ResponseText: Text;
+        Message: Text;
+    begin
+        Stub.SetScenario(Scenario);
+        BindSubscription(Stub);
+        RequestContent.AddText('{"shopCode":"' + ShopCodeTok + '"}');
+        Dispatcher.EnqueueAndProcess("Message Type ori"::"Shopify.Customer.Sync", Version, '', '', 'application/json', RequestContent, EmptyTaskId, LanguageId, MessageId, ResponseContent, ContentType, ResponseTime);
+        UnbindSubscription(Stub);
+        ResponseContent.GetSubText(ResponseText, 1);
+        Response.ReadFrom(ResponseText);
         Message := ReadText(Response, 'error');
         Assert.AreEqual('Error', ReadText(Response, 'status'), 'A failed customer must not answer Success: ' + Message);
         Assert.AreEqual('BusinessCentralError', ReadText(Response, 'code'), 'Failure code.');
