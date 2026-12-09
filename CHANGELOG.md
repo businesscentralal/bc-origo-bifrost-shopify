@@ -20,6 +20,7 @@
 ### Fixed
 
 - Full role enables Shopify.Order.MarkAsPaid: SHOPIFY Full ori marker grant RIM → RIMD (approved, #93 ruling 7560658286 item 3) (#100)
+- Full role enables Shopify.Fulfillment.Sync: the permission check reads the posted Sales Shipment Header and requires a direct write on Shpfy FulFillment Order Line (granted by Shpfy - Admin), because the connector changes the header only through its indirect grant; help notes name Shpfy - Admin. No permission-set change, no new object IDs (#99)
 
 ### Changed
 
