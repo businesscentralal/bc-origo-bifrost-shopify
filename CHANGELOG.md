@@ -2,6 +2,10 @@
 
 ## [29.0.0.0] - Unreleased
 
+### Fixed
+
+- Test `AutoCreditMemoShopIsRefused` (codeunit 97470) passes an explicit language (1033) for its English call so the suite passes when the Bifrost Setup or company language is Icelandic (#96). No new objects.
+
 ### Added
 
 - Test-only deterministic success support for order import and fulfillment sync (#90): real dispatcher and runners, manually bound import-report substitution and internal fulfillment runner seam, bilingual regression coverage, removable screenshot fixture. New test/helper codeunits 97582–97585 and mock report 97582; production contracts are unchanged.
