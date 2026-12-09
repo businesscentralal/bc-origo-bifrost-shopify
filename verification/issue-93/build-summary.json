@@ -1,0 +1,42 @@
+{
+  "candidateSha": "f8107f309c5ecad4ac4c8d515ad7df53f63cd603",
+  "product": {
+    "version": "29.0.0.39",
+    "errors": 0,
+    "warnings": 0,
+    "analyzers": [
+      "CodeCop",
+      "UICop",
+      "AppSourceCop"
+    ],
+    "diagnostics": []
+  },
+  "tests": {
+    "version": "29.0.0.39",
+    "errors": 0,
+    "warnings": 0,
+    "analyzers": [
+      "CodeCop",
+      "UICop",
+      "AppSourceCop"
+    ],
+    "diagnostics": []
+  },
+  "foundation": {
+    "version": "28.0.22.896",
+    "productErrors": 0,
+    "productWarnings": 0,
+    "testErrors": 0,
+    "testWarnings": 0
+  },
+  "localHarness": {
+    "errors": 0,
+    "warnings": 0,
+    "analyzers": [
+      "CodeCop",
+      "UICop"
+    ],
+    "suppressWarnings": [],
+    "shipped": false
+  }
+}

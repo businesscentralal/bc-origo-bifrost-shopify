@@ -1,0 +1,32 @@
+{
+  "restoredApps": [
+    {
+      "name": "Bifrost Foundation",
+      "version": "28.0.23.0",
+      "installed": true,
+      "scope": "tenant"
+    },
+    {
+      "name": "Bifrost Foundation - Tests",
+      "version": "28.0.23.0",
+      "installed": true,
+      "scope": "tenant"
+    }
+  ],
+  "guard": "Blocked",
+  "defaultLanguage": "",
+  "languageFixturesRemaining": 0,
+  "shopsRemaining": 0,
+  "mappingFixturesRemaining": 0,
+  "uiLanguageRestored": "Icelandic (Iceland)",
+  "sessionApprovalChanged": false,
+  "removedPreviouslyUninstalledPackages": [
+    "Bifrost ODBC",
+    "Bifrost ODBC - Tests",
+    "Bifrost Service Management",
+    "Bifrost Subcontracting",
+    "Bifrost Subscription Billing",
+    "Bifrost Subscription Billing - Tests"
+  ],
+  "foundationDisposableTestDataReset": true
+}

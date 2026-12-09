@@ -1,0 +1,14 @@
+{
+  "scope": "evidence PR diff against main; no shipping AL changed",
+  "mode": "diff (vs main)",
+  "checks": {
+    "total": 23,
+    "failed": 0,
+    "passed": 23,
+    "ready": true
+  },
+  "shippingAlFilesChanged": 0,
+  "localHarness": "Separately compiled with CodeCop/UICop: 0 errors, 0 warnings; behavior tested by 97595/97596",
+  "tooling": "Unmodified gateway script staged with the real modernization-transitions config in its expected relative location; the original Linux invocation failed on its absent USERPROFILE fallback.",
+  "releaseGateCleared": false
+}
