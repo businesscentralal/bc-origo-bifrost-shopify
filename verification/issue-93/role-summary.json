@@ -1,0 +1,28 @@
+{
+  "candidateSha": "f8107f309c5ecad4ac4c8d515ad7df53f63cd603",
+  "codeunit": 97596,
+  "passed": 2,
+  "failed": 2,
+  "errors": 0,
+  "skipped": 0,
+  "operationsPerLanguage": 26,
+  "readDeniedPerLanguage": 26,
+  "fullEnabledAndValidatedPerLanguage": 23,
+  "fullUnavailable": [
+    "Shopify.Invoice.Sync",
+    "Shopify.Fulfillment.Sync",
+    "Shopify.Order.MarkAsPaid"
+  ],
+  "failures": [
+    {
+      "name": "FullRoleEnglish",
+      "message": "Assert.AreEqual failed. Expected:&lt;&gt; (Text). Actual:&lt;Shopify.Invoice.Sync: availability does not follow the role; Shopify.Fulfillment.Sync: availability does not follow the role; Shopify.Order.MarkAsPaid: availability does not follow the role; &gt; (Text). Role matrix at 1033.",
+      "classname": "97596 Shopify Gate Role Tests ori"
+    },
+    {
+      "name": "FullRoleIcelandic",
+      "message": "Assert.AreEqual failed. Expected:&lt;&gt; (Text). Actual:&lt;Shopify.Invoice.Sync: availability does not follow the role; Shopify.Fulfillment.Sync: availability does not follow the role; Shopify.Order.MarkAsPaid: availability does not follow the role; &gt; (Text). Role matrix at 1039.",
+      "classname": "97596 Shopify Gate Role Tests ori"
+    }
+  ]
+}

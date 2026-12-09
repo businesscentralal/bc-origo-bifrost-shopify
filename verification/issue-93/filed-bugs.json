@@ -1,0 +1,44 @@
+[
+  {
+    "number": 94,
+    "url": "https://github.com/businesscentralal/bc-origo-bifrost-shopify/issues/94",
+    "title": "29.0.0 release gate: 97440 ConnectorFailureIsRefused fails in LCID 1039",
+    "source": "bug-97440-ConnectorFailureIsRefused.json"
+  },
+  {
+    "number": 95,
+    "url": "https://github.com/businesscentralal/bc-origo-bifrost-shopify/issues/95",
+    "title": "29.0.0 release gate: 97450 FailedRetrievalLeftAsLastErrorIsReported fails in LCID 1039",
+    "source": "bug-97450-FailedRetrievalLeftAsLastErrorIsReported.json"
+  },
+  {
+    "number": 96,
+    "url": "https://github.com/businesscentralal/bc-origo-bifrost-shopify/issues/96",
+    "title": "29.0.0 release gate: 97470 AutoCreditMemoShopIsRefused fails in LCID 1039",
+    "source": "bug-97470-AutoCreditMemoShopIsRefused.json"
+  },
+  {
+    "number": 97,
+    "url": "https://github.com/businesscentralal/bc-origo-bifrost-shopify/issues/97",
+    "title": "29.0.0 release gate: 97527 CustomerWithoutEmailIsFailedByConnector fails in LCID 1039",
+    "source": "bug-97527-CustomerWithoutEmailIsFailedByConnector.json"
+  },
+  {
+    "number": 98,
+    "url": "https://github.com/businesscentralal/bc-origo-bifrost-shopify/issues/98",
+    "title": "29.0.0 release gate: Full role does not enable Shopify.Invoice.Sync in 1033 or 1039",
+    "source": "bug-full-role.json"
+  },
+  {
+    "number": 99,
+    "url": "https://github.com/businesscentralal/bc-origo-bifrost-shopify/issues/99",
+    "title": "29.0.0 release gate: Full role does not enable Shopify.Fulfillment.Sync in 1033 or 1039",
+    "operation": "Shopify.Fulfillment.Sync"
+  },
+  {
+    "number": 100,
+    "url": "https://github.com/businesscentralal/bc-origo-bifrost-shopify/issues/100",
+    "title": "29.0.0 release gate: Full role does not enable Shopify.Order.MarkAsPaid in 1033 or 1039",
+    "operation": "Shopify.Order.MarkAsPaid"
+  }
+]

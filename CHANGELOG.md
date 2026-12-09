@@ -4,6 +4,8 @@
 
 ### Added
 
+- Added the release-gate evidence and an out-of-tree verification harness for #93 (local-only codeunits 97594–97596). The shipped product, test source and message contracts remain unchanged.
+
 - Test-only deterministic success support for order import and fulfillment sync (#90): real dispatcher and runners, manually bound import-report substitution and internal fulfillment runner seam, bilingual regression coverage, removable screenshot fixture. New test/helper codeunits 97582–97585 and mock report 97582; production contracts are unchanged.
 
 - Reports local Shopify setup to `Help.Apps.Get`: create a shop, then enable at least one shop. Includes bilingual next steps and read-only status checks; Foundation dependency floor 28.0.22.0. New subscriber codeunit 73731957, Dispatcher tests 97580 and removable MCP fixture 97581 (#86).

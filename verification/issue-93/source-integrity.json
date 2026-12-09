@@ -1,0 +1,10 @@
+{
+  "candidateSha": "f8107f309c5ecad4ac4c8d515ad7df53f63cd603",
+  "alFiles": 168,
+  "differingFiles": [],
+  "versionOnlyManifestAdjustments": [
+    "app.version=29.0.0.39",
+    "test.version=29.0.0.39",
+    "test Shopify dependency=29.0.0.39"
+  ]
+}

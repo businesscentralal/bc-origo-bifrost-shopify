@@ -1,0 +1,49 @@
+[
+  {
+    "issue": 94,
+    "codeunit": 97440,
+    "tag": "28.0.0",
+    "sourceSha": "44ea3fd8ee5c18efb26154bf2fab44deae76307a",
+    "version": "28.0.0.17",
+    "lcid": 1039,
+    "passed": 0,
+    "failed": 1,
+    "errors": 0,
+    "skipped": 0,
+    "classification": "pre-existing release blocker"
+  },
+  {
+    "issue": 95,
+    "codeunit": 97450,
+    "tag": "28.0.0",
+    "sourceSha": "44ea3fd8ee5c18efb26154bf2fab44deae76307a",
+    "version": "28.0.0.17",
+    "lcid": 1039,
+    "passed": 0,
+    "failed": 1,
+    "errors": 0,
+    "skipped": 0,
+    "classification": "pre-existing release blocker"
+  },
+  {
+    "issue": 96,
+    "codeunit": 97470,
+    "tag": "28.0.0",
+    "sourceSha": "44ea3fd8ee5c18efb26154bf2fab44deae76307a",
+    "version": "28.0.0.17",
+    "lcid": 1039,
+    "passed": 0,
+    "failed": 1,
+    "errors": 0,
+    "skipped": 0,
+    "classification": "pre-existing release blocker"
+  },
+  {
+    "issue": 97,
+    "classification": "test codeunit 97527 not present at tag 28.0.0"
+  },
+  {
+    "issue": 98,
+    "classification": "Shopify.Invoice.Sync not present at tag 28.0.0"
+  }
+]

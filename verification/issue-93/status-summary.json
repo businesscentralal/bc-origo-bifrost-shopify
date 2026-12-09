@@ -1,0 +1,113 @@
+{
+  "candidateSha": "f8107f309c5ecad4ac4c8d515ad7df53f63cd603",
+  "cases": [
+    {
+      "state": "none",
+      "lcid": 1033,
+      "source": "app",
+      "ready": false,
+      "steps": [
+        {
+          "code": "SHOP",
+          "completed": false,
+          "name": "Create a Shopify shop"
+        },
+        {
+          "code": "ENABLE",
+          "completed": false,
+          "name": "Enable a Shopify shop"
+        }
+      ]
+    },
+    {
+      "state": "none",
+      "lcid": 1039,
+      "source": "app",
+      "ready": false,
+      "steps": [
+        {
+          "code": "SHOP",
+          "completed": false,
+          "name": "Stofnaðu Shopify verslun"
+        },
+        {
+          "code": "ENABLE",
+          "completed": false,
+          "name": "Virkjaðu Shopify verslun"
+        }
+      ]
+    },
+    {
+      "state": "disabled",
+      "lcid": 1033,
+      "source": "app",
+      "ready": false,
+      "steps": [
+        {
+          "code": "SHOP",
+          "completed": true,
+          "name": "Create a Shopify shop"
+        },
+        {
+          "code": "ENABLE",
+          "completed": false,
+          "name": "Enable a Shopify shop"
+        }
+      ]
+    },
+    {
+      "state": "disabled",
+      "lcid": 1039,
+      "source": "app",
+      "ready": false,
+      "steps": [
+        {
+          "code": "SHOP",
+          "completed": true,
+          "name": "Stofnaðu Shopify verslun"
+        },
+        {
+          "code": "ENABLE",
+          "completed": false,
+          "name": "Virkjaðu Shopify verslun"
+        }
+      ]
+    },
+    {
+      "state": "enabled",
+      "lcid": 1033,
+      "source": "app",
+      "ready": true,
+      "steps": [
+        {
+          "code": "SHOP",
+          "completed": true,
+          "name": "Create a Shopify shop"
+        },
+        {
+          "code": "ENABLE",
+          "completed": true,
+          "name": "Enable a Shopify shop"
+        }
+      ]
+    },
+    {
+      "state": "enabled",
+      "lcid": 1039,
+      "source": "app",
+      "ready": true,
+      "steps": [
+        {
+          "code": "SHOP",
+          "completed": true,
+          "name": "Stofnaðu Shopify verslun"
+        },
+        {
+          "code": "ENABLE",
+          "completed": true,
+          "name": "Virkjaðu Shopify verslun"
+        }
+      ]
+    }
+  ]
+}

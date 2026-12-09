@@ -1,0 +1,943 @@
+{
+  "candidateSha": "f8107f309c5ecad4ac4c8d515ad7df53f63cd603",
+  "calls": 52,
+  "operations": 26,
+  "results": [
+    {
+      "name": "Shopify.Catalog.Sync",
+      "lcid": 1033,
+      "status": "Success",
+      "description": "Imports company catalogs and market catalogs from one Shopify shop into Business Central.",
+      "chapters": [
+        "target",
+        "parameters",
+        "response",
+        "errors",
+        "effect",
+        "metering",
+        "related",
+        "examples",
+        "overview",
+        "notes"
+      ]
+    },
+    {
+      "name": "Shopify.Catalog.SyncPrices",
+      "lcid": 1033,
+      "status": "Success",
+      "description": "Sends Business Central prices to the price lists of a Shopify shop's catalogs.",
+      "chapters": [
+        "target",
+        "parameters",
+        "response",
+        "errors",
+        "effect",
+        "metering",
+        "related",
+        "examples",
+        "overview",
+        "notes"
+      ]
+    },
+    {
+      "name": "Shopify.Company.Add",
+      "lcid": 1033,
+      "status": "Success",
+      "description": "Creates Shopify companies from selected Business Central customers.",
+      "chapters": [
+        "target",
+        "parameters",
+        "response",
+        "errors",
+        "effect",
+        "metering",
+        "related",
+        "examples",
+        "overview",
+        "notes"
+      ]
+    },
+    {
+      "name": "Shopify.Company.Sync",
+      "lcid": 1033,
+      "status": "Success",
+      "description": "Imports and updates Shopify companies and their Business Central customer links for one shop, as the shop is set up.",
+      "chapters": [
+        "target",
+        "parameters",
+        "response",
+        "errors",
+        "effect",
+        "metering",
+        "related",
+        "examples",
+        "overview",
+        "notes"
+      ]
+    },
+    {
+      "name": "Shopify.Customer.Add",
+      "lcid": 1033,
+      "status": "Success",
+      "description": "Creates Shopify customers from selected Business Central customers and links them to one enabled shop.",
+      "chapters": [
+        "target",
+        "parameters",
+        "response",
+        "errors",
+        "effect",
+        "metering",
+        "related",
+        "examples",
+        "overview",
+        "notes"
+      ]
+    },
+    {
+      "name": "Shopify.Customer.Sync",
+      "lcid": 1033,
+      "status": "Success",
+      "description": "Imports Shopify customers and updates Shopify customers from Business Central for a Shopify shop, as the shop is set up.",
+      "chapters": [
+        "target",
+        "parameters",
+        "response",
+        "errors",
+        "effect",
+        "metering",
+        "related",
+        "examples",
+        "overview",
+        "notes"
+      ]
+    },
+    {
+      "name": "Shopify.Fulfillment.Sync",
+      "lcid": 1033,
+      "status": "Success",
+      "description": "Sends a posted sales shipment of a Shopify order to Shopify as a fulfillment with its tracking information.",
+      "chapters": [
+        "target",
+        "parameters",
+        "response",
+        "errors",
+        "effect",
+        "metering",
+        "related",
+        "examples",
+        "overview",
+        "notes"
+      ]
+    },
+    {
+      "name": "Shopify.Inventory.Sync",
+      "lcid": 1033,
+      "status": "Success",
+      "description": "Sends the Business Central stock levels per location of a shop's products to Shopify.",
+      "chapters": [
+        "target",
+        "parameters",
+        "response",
+        "errors",
+        "effect",
+        "metering",
+        "related",
+        "examples",
+        "overview",
+        "notes"
+      ]
+    },
+    {
+      "name": "Shopify.Invoice.Sync",
+      "lcid": 1033,
+      "status": "Success",
+      "description": "Exports selected posted sales invoices as real completed, fulfilled Shopify orders.",
+      "chapters": [
+        "target",
+        "parameters",
+        "response",
+        "errors",
+        "effect",
+        "metering",
+        "related",
+        "examples",
+        "overview",
+        "notes"
+      ]
+    },
+    {
+      "name": "Shopify.Location.Sync",
+      "lcid": 1033,
+      "status": "Success",
+      "description": "Imports Shopify locations and removes stale locations and their BC location mappings.",
+      "chapters": [
+        "target",
+        "parameters",
+        "response",
+        "errors",
+        "effect",
+        "metering",
+        "related",
+        "examples",
+        "overview",
+        "notes"
+      ]
+    },
+    {
+      "name": "Shopify.Metafield.Sync",
+      "lcid": 1033,
+      "status": "Success",
+      "description": "Loads metafield definitions from Shopify or sends one owner's changed metafield values to Shopify.",
+      "chapters": [
+        "target",
+        "parameters",
+        "response",
+        "errors",
+        "effect",
+        "metering",
+        "related",
+        "examples",
+        "overview",
+        "notes"
+      ]
+    },
+    {
+      "name": "Shopify.Order.Cancel",
+      "lcid": 1033,
+      "status": "Success",
+      "description": "Cancels one Shopify order irreversibly; may refund payment, restock inventory and email the customer.",
+      "chapters": [
+        "target",
+        "parameters",
+        "response",
+        "errors",
+        "effect",
+        "metering",
+        "related",
+        "examples",
+        "overview",
+        "notes"
+      ]
+    },
+    {
+      "name": "Shopify.Order.CreateSalesDocument",
+      "lcid": 1033,
+      "status": "Success",
+      "description": "Creates the Business Central sales order or invoice of an imported Shopify order.",
+      "chapters": [
+        "target",
+        "parameters",
+        "response",
+        "errors",
+        "effect",
+        "metering",
+        "related",
+        "examples",
+        "overview",
+        "notes"
+      ]
+    },
+    {
+      "name": "Shopify.Order.ForceSync",
+      "lcid": 1033,
+      "status": "Success",
+      "description": "Re-imports one Shopify order and overwrites its local header, lines and related data.",
+      "chapters": [
+        "target",
+        "parameters",
+        "response",
+        "errors",
+        "effect",
+        "metering",
+        "related",
+        "examples",
+        "overview",
+        "notes"
+      ]
+    },
+    {
+      "name": "Shopify.Order.Import",
+      "lcid": 1033,
+      "status": "Success",
+      "description": "Fetches new and changed orders from a Shopify shop into Business Central and maps customers and items.",
+      "chapters": [
+        "target",
+        "parameters",
+        "response",
+        "errors",
+        "effect",
+        "metering",
+        "related",
+        "examples",
+        "overview",
+        "notes"
+      ]
+    },
+    {
+      "name": "Shopify.Order.MarkAsPaid",
+      "lcid": 1033,
+      "status": "Success",
+      "description": "Marks one imported Shopify order as paid in Shopify. This write is hard to undo.",
+      "chapters": [
+        "target",
+        "parameters",
+        "response",
+        "errors",
+        "effect",
+        "metering",
+        "related",
+        "examples",
+        "overview",
+        "notes"
+      ]
+    },
+    {
+      "name": "Shopify.Payment.Sync",
+      "lcid": 1033,
+      "status": "Success",
+      "description": "Imports Shopify Payments payouts and payment transactions for one shop.",
+      "chapters": [
+        "target",
+        "parameters",
+        "response",
+        "errors",
+        "effect",
+        "metering",
+        "related",
+        "examples",
+        "overview",
+        "notes"
+      ]
+    },
+    {
+      "name": "Shopify.Payment.SyncDisputes",
+      "lcid": 1033,
+      "status": "Success",
+      "description": "Imports Shopify Payments disputes and refreshes open disputes for one shop.",
+      "chapters": [
+        "target",
+        "parameters",
+        "response",
+        "errors",
+        "effect",
+        "metering",
+        "related",
+        "examples",
+        "overview",
+        "notes"
+      ]
+    },
+    {
+      "name": "Shopify.Product.AddItems",
+      "lcid": 1033,
+      "status": "Success",
+      "description": "Adds selected Business Central items to a Shopify shop as products.",
+      "chapters": [
+        "target",
+        "parameters",
+        "response",
+        "errors",
+        "effect",
+        "metering",
+        "related",
+        "examples",
+        "overview",
+        "notes"
+      ]
+    },
+    {
+      "name": "Shopify.Product.AddItemsAsVariants",
+      "lcid": 1033,
+      "status": "Success",
+      "description": "Adds Business Central items as variants of an existing Shopify product.",
+      "chapters": [
+        "target",
+        "parameters",
+        "response",
+        "errors",
+        "effect",
+        "metering",
+        "related",
+        "examples",
+        "overview",
+        "notes"
+      ]
+    },
+    {
+      "name": "Shopify.Product.CreateItem",
+      "lcid": 1033,
+      "status": "Success",
+      "description": "Creates Business Central items from an imported Shopify product and maps its variants to them.",
+      "chapters": [
+        "target",
+        "parameters",
+        "response",
+        "errors",
+        "effect",
+        "metering",
+        "related",
+        "examples",
+        "overview",
+        "notes"
+      ]
+    },
+    {
+      "name": "Shopify.Product.Sync",
+      "lcid": 1033,
+      "status": "Success",
+      "description": "Imports products from Shopify and exports changed items to Shopify for one shop, as the shop is set up.",
+      "chapters": [
+        "target",
+        "parameters",
+        "response",
+        "errors",
+        "effect",
+        "metering",
+        "related",
+        "examples",
+        "overview",
+        "notes"
+      ]
+    },
+    {
+      "name": "Shopify.Product.SyncImages",
+      "lcid": 1033,
+      "status": "Success",
+      "description": "Syncs the product images of a Shopify shop in the direction its Sync Item Images setting names.",
+      "chapters": [
+        "target",
+        "parameters",
+        "response",
+        "errors",
+        "effect",
+        "metering",
+        "related",
+        "examples",
+        "overview",
+        "notes"
+      ]
+    },
+    {
+      "name": "Shopify.Product.SyncPrices",
+      "lcid": 1033,
+      "status": "Success",
+      "description": "Sends the Business Central sales prices of a Shopify shop's products to Shopify.",
+      "chapters": [
+        "target",
+        "parameters",
+        "response",
+        "errors",
+        "effect",
+        "metering",
+        "related",
+        "examples",
+        "overview",
+        "notes"
+      ]
+    },
+    {
+      "name": "Shopify.Refund.CreateCreditMemo",
+      "lcid": 1033,
+      "status": "Success",
+      "description": "Creates the Business Central credit memo of an imported Shopify refund.",
+      "chapters": [
+        "target",
+        "parameters",
+        "response",
+        "errors",
+        "effect",
+        "metering",
+        "related",
+        "examples",
+        "overview",
+        "notes"
+      ]
+    },
+    {
+      "name": "Shopify.Transaction.SuggestPayments",
+      "lcid": 1033,
+      "status": "Success",
+      "description": "Suggests Shopify payments in a cash receipt journal without posting.",
+      "chapters": [
+        "target",
+        "parameters",
+        "response",
+        "errors",
+        "effect",
+        "metering",
+        "related",
+        "examples",
+        "overview",
+        "notes"
+      ]
+    },
+    {
+      "name": "Shopify.Catalog.Sync",
+      "lcid": 1039,
+      "status": "Success",
+      "description": "Flytur fyrirtækjavörulista og markaðsvörulista úr einni Shopify verslun inn í Business Central.",
+      "chapters": [
+        "target",
+        "parameters",
+        "response",
+        "errors",
+        "effect",
+        "metering",
+        "related",
+        "examples",
+        "overview",
+        "notes"
+      ]
+    },
+    {
+      "name": "Shopify.Catalog.SyncPrices",
+      "lcid": 1039,
+      "status": "Success",
+      "description": "Sendir verð Business Central í verðlista vöruskráa Shopify verslunar.",
+      "chapters": [
+        "target",
+        "parameters",
+        "response",
+        "errors",
+        "effect",
+        "metering",
+        "related",
+        "examples",
+        "overview",
+        "notes"
+      ]
+    },
+    {
+      "name": "Shopify.Company.Add",
+      "lcid": 1039,
+      "status": "Success",
+      "description": "Stofnar Shopify fyrirtæki úr völdum viðskiptavinum í Business Central.",
+      "chapters": [
+        "target",
+        "parameters",
+        "response",
+        "errors",
+        "effect",
+        "metering",
+        "related",
+        "examples",
+        "overview",
+        "notes"
+      ]
+    },
+    {
+      "name": "Shopify.Company.Sync",
+      "lcid": 1039,
+      "status": "Success",
+      "description": "Flytur inn og uppfærir Shopify fyrirtæki og tengingar þeirra við viðskiptamenn í Business Central fyrir eina verslun samkvæmt uppsetningu hennar.",
+      "chapters": [
+        "target",
+        "parameters",
+        "response",
+        "errors",
+        "effect",
+        "metering",
+        "related",
+        "examples",
+        "overview",
+        "notes"
+      ]
+    },
+    {
+      "name": "Shopify.Customer.Add",
+      "lcid": 1039,
+      "status": "Success",
+      "description": "Stofnar Shopify viðskiptamenn úr völdum Business Central viðskiptamönnum og tengir þá við eina virka verslun.",
+      "chapters": [
+        "target",
+        "parameters",
+        "response",
+        "errors",
+        "effect",
+        "metering",
+        "related",
+        "examples",
+        "overview",
+        "notes"
+      ]
+    },
+    {
+      "name": "Shopify.Customer.Sync",
+      "lcid": 1039,
+      "status": "Success",
+      "description": "Flytur inn Shopify viðskiptamenn og uppfærir Shopify viðskiptamenn úr Business Central fyrir Shopify verslun, eins og verslunin er uppsett.",
+      "chapters": [
+        "target",
+        "parameters",
+        "response",
+        "errors",
+        "effect",
+        "metering",
+        "related",
+        "examples",
+        "overview",
+        "notes"
+      ]
+    },
+    {
+      "name": "Shopify.Fulfillment.Sync",
+      "lcid": 1039,
+      "status": "Success",
+      "description": "Sendir bókaða vöruafhendingu Shopify pöntunar til Shopify sem afgreiðslu ásamt rakningarupplýsingum.",
+      "chapters": [
+        "target",
+        "parameters",
+        "response",
+        "errors",
+        "effect",
+        "metering",
+        "related",
+        "examples",
+        "overview",
+        "notes"
+      ]
+    },
+    {
+      "name": "Shopify.Inventory.Sync",
+      "lcid": 1039,
+      "status": "Success",
+      "description": "Sendir birgðastöðu úr Business Central eftir staðsetningum fyrir vörur verslunar til Shopify.",
+      "chapters": [
+        "target",
+        "parameters",
+        "response",
+        "errors",
+        "effect",
+        "metering",
+        "related",
+        "examples",
+        "overview",
+        "notes"
+      ]
+    },
+    {
+      "name": "Shopify.Invoice.Sync",
+      "lcid": 1039,
+      "status": "Success",
+      "description": "Flytur valda bókaða sölureikninga út sem raunverulegar, afgreiddar Shopify pantanir.",
+      "chapters": [
+        "target",
+        "parameters",
+        "response",
+        "errors",
+        "effect",
+        "metering",
+        "related",
+        "examples",
+        "overview",
+        "notes"
+      ]
+    },
+    {
+      "name": "Shopify.Location.Sync",
+      "lcid": 1039,
+      "status": "Success",
+      "description": "Flytur inn Shopify staðsetningar og fjarlægir úreltar staðsetningar og vörpun þeirra í BC.",
+      "chapters": [
+        "target",
+        "parameters",
+        "response",
+        "errors",
+        "effect",
+        "metering",
+        "related",
+        "examples",
+        "overview",
+        "notes"
+      ]
+    },
+    {
+      "name": "Shopify.Metafield.Sync",
+      "lcid": 1039,
+      "status": "Success",
+      "description": "Sækir skilgreiningar viðbótarreita úr Shopify eða sendir breytt gildi viðbótarreita eins eiganda til Shopify.",
+      "chapters": [
+        "target",
+        "parameters",
+        "response",
+        "errors",
+        "effect",
+        "metering",
+        "related",
+        "examples",
+        "overview",
+        "notes"
+      ]
+    },
+    {
+      "name": "Shopify.Order.Cancel",
+      "lcid": 1039,
+      "status": "Success",
+      "description": "Afturkallar eina Shopify pöntun óafturkræft; getur endurgreitt greiðslu, endurheimt birgðir og sent viðskiptavini tölvupóst.",
+      "chapters": [
+        "target",
+        "parameters",
+        "response",
+        "errors",
+        "effect",
+        "metering",
+        "related",
+        "examples",
+        "overview",
+        "notes"
+      ]
+    },
+    {
+      "name": "Shopify.Order.CreateSalesDocument",
+      "lcid": 1039,
+      "status": "Success",
+      "description": "Býr til sölupöntun eða sölureikning í Business Central fyrir innflutta Shopify pöntun.",
+      "chapters": [
+        "target",
+        "parameters",
+        "response",
+        "errors",
+        "effect",
+        "metering",
+        "related",
+        "examples",
+        "overview",
+        "notes"
+      ]
+    },
+    {
+      "name": "Shopify.Order.ForceSync",
+      "lcid": 1039,
+      "status": "Success",
+      "description": "Flytur eina Shopify pöntun inn aftur og yfirskrifar staðbundinn haus, línur og tengd gögn.",
+      "chapters": [
+        "target",
+        "parameters",
+        "response",
+        "errors",
+        "effect",
+        "metering",
+        "related",
+        "examples",
+        "overview",
+        "notes"
+      ]
+    },
+    {
+      "name": "Shopify.Order.Import",
+      "lcid": 1039,
+      "status": "Success",
+      "description": "Sækir nýjar og breyttar pantanir úr Shopify verslun í Business Central og varpar viðskiptavinum og vörum.",
+      "chapters": [
+        "target",
+        "parameters",
+        "response",
+        "errors",
+        "effect",
+        "metering",
+        "related",
+        "examples",
+        "overview",
+        "notes"
+      ]
+    },
+    {
+      "name": "Shopify.Order.MarkAsPaid",
+      "lcid": 1039,
+      "status": "Success",
+      "description": "Merkir eina innflutta Shopify pöntun sem greidda í Shopify. Erfitt er að afturkalla þessi skrif.",
+      "chapters": [
+        "target",
+        "parameters",
+        "response",
+        "errors",
+        "effect",
+        "metering",
+        "related",
+        "examples",
+        "overview",
+        "notes"
+      ]
+    },
+    {
+      "name": "Shopify.Payment.Sync",
+      "lcid": 1039,
+      "status": "Success",
+      "description": "Flytur inn Shopify greiðsluúttektir og greiðslufærslur fyrir eina verslun.",
+      "chapters": [
+        "target",
+        "parameters",
+        "response",
+        "errors",
+        "effect",
+        "metering",
+        "related",
+        "examples",
+        "overview",
+        "notes"
+      ]
+    },
+    {
+      "name": "Shopify.Payment.SyncDisputes",
+      "lcid": 1039,
+      "status": "Success",
+      "description": "Flytur inn Shopify greiðsluágreining og uppfærir opinn ágreining fyrir eina verslun.",
+      "chapters": [
+        "target",
+        "parameters",
+        "response",
+        "errors",
+        "effect",
+        "metering",
+        "related",
+        "examples",
+        "overview",
+        "notes"
+      ]
+    },
+    {
+      "name": "Shopify.Product.AddItems",
+      "lcid": 1039,
+      "status": "Success",
+      "description": "Bætir völdum vörum úr Business Central við Shopify verslun sem vörum.",
+      "chapters": [
+        "target",
+        "parameters",
+        "response",
+        "errors",
+        "effect",
+        "metering",
+        "related",
+        "examples",
+        "overview",
+        "notes"
+      ]
+    },
+    {
+      "name": "Shopify.Product.AddItemsAsVariants",
+      "lcid": 1039,
+      "status": "Success",
+      "description": "Bætir Business Central vörum við sem afbrigðum af fyrirliggjandi Shopify vöru.",
+      "chapters": [
+        "target",
+        "parameters",
+        "response",
+        "errors",
+        "effect",
+        "metering",
+        "related",
+        "examples",
+        "overview",
+        "notes"
+      ]
+    },
+    {
+      "name": "Shopify.Product.CreateItem",
+      "lcid": 1039,
+      "status": "Success",
+      "description": "Býr til vörur í Business Central úr innfluttri Shopify vöru og varpar afbrigðum hennar á þær.",
+      "chapters": [
+        "target",
+        "parameters",
+        "response",
+        "errors",
+        "effect",
+        "metering",
+        "related",
+        "examples",
+        "overview",
+        "notes"
+      ]
+    },
+    {
+      "name": "Shopify.Product.Sync",
+      "lcid": 1039,
+      "status": "Success",
+      "description": "Flytur inn vörur frá Shopify og sendir breyttar vörur til Shopify fyrir eina verslun, eins og verslunin er uppsett.",
+      "chapters": [
+        "target",
+        "parameters",
+        "response",
+        "errors",
+        "effect",
+        "metering",
+        "related",
+        "examples",
+        "overview",
+        "notes"
+      ]
+    },
+    {
+      "name": "Shopify.Product.SyncImages",
+      "lcid": 1039,
+      "status": "Success",
+      "description": "Samstillir vörumyndir Shopify verslunar í þá átt sem stillingin Sync Item Images tilgreinir.",
+      "chapters": [
+        "target",
+        "parameters",
+        "response",
+        "errors",
+        "effect",
+        "metering",
+        "related",
+        "examples",
+        "overview",
+        "notes"
+      ]
+    },
+    {
+      "name": "Shopify.Product.SyncPrices",
+      "lcid": 1039,
+      "status": "Success",
+      "description": "Sendir söluverð Business Central fyrir vörur Shopify verslunar til Shopify.",
+      "chapters": [
+        "target",
+        "parameters",
+        "response",
+        "errors",
+        "effect",
+        "metering",
+        "related",
+        "examples",
+        "overview",
+        "notes"
+      ]
+    },
+    {
+      "name": "Shopify.Refund.CreateCreditMemo",
+      "lcid": 1039,
+      "status": "Success",
+      "description": "Býr til kreditreikning í Business Central fyrir innflutta Shopify endurgreiðslu.",
+      "chapters": [
+        "target",
+        "parameters",
+        "response",
+        "errors",
+        "effect",
+        "metering",
+        "related",
+        "examples",
+        "overview",
+        "notes"
+      ]
+    },
+    {
+      "name": "Shopify.Transaction.SuggestPayments",
+      "lcid": 1039,
+      "status": "Success",
+      "description": "Leggur til Shopify greiðslur í inngreiðslubók án bókunar.",
+      "chapters": [
+        "target",
+        "parameters",
+        "response",
+        "errors",
+        "effect",
+        "metering",
+        "related",
+        "examples",
+        "overview",
+        "notes"
+      ]
+    }
+  ]
+}

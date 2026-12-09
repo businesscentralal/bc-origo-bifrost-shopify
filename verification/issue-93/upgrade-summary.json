@@ -1,0 +1,11 @@
+{
+  "candidateSha": "f8107f309c5ecad4ac4c8d515ad7df53f63cd603",
+  "baseline": "28.0.0.17",
+  "candidate": "29.0.0.39",
+  "foundation": "28.0.22.896",
+  "shopRetained": true,
+  "mappingRetained": true,
+  "ready1033": true,
+  "ready1039": true,
+  "packages": "Own local compiler builds of immutable release/tag source; no CI package published"
+}

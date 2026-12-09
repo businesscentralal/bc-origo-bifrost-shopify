@@ -1,0 +1,22 @@
+{
+  "sha": "f8107f309c5ecad4ac4c8d515ad7df53f63cd603",
+  "rows": [
+    {
+      "project": "app",
+      "application": "29.0.0.0",
+      "platform": "29.0.0.0",
+      "runtime": "18.0",
+      "foundation": "28.0.22.0",
+      "connector": "29.0.0.0"
+    },
+    {
+      "project": "test",
+      "application": "29.0.0.0",
+      "platform": "29.0.0.0",
+      "runtime": "18.0",
+      "foundation": "28.0.22.0",
+      "connector": "29.0.0.0"
+    }
+  ],
+  "passed": true
+}

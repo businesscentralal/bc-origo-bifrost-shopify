@@ -1,0 +1,58 @@
+codeunit,name,isolation,en_executed,en_passed,en_failed,en_errors,en_skipped,is_executed,is_passed,is_failed,is_errors,is_skipped
+97400,Shopify Issue 1 Tests ori,Codeunit,7,7,0,0,0,7,7,0,0,0
+97401,Shopify Refund Tests ori,Codeunit,8,8,0,0,0,8,8,0,0,0
+97402,Shopify Refund MCP Fixture ori,Disabled,2,2,0,0,0,2,2,0,0,0
+97420,Shpfy Prod CreateItem Test ori,Codeunit,9,9,0,0,0,9,9,0,0,0
+97421,Shpfy Product MCP Fixture ori,Disabled,2,2,0,0,0,2,2,0,0,0
+97430,Shpfy Fulfill Sync Tests ori,Codeunit,9,9,0,0,0,9,9,0,0,0
+97431,Shpfy Fulfill MCP Fixture ori,Disabled,2,2,0,0,0,2,2,0,0,0
+97440,Shpfy Prod SyncPrices Test ori,Codeunit,7,7,0,0,0,7,6,1,0,0
+97441,Shpfy Prod SyncPrices MCP ori,Disabled,2,2,0,0,0,2,2,0,0,0
+97450,Shpfy Cust Sync Test ori,Codeunit,14,14,0,0,0,14,13,1,0,0
+97451,Shpfy Customer MCP Fixture ori,Disabled,2,2,0,0,0,2,2,0,0,0
+97460,Shpfy Prod Sync Test ori,Codeunit,8,8,0,0,0,8,8,0,0,0
+97461,Shpfy Prod Sync MCP ori,Disabled,2,2,0,0,0,2,2,0,0,0
+97470,Shopify Order Create Tests ori,Codeunit,11,11,0,0,0,11,10,1,0,0
+97471,Shopify Order MCP Fixture ori,Disabled,2,2,0,0,0,2,2,0,0,0
+97472,Shopify Order Import Tests ori,Codeunit,8,8,0,0,0,8,8,0,0,0
+97473,Shopify OrdImport Fixture ori,Disabled,2,2,0,0,0,2,2,0,0,0
+97480,Shpfy Inventory Sync Tests ori,Codeunit,10,10,0,0,0,10,10,0,0,0
+97481,Shpfy Invent MCP Fixture ori,Disabled,2,2,0,0,0,2,2,0,0,0
+97490,Shpfy Prod AddItems Test ori,Codeunit,10,10,0,0,0,10,10,0,0,0
+97492,Shpfy AddItems MCP ori,Disabled,2,2,0,0,0,2,2,0,0,0
+97500,Shopify Issue 10 Tests ori,Disabled,27,27,0,0,0,27,27,0,0,0
+97502,Shpfy AddVariants MCP ori,Disabled,2,2,0,0,0,2,2,0,0,0
+97503,Shopify Order Cancel Tests ori,Codeunit,16,16,0,0,0,16,16,0,0,0
+97506,Shopify Cancel Fixture ori,Disabled,2,2,0,0,0,2,2,0,0,0
+97507,Shopify Issue 31 Tests ori,Codeunit,32,32,0,0,0,32,32,0,0,0
+97509,Shpfy Invoice MCP ori,Disabled,2,2,0,0,0,2,2,0,0,0
+97510,Shopify Issue 35 Tests ori,Disabled,42,42,0,0,0,42,42,0,0,0
+97512,Shpfy Metafield MCP ori,Disabled,2,2,0,0,0,2,2,0,0,0
+97513,Shopify Company Sync Tests ori,Codeunit,15,15,0,0,0,15,15,0,0,0
+97516,Shopify Company Fixture ori,Disabled,2,2,0,0,0,2,2,0,0,0
+97517,Shopify Disputes Tests ori,Disabled,8,8,0,0,0,8,8,0,0,0
+97519,Shopify Disputes Fixture ori,Disabled,2,2,0,0,0,2,2,0,0,0
+97520,Shopify Issue 22 Tests ori,Codeunit,32,32,0,0,0,32,32,0,0,0
+97522,Shpfy Catalog MCP Fixture ori,Disabled,2,2,0,0,0,2,2,0,0,0
+97524,Shopify ForceSync Tests ori,Disabled,20,20,0,0,0,20,20,0,0,0
+97526,Shopify ForceSync Fixture ori,Disabled,2,2,0,0,0,2,2,0,0,0
+97527,Shpfy Company Add Test ori,Codeunit,11,11,0,0,0,11,10,1,0,0
+97529,Shpfy Company Add MCP ori,Disabled,2,2,0,0,0,2,2,0,0,0
+97530,Shpfy MarkPaid Tests ori,Codeunit,32,32,0,0,0,32,32,0,0,0
+97532,Shpfy MarkPaid Fixture ori,Disabled,2,2,0,0,0,2,2,0,0,0
+97533,Shpfy Catalog Sync Test ori,Codeunit,20,20,0,0,0,20,20,0,0,0
+97535,Shpfy Catalog Fixture ori,Disabled,3,3,0,0,0,3,3,0,0,0
+97540,Shpfy Prod SyncImg Test ori,Codeunit,10,10,0,0,0,10,10,0,0,0
+97542,Shpfy SyncImg MCP ori,Disabled,2,2,0,0,0,2,2,0,0,0
+97550,Shpfy Pay Sync Test ori,Disabled,8,8,0,0,0,8,8,0,0,0
+97552,Shpfy Pay Sync MCP ori,Disabled,2,2,0,0,0,2,2,0,0,0
+97560,Shpfy Suggest Tests ori,Codeunit,30,30,0,0,0,30,30,0,0,0
+97562,Shpfy Suggest Fixture ori,Disabled,2,2,0,0,0,2,2,0,0,0
+97570,Shopify Location Tests ori,Disabled,9,9,0,0,0,9,9,0,0,0
+97572,Shopify Location Fixture ori,Disabled,2,2,0,0,0,2,2,0,0,0
+97580,Shopify App Status Tests ori,Codeunit,4,4,0,0,0,4,4,0,0,0
+97581,Shopify Status Fixture ori,Disabled,3,3,0,0,0,3,3,0,0,0
+97582,Shopify Success Tests ori,Codeunit,6,6,0,0,0,6,6,0,0,0
+97584,Shopify Success Capture ori,Disabled,3,3,0,0,0,3,3,0,0,0
+97590,Shopify Customer Add Tests ori,Disabled,23,23,0,0,0,23,23,0,0,0
+97593,Shopify CustAdd Fixture ori,Disabled,2,2,0,0,0,2,2,0,0,0
