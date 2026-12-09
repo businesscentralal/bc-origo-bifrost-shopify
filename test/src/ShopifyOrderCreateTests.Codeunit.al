@@ -6,6 +6,7 @@ using Microsoft.Sales.Customer;
 using Microsoft.Sales.Document;
 using Origo.Bifrost;
 using System.TestLibraries.Utilities;
+using System.Utilities;
 
 /// <summary>Issue #24 and #59: Shopify.Order.CreateSalesDocument creates a sales order, returns documentStatus, and refuses an Auto Create Credit Memo shop.</summary>
 codeunit 97470 "Shopify Order Create Tests ori"
@@ -178,12 +179,15 @@ codeunit 97470 "Shopify Order Create Tests ori"
         OrderHeader: Record "Shpfy Order Header";
         Response: JsonObject;
         Before: Integer;
+        PreviousLanguage: Integer;
     begin
+        PreviousLanguage := GlobalLanguage();
         Initialize();
         SeedOrder(true);
         SetRefundProcess("Shpfy ReturnRefund ProcessType"::"Auto Create Credit Memo");
         Before := SalesHeader.Count();
-        Response := Execute(950000001);
+        Response := ExecuteInLanguageOmitCommit(950000001, 1033);
+        GlobalLanguage(PreviousLanguage);
         Assert.AreEqual('Error', ReadText(Response, 'status'), 'Auto credit memo shop status.');
         Assert.AreEqual('PreconditionFailed', ReadText(Response, 'code'), 'Auto credit memo shop code.');
         Assert.AreEqual('Shop BIFT24 creates credit memos for refunds automatically.', ReadText(Response, 'error'), 'Auto credit memo shop message.');
@@ -192,8 +196,9 @@ codeunit 97470 "Shopify Order Create Tests ori"
         Assert.IsFalse(OrderHeader.Processed, 'The order stays unprocessed.');
         Assert.IsFalse(OrderHeader."Has Error", 'The order gets no error: the report did not run.');
 
-        // Dispatcher.Execute uses the tenant default language. The orchestrator path takes the language id.
+        // Dispatcher.Execute processes in the Bifrost Setup / company default language, so both calls pass an explicit language id.
         Response := ExecuteInLanguage(950000001, 1039);
+        GlobalLanguage(PreviousLanguage);
         Assert.AreEqual('PreconditionFailed', ReadText(Response, 'code'), 'Auto credit memo shop code in Icelandic.');
         Assert.AreEqual('Verslunin BIFT24 býr sjálfkrafa til kreditreikninga fyrir endurgreiðslur.', ReadText(Response, 'error'), 'Auto credit memo shop message in Icelandic.');
         Assert.AreEqual(Before, SalesHeader.Count(), 'Still no document after the Icelandic call.');
@@ -413,6 +418,27 @@ codeunit 97470 "Shopify Order Create Tests ori"
     local procedure Execute(OrderId: BigInteger): JsonObject
     begin
         exit(ExecuteRaw('{"orderId":' + Format(OrderId, 0, 9) + '}'));
+    end;
+
+    local procedure ExecuteInLanguageOmitCommit(OrderId: BigInteger; LanguageId: Integer) ResponseJson: JsonObject
+    var
+        Dispatcher: Codeunit "Dispatcher ori";
+        ResponseTempBlob: Codeunit "Temp Blob";
+        RequestContent: BigText;
+        ResponseContent: BigText;
+        ResponseStream: InStream;
+        ResponseContentType: Text[100];
+        EmptyTaskId: Guid;
+        MessageId: Guid;
+        ResponseTime: Duration;
+        ResponseText: Text;
+    begin
+        RequestContent.AddText('{"orderId":' + Format(OrderId, 0, 9) + '}');
+        Dispatcher.EnqueueAndProcess("Message Type ori"::"Shopify.Order.CreateSalesDocument", "Message Version ori"::"1.0", '', '', 'application/json', RequestContent, EmptyTaskId, LanguageId, MessageId, ResponseTempBlob, ResponseContentType, ResponseTime, true);
+        ResponseTempBlob.CreateInStream(ResponseStream, TextEncoding::UTF8);
+        ResponseContent.Read(ResponseStream);
+        ResponseContent.GetSubText(ResponseText, 1);
+        ResponseJson.ReadFrom(ResponseText);
     end;
 
     local procedure ExecuteInLanguage(OrderId: BigInteger; LanguageId: Integer) ResponseJson: JsonObject

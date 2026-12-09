@@ -19,6 +19,11 @@
 
 ### Changed
 
+- Tests: 97440 checks the localized missing-URL cause and proves the setup-cause guard with owned VAT fixtures (#94). No new objects.
+- Tests: 97450 verifies the full connector LASTERROR cause in explicit English and Icelandic calls; 97453 exposes its stand-in cause (#95, #93). No new objects.
+- Test `AutoCreditMemoShopIsRefused` (codeunit 97470) passes an explicit language (1033) for its English call so the suite passes when the Bifrost Setup or company language is Icelandic (#96). No new objects.
+- Tests: 97527 no-e-mail cause asserted against the connector's own en-US/is-IS label and logged skip reason (#97). No new objects.
+
 - Raised the floor to Business Central 29.0: version, application and platform 29.0.0.0, runtime 18.0, Shopify Connector 29.0.0.0, and the CI artifacts on 29.0 (main and floor projects; Test Current on 29.1). Gunnar 26.11.2026.
 
 ## [28.0.0.0] - Unreleased

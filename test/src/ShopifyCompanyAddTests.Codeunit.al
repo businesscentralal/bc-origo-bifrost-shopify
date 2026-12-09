@@ -24,6 +24,9 @@ codeunit 97527 "Shpfy Company Add Test ori"
         CustomerBTok: Label 'BIFT19-B', Locked = true;
         CustomerCTok: Label 'BIFT19&C|(1)', Locked = true;
         NoEmailTok: Label 'BIFT19-NOEM', Locked = true;
+        ConnectorNoEmailEnuTok: Label 'Customer (Company) has no e-mail address.', Locked = true;
+        ConnectorNoEmailIslTok: Label 'Viðskiptavinur (fyrirtæki) er ekki með netfang.', Locked = true;
+        UnsupportedTestLanguageErr: Label 'Unsupported connector expectation language: %1.', Locked = true;
 
     /// <summary>Two customers, one with filter characters in the number, each get a company, a main contact and a location.</summary>
     [Test]
@@ -189,7 +192,9 @@ codeunit 97527 "Shpfy Company Add Test ori"
         Assert.AreEqual('1', ReadText(Response, 'created'), 'The customer with an e-mail is created.');
         Assert.AreEqual('1', ReadText(Response, 'failed'), 'The customer without an e-mail failed.');
         Assert.AreEqual('failed', ReadText(ResultEntry(Response, NoEmailTok), 'outcome'), 'No-email outcome.');
-        Assert.IsTrue(StrPos(ReadText(ResultEntry(Response, NoEmailTok), 'message'), 'no e-mail address') > 0, 'Connector skip text: ' + ReadText(ResultEntry(Response, NoEmailTok), 'message'));
+        Assert.AreNotEqual('', SkippedReasonFor(NoEmailTok), 'The connector must log a skip for the no-email customer.');
+        Assert.AreEqual(SkippedReasonFor(NoEmailTok), ReadText(ResultEntry(Response, NoEmailTok), 'message'), 'The response forwards the connector skip text.');
+        Assert.AreEqual(ExpectedNoEmailReason(), ReadText(ResultEntry(Response, NoEmailTok), 'message'), 'The connector cause is missing e-mail in the session language.');
         Assert.AreEqual(0, CompanyCountFor(NoEmailTok), 'No company for the skipped customer.');
         AssertCompanyShape(ShopCodeTok, CustomerATok);
         Cleanup();
@@ -337,6 +342,35 @@ codeunit 97527 "Shpfy Company Add Test ori"
         ShopifyCustomer.DeleteAll();
         if Shop.Get(ShopCode) then
             Shop.Delete(true);
+    end;
+
+    local procedure ExpectedNoEmailReason(): Text
+    begin
+        case GlobalLanguage() of
+            1033:
+                exit(ConnectorNoEmailEnuTok);
+            1039:
+                exit(ConnectorNoEmailIslTok);
+            else
+                Error(UnsupportedTestLanguageErr, GlobalLanguage());
+        end;
+    end;
+
+    local procedure SkippedReasonFor(CustomerNo: Code[20]): Text
+    var
+        Customer: Record Customer;
+        Skipped: RecordRef;
+        RecordIdField: FieldRef;
+        Reason: Text;
+    begin
+        Customer.Get(CustomerNo);
+        Skipped.Open(30159);
+        RecordIdField := Skipped.Field(5);
+        RecordIdField.SetRange(Customer.RecordId);
+        if Skipped.FindLast() then
+            Reason := Skipped.Field(7).Value;
+        Skipped.Close();
+        exit(Reason);
     end;
 
     local procedure DeleteCustomer(CustomerNo: Code[20])
