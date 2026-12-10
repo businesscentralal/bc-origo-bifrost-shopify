@@ -5,6 +5,7 @@ using Microsoft.Finance.GeneralLedger.Setup;
 using Microsoft.Finance.VAT.Setup;
 using Microsoft.Inventory.Item;
 using Microsoft.Inventory.Setup;
+using Microsoft.Sales.Document;
 using Origo.Bifrost;
 using System.TestLibraries.Utilities;
 
@@ -43,6 +44,8 @@ codeunit 97440 "Shpfy Prod SyncPrices Test ori"
     procedure ConnectorFailureIsRefused()
     var
         ShopifyVariant: Record "Shpfy Variant";
+        Shop: Record "Shpfy Shop";
+        ShopRef: RecordRef;
         Response: JsonObject;
         ResponseText: Text;
     begin
@@ -52,8 +55,11 @@ codeunit 97440 "Shpfy Prod SyncPrices Test ori"
         Response := Execute(ShopCodeTok);
         Assert.AreEqual('Error', ReadText(Response, 'status'), 'Connector failure status.');
         Assert.AreEqual('BusinessCentralError', ReadText(Response, 'code'), 'Connector failure code.');
-        Response.WriteTo(ResponseText);
-        Assert.IsTrue(ResponseText.Contains('Shopify Admin URL'), 'The refusal must name the connector cause (missing Shopify Admin URL), not a setup failure: ' + ResponseText);
+        ResponseText := ReadText(Response, 'error');
+        Shop.Get(ShopCodeTok);
+        ShopRef.GetTable(Shop);
+        Assert.IsTrue(ResponseText.Contains(ShopRef.Field(2).Caption()), 'The refusal must name the connector cause (missing Shopify Admin URL), not a setup failure: ' + ResponseText);
+        Assert.IsFalse(HasSetupCause(ResponseText), 'The refusal must not come from localized price calculation setup: ' + ResponseText);
         Assert.IsFalse(ResponseText.Contains('Posting Group'), 'The refusal must not come from price calculation setup: ' + ResponseText);
         ShopifyVariant.Get(940000010);
         Assert.AreEqual(1, ShopifyVariant.Price, 'A refused sync must leave the stored variant price unchanged.');
@@ -132,6 +138,54 @@ codeunit 97440 "Shpfy Prod SyncPrices Test ori"
         Cleanup();
     end;
 
+    /// <summary>The setup-cause guard detects a real missing VAT Posting Setup in the session language.</summary>
+    [Test]
+    procedure Scenario_AC04_MissingVATSetupIsNamedInSessionLanguage()
+    var
+        Item: Record Item;
+        VATProdPostingGroup: Record "VAT Product Posting Group";
+        VATPostingSetup: Record "VAT Posting Setup";
+        Response: JsonObject;
+        ErrorText: Text;
+    begin
+        // Story #94, AC04 | Time: Today and WorkDate ignored | Risk: None
+        Initialize();
+        SeedShop(true);
+        SeedMappedVariant();
+        VATProdPostingGroup.Init();
+        VATProdPostingGroup.Code := 'BIFT9-V';
+        VATProdPostingGroup.Insert();
+        Item.Get('BIFT9-I');
+        Item."VAT Prod. Posting Group" := VATProdPostingGroup.Code;
+        Item.Modify();
+        Commit();
+        Response := Execute(ShopCodeTok);
+        Assert.AreEqual('Error', ReadText(Response, 'status'), 'Missing VAT setup status.');
+        Assert.AreEqual('BusinessCentralError', ReadText(Response, 'code'), 'Missing VAT setup code.');
+        ErrorText := ReadText(Response, 'error');
+        Assert.IsTrue(HasSetupCause(ErrorText), 'The guard must recognize a real setup refusal: ' + ErrorText);
+        Assert.IsTrue(ErrorText.Contains(VATPostingSetup.TableCaption()), 'The refusal must name VAT Posting Setup: ' + ErrorText);
+        Assert.IsTrue(ErrorText.Contains('BIFT9-V'), 'The refusal must name the missing fixture VAT product group: ' + ErrorText);
+        Cleanup();
+    end;
+
+    local procedure HasSetupCause(ErrorText: Text): Boolean
+    var
+        VATPostingSetup: Record "VAT Posting Setup";
+        GeneralPostingSetup: Record "General Posting Setup";
+        Item: Record Item;
+        SalesHeader: Record "Sales Header";
+    begin
+        exit(ErrorText.Contains(VATPostingSetup.TableCaption()) or
+            ErrorText.Contains(VATPostingSetup.FieldCaption("VAT Bus. Posting Group")) or
+            ErrorText.Contains(GeneralPostingSetup.TableCaption()) or
+            ErrorText.Contains(Item.FieldCaption("Gen. Prod. Posting Group")) or
+            ErrorText.Contains(Item.FieldCaption("VAT Prod. Posting Group")) or
+            ErrorText.Contains(Item.FieldCaption("Inventory Posting Group")) or
+            ErrorText.Contains(SalesHeader.FieldCaption("Gen. Bus. Posting Group")) or
+            ErrorText.Contains(SalesHeader.FieldCaption("Customer Posting Group")));
+    end;
+
     local procedure Initialize()
     begin
         Cleanup();
@@ -163,21 +217,22 @@ codeunit 97440 "Shpfy Prod SyncPrices Test ori"
         Item."No." := 'BIFT9-I';
         Item.Insert();
         Item."Unit Price" := 25;
-        if GenProdPostingGroup.FindFirst() then
-            Item."Gen. Prod. Posting Group" := GenProdPostingGroup.Code;
-        // The shop has no VAT Bus. Posting Group, so the price calculation needs a VAT Posting Setup with a blank business group; otherwise it refuses before the connector runs.
-        VATPostingSetup.SetRange("VAT Bus. Posting Group", '');
-        if VATPostingSetup.FindFirst() then
-            Item."VAT Prod. Posting Group" := VATPostingSetup."VAT Prod. Posting Group"
-        else
-            if VATProdPostingGroup.FindFirst() then begin
-                VATPostingSetup.Init();
-                VATPostingSetup."VAT Prod. Posting Group" := VATProdPostingGroup.Code;
-                VATPostingSetup.Insert();
-                Item."VAT Prod. Posting Group" := VATProdPostingGroup.Code;
-            end;
-        if InventoryPostingGroup.FindFirst() then
-            Item."Inventory Posting Group" := InventoryPostingGroup.Code;
+        GenProdPostingGroup.ReadIsolation := IsolationLevel::ReadCommitted;
+        Assert.IsTrue(GenProdPostingGroup.FindFirst(), 'Fixture prerequisite missing: ' + GenProdPostingGroup.TableCaption());
+        Item."Gen. Prod. Posting Group" := GenProdPostingGroup.Code;
+        VATProdPostingGroup.Init();
+        VATProdPostingGroup.Code := 'BIFT9-P';
+        VATProdPostingGroup.Insert();
+        VATPostingSetup.Init();
+        VATPostingSetup."VAT Bus. Posting Group" := '';
+        VATPostingSetup."VAT Prod. Posting Group" := VATProdPostingGroup.Code;
+        VATPostingSetup."VAT Calculation Type" := VATPostingSetup."VAT Calculation Type"::"Normal VAT";
+        VATPostingSetup."VAT %" := 0;
+        VATPostingSetup.Insert();
+        Item."VAT Prod. Posting Group" := VATProdPostingGroup.Code;
+        InventoryPostingGroup.ReadIsolation := IsolationLevel::ReadCommitted;
+        Assert.IsTrue(InventoryPostingGroup.FindFirst(), 'Fixture prerequisite missing: ' + InventoryPostingGroup.TableCaption());
+        Item."Inventory Posting Group" := InventoryPostingGroup.Code;
         Item.Modify();
         ShopifyProduct.Init();
         ShopifyProduct.Id := 940000009;
@@ -196,6 +251,8 @@ codeunit 97440 "Shpfy Prod SyncPrices Test ori"
 
     local procedure Cleanup()
     var
+        VATPostingSetup: Record "VAT Posting Setup";
+        VATProdPostingGroup: Record "VAT Product Posting Group";
         Shop: Record "Shpfy Shop";
         Item: Record Item;
         ShopifyProduct: Record "Shpfy Product";
@@ -207,6 +264,14 @@ codeunit 97440 "Shpfy Prod SyncPrices Test ori"
             ShopifyProduct.Delete();
         if Item.Get('BIFT9-I') then
             Item.Delete();
+        if VATPostingSetup.Get('', 'BIFT9-P') then
+            VATPostingSetup.Delete();
+        if VATPostingSetup.Get('', 'BIFT9-V') then
+            VATPostingSetup.Delete();
+        if VATProdPostingGroup.Get('BIFT9-P') then
+            VATProdPostingGroup.Delete();
+        if VATProdPostingGroup.Get('BIFT9-V') then
+            VATProdPostingGroup.Delete();
         if Shop.Get(ShopCodeTok) then
             Shop.Delete(true);
         Commit();

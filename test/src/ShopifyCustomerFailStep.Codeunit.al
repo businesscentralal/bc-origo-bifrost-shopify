@@ -27,6 +27,13 @@ codeunit 97453 "Shpfy Cust Fail Step ori"
             Error(ContactUpdateFailedErr);
     end;
 
+    /// <summary>Returns the full stand-in retrieval failure cause for response assertions.</summary>
+    /// <returns>The locked retrieval failure text.</returns>
+    procedure RetrievalFailedText(): Text
+    begin
+        exit(RetrievalFailedErr);
+    end;
+
     /// <summary>Sets where the step fails.</summary>
     /// <param name="NewFailure">0 none, 1 before any write, 2 after the customer write.</param>
     procedure SetFailure(NewFailure: Integer)
