@@ -458,23 +458,6 @@ codeunit 97470 "Shopify Order Create Tests ori"
         ResponseJson.ReadFrom(ResponseText);
     end;
 
-    local procedure ExecuteInLanguageOmitCommit(OrderId: BigInteger; LanguageId: Integer) ResponseJson: JsonObject
-    var
-        Dispatcher: Codeunit "Dispatcher ori";
-        ResponseTempBlob: Codeunit "Temp Blob";
-        RequestContent: BigText;
-        ResponseContentType: Text[100];
-        EmptyTaskId: Guid;
-        MessageId: Guid;
-        ResponseTime: Duration;
-        ResponseInStream: InStream;
-    begin
-        RequestContent.AddText('{"orderId":' + Format(OrderId, 0, 9) + '}');
-        Dispatcher.EnqueueAndProcess("Message Type ori"::"Shopify.Order.CreateSalesDocument", "Message Version ori"::"1.0", '', '', 'application/json', RequestContent, EmptyTaskId, LanguageId, MessageId, ResponseTempBlob, ResponseContentType, ResponseTime, true);
-        ResponseTempBlob.CreateInStream(ResponseInStream, TextEncoding::UTF8);
-        ResponseJson.ReadFrom(ResponseInStream);
-    end;
-
     local procedure ExecuteRaw(RequestText: Text) ResponseJson: JsonObject
     var
         Dispatcher: Codeunit "Dispatcher ori";
