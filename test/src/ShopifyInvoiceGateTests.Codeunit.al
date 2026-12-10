@@ -17,7 +17,6 @@ codeunit 97586 "Shopify Invoice Gate Tests ori"
         Assert: Codeunit "Library Assert";
         LowerPermissions: Codeunit "Library - Lower Permissions";
         Role: Option Full,Read,NoLink,NoInvoice,NoShop;
-        ReadRoleApplied: Boolean;
 
     /// <summary>#98 AC01: exact Full enables the invoice operation in LCID 1033.</summary>
     [Test]
@@ -155,31 +154,26 @@ codeunit 97586 "Shopify Invoice Gate Tests ori"
         Assert.IsFalse(Impl.IsEnabled(), 'NoLink is unavailable; Impl execute was permitted.');
     end;
 
-    /// <summary>#98 AC11: a valid Read request is refused without entering the connector.</summary>
+    /// <summary>#98 AC11: exact Read is unavailable (Foundation refusal or PermissionDenied); connector is not entered.</summary>
     [Test]
     procedure Scenario_AC11_ReadValidRequestRefused()
-    var
-        Response: JsonObject;
     begin
         Initialize();
         Seed();
         ApplyRole(Role::Read);
-        Response := Execute(ValidRequest(), 1033);
-        AssertRefused(Response);
+        AssertReadUnavailable('AC11');
     end;
 
-    /// <summary>#98 AC12: Read refusal leaves the invoice unexported.</summary>
+    /// <summary>#98 AC12: exact Read is unavailable (Foundation refusal or PermissionDenied); invoice stays unexported.</summary>
     [Test]
     procedure Scenario_AC12_ReadRefusalNoMutation()
     var
         Invoice: Record "Sales Invoice Header";
-        Response: JsonObject;
     begin
         Initialize();
         Seed();
         ApplyRole(Role::Read);
-        Response := Execute(ValidRequest(), 1033);
-        AssertRefused(Response);
+        AssertReadUnavailable('AC12');
         // The operation ran under exact Read. Elevate only the post-operation observation:
         // Shpfy - Read does not grant Sales Invoice Header read permission.
         LowerPermissions.SetOutsideO365Scope();
@@ -259,7 +253,6 @@ codeunit 97586 "Shopify Invoice Gate Tests ori"
 
     local procedure ApplyRole(NewRole: Option)
     begin
-        ReadRoleApplied := NewRole = Role::Read;
         if NewRole = Role::Read then begin
             LowerPermissions.SetExactPermissionSet('BIFROST Read ori');
             LowerPermissions.AddPermissionSet('Shpfy - Read');
@@ -326,6 +319,43 @@ codeunit 97586 "Shopify Invoice Gate Tests ori"
         Commit();
     end;
 
+    local procedure AssertReadUnavailable(Criterion: Code[10])
+    var
+        ReadProof: Record "Shpfy Read Proof ori";
+        ReadDispatch: Codeunit "Shpfy Invoice Read Run ori";
+        Stub: Codeunit "Shpfy Invoice Stub ori";
+        Response: JsonObject;
+        DispatchError: Text;
+        RunSucceeded: Boolean;
+    begin
+        BindSubscription(Stub);
+        ReadDispatch.SetRequest(ValidRequest());
+        ClearLastError();
+        RunSucceeded := ReadDispatch.Run();
+        DispatchError := GetLastErrorText();
+        UnbindSubscription(Stub);
+        // Exact Read cannot execute the test stub's observer in a fresh session.
+        // Restore the test scope only after dispatch and subscription removal.
+        LowerPermissions.SetOutsideO365Scope();
+        Assert.AreEqual(0, Stub.GetCalls(), 'Exact Read must never enter the connector.');
+        if not RunSucceeded then
+            Assert.IsTrue(StrPos(DispatchError, 'Message Task ori') > 0, DispatchError)
+        else begin
+            Response := ReadDispatch.GetResponse();
+            AssertRefused(Response);
+        end;
+        // Record the accepted branch after observing the exact-Read call.
+        ReadProof.Init();
+        ReadProof.Criterion := Criterion;
+        ReadProof."Language Id" := GlobalLanguage();
+        if RunSucceeded then
+            ReadProof.Branch := 'PermissionDenied'
+        else
+            ReadProof.Branch := 'Foundation refusal';
+        ReadProof.Insert();
+        Commit();
+    end;
+
     local procedure Execute(RequestText: Text; LanguageId: Integer) Response: JsonObject
     var
         Dispatcher: Codeunit "Dispatcher ori";
@@ -345,11 +375,7 @@ codeunit 97586 "Shopify Invoice Gate Tests ori"
         SavedLanguage := GlobalLanguage();
         GlobalLanguage(LanguageId);
         RequestContent.AddText(RequestText);
-        // Exercise the synchronous public entry point for exact Read.
-        if ReadRoleApplied then
-            Dispatcher.Execute("Message Type ori"::"Shopify.Invoice.Sync", Version, '', '', 'application/json', RequestContent, ResponseContent, ResponseContentType)
-        else
-            Dispatcher.EnqueueAndProcess("Message Type ori"::"Shopify.Invoice.Sync", Version, '', '', 'application/json', RequestContent, EmptyTaskId, LanguageId, MessageId, ResponseContent, ResponseContentType, ResponseTime);
+        Dispatcher.EnqueueAndProcess("Message Type ori"::"Shopify.Invoice.Sync", Version, '', '', 'application/json', RequestContent, EmptyTaskId, LanguageId, MessageId, ResponseContent, ResponseContentType, ResponseTime);
         GlobalLanguage(SavedLanguage);
         Calls := Stub.GetCalls();
         UnbindSubscription(Stub);

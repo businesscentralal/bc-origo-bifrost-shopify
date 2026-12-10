@@ -130,6 +130,11 @@ log rows for the selected catalog RecordIds; no internal connector procedures ar
 | Codeunit | 73731956 | Invoice Sync Run ori |
 | EnumExtension | 73731955 | Invoice Sync MsgType ori (value 73731956: Shopify.Invoice.Sync) |
 | Test Codeunit | 97507 | Shopify Issue 31 Tests ori |
+| Test Codeunit | 97586 | Shopify Invoice Gate Tests ori |
+| Codeunit | 97587 | Shpfy Invoice Read Run ori |
+| Table | 97587 | Shpfy Read Proof ori (test evidence only) |
+| PermissionSet | 97587 | SHPFY READ PROOF ori (test evidence only) |
+| Test Codeunit | 97596 | Shopify Gate Role Tests ori |
 | Codeunit | 97508 | Shpfy Invoice Stub ori |
 | Test Codeunit | 97509 | Shpfy Invoice MCP ori |
 | Codeunit | 73732080 | Catalog Sync Impl ori |
