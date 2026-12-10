@@ -17,10 +17,16 @@ codeunit 73731980 "Fulfillment Sync Impl ori" implements "Msg Interface ori", "M
     procedure IsEnabled(): Boolean
     var
         SalesShipmentHeader: Record "Sales Shipment Header";
+        FulfillmentOrderLine: Record "Shpfy FulFillment Order Line";
         ShopifyOrderHeader: Record "Shpfy Order Header";
         Shop: Record "Shpfy Shop";
     begin
-        exit(SalesShipmentHeader.WritePermission() and ShopifyOrderHeader.ReadPermission() and Shop.ReadPermission());
+        // The posted shipment header is only read here; the connector changes it through its indirect (m) grant.
+        // The direct write the connector needs is on the fulfillment order lines (Shpfy - Admin).
+        exit(SalesShipmentHeader.ReadPermission() and
+            FulfillmentOrderLine.WritePermission() and
+            ShopifyOrderHeader.ReadPermission() and
+            Shop.ReadPermission());
     end;
 
     /// <summary>Identifies the table used by the message filter contract.</summary>
@@ -191,7 +197,7 @@ codeunit 73731980 "Fulfillment Sync Impl ori" implements "Msg Interface ori", "M
     /// <returns>True; the chapter was supplied.</returns>
     procedure GetNotes(var Notes: Text): Boolean
     begin
-        Notes := 'Not idempotent: a shipment that has a fulfillment is refused on the second call. The call writes to Shopify, which Business Central cannot roll back. A failure of the Shopify call or a skipped shipment is returned as a refusal and the markers the connector wrote on the shipment are rolled back. Permissions: SHOPIFY Full ori, plus the Microsoft Shopify permissions for shipments and fulfillments.';
+        Notes := 'Not idempotent: a shipment that has a fulfillment is refused on the second call. The call writes to Shopify, which Business Central cannot roll back. A failure of the Shopify call or a skipped shipment is returned as a refusal and the markers the connector wrote on the shipment are rolled back. Permissions: SHOPIFY Full ori, plus the Shpfy - Admin permission set of the Shopify Connector.';
         exit(true);
     end;
 
