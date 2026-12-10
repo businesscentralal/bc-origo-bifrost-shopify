@@ -4,6 +4,7 @@
 
 ### Fixed
 
+- #109: the Alpaca v2.11 container wait no longer hangs when Test reconnects to the container Default already started. A live app-info answer skips the replayed log, which does not contain `Ready for connections!`. Otherwise Test fails after 10 minutes (5 with no new log line) and Default after 20 minutes (10 with no new log line), with a clear message. No new object IDs.
 - Test `AutoCreditMemoShopIsRefused` (codeunit 97470) passes an explicit language (1033) for its English call so the suite passes when the Bifrost Setup or company language is Icelandic (#96). No new objects.
 
 ### Added
