@@ -19,6 +19,8 @@
 
 ### Fixed
 
+- Full role enables Shopify.Invoice.Sync using invoice/shop read and Shopify document-link write; posted invoice modification remains code-mediated. Adds exact-role and isolated guard tests (codeunit and test-only permissionset 97586), and the permanent 26-operation Read/Full × English/Icelandic matrix (97596) (#98–#100).
+
 - Full role enables Shopify.Order.MarkAsPaid: SHOPIFY Full ori marker grant RIM → RIMD (approved, #93 ruling 7560658286 item 3) (#100)
 - Full role enables Shopify.Fulfillment.Sync: the permission check reads the posted Sales Shipment Header and requires a direct write on Shpfy FulFillment Order Line (granted by Shpfy - Admin), because the connector changes the header only through its indirect grant; help notes name Shpfy - Admin. No permission-set change, no new object IDs (#99)
 

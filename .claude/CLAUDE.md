@@ -245,3 +245,13 @@ Main and all open PRs (none) checked before allocation.
 | Report | 97582 | Shopify Import Mock ori |
 
 Main and all open PRs (none) checked before allocation. A manually bound subscriber to ReportManagement.OnAfterSubstituteReport replaces connector report 30104 with a test-only mock report; the same manual subscriber handles the internal Fulfillment Sync Run connector event; no new production message type or credential state. See `test/MOCK-SUCCESS.md`.
+
+## Role-grant regression objects (#98–#100)
+
+| Type | ID | Object |
+| --- | --- | --- |
+| Test Codeunit | 97586 | Shopify Invoice Gate Tests ori |
+| Test PermissionSet | 97586 | SHPFY NOSHOP ori |
+| Test Codeunit | 97596 | Shopify Gate Role Tests ori |
+
+Checked main and the only open Shopify PR (#104 at c59c214); no competing allocation.

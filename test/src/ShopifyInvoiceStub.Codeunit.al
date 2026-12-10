@@ -8,6 +8,17 @@ codeunit 97508 "Shpfy Invoice Stub ori"
 {
     Access = Internal;
     EventSubscriberInstance = Manual;
+    Permissions = tabledata "Sales Invoice Header" = m;
+
+    var
+        Calls: Integer;
+
+    /// <summary>Returns the number of mock connector entries for this bound instance.</summary>
+    /// <returns>The connector entry count.</returns>
+    procedure GetCalls(): Integer
+    begin
+        exit(Calls);
+    end;
 
     [EventSubscriber(ObjectType::Codeunit, Codeunit::"Invoice Sync Run ori", OnBeforeRunConnector, '', false, false)]
     local procedure ExportStandIn(SelectedShopCode: Code[20]; Invoice: Record "Sales Invoice Header"; var Handled: Boolean)
@@ -18,6 +29,7 @@ codeunit 97508 "Shpfy Invoice Stub ori"
     begin
         if SelectedShopCode <> 'BIFT31' then
             Error('Unexpected shop: %1', SelectedShopCode);
+        Calls += 1;
         Handled := true;
         case Invoice."No." of
             'BIFT31-FAIL':
