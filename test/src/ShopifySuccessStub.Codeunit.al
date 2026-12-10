@@ -15,11 +15,27 @@ codeunit 97585 "Shopify Success Stub ori"
         ImportCalls: Integer;
         FulfillmentCalls: Integer;
         EmptyFulfillment: Boolean;
+        HandledCalls: Integer;
+        ExpectedShipmentNo: Code[20];
 
     /// <summary>Models a connector completing without creating a fulfillment.</summary>
     procedure ReturnEmptyFulfillment()
     begin
         EmptyFulfillment := true;
+    end;
+
+    /// <summary>Sets the reserved shipment the fulfillment stand-in accepts; unset means XMOCK90-S1.</summary>
+    /// <param name="NewShipmentNo">The shipment No. the runner must select.</param>
+    procedure SetExpectedShipmentNo(NewShipmentNo: Code[20])
+    begin
+        ExpectedShipmentNo := NewShipmentNo;
+    end;
+
+    /// <summary>Returns how many times the fulfillment stand-in completed and set Handled; survives a rollback of the run.</summary>
+    /// <returns>Completed stand-in calls.</returns>
+    procedure GetHandledCalls(): Integer
+    begin
+        exit(HandledCalls);
     end;
 
     /// <summary>Returns how many times the real import runner selected report 30104.</summary>
@@ -57,10 +73,14 @@ codeunit 97585 "Shopify Success Stub ori"
         Support: Codeunit "Shopify Success Support ori";
         Assert: Codeunit "Library Assert";
     begin
-        Assert.AreEqual('XMOCK90-S1', SelectedShipmentNo, 'Only the reserved shipment may use this stand-in.');
+        if ExpectedShipmentNo = '' then
+            Assert.AreEqual('XMOCK90-S1', SelectedShipmentNo, 'Only the reserved shipment may use this stand-in.')
+        else
+            Assert.AreEqual(ExpectedShipmentNo, SelectedShipmentNo, 'Only the reserved shipment may use this stand-in.');
         FulfillmentCalls += 1;
         if not EmptyFulfillment then
             Support.FulfillShipment();
         Handled := true;
+        HandledCalls += 1;
     end;
 }

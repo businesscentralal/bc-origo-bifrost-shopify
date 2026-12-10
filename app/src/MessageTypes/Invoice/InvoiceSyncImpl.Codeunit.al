@@ -15,14 +15,15 @@ codeunit 73731955 "Invoice Sync Impl ori" implements "Msg Interface ori", "Msg D
         ExecuteBifrostTask(Rec);
     end;
 
-    /// <summary>Checks the caller's invoice write and shop read permissions.</summary>
+    /// <summary>Checks invoice and shop read plus Shopify document-link write permissions.</summary>
     /// <returns>Whether the required permissions are held.</returns>
     procedure IsEnabled(): Boolean
     var
         Invoice: Record "Sales Invoice Header";
         Shop: Record "Shpfy Shop";
+        DocLink: Record "Shpfy Doc. Link To Doc.";
     begin
-        exit(Invoice.WritePermission() and Shop.ReadPermission());
+        exit(Invoice.ReadPermission() and Shop.ReadPermission() and DocLink.WritePermission());
     end;
 
     /// <summary>Identifies the posted invoice filter table.</summary>

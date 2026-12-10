@@ -14,6 +14,33 @@ codeunit 97509 "Shpfy Invoice MCP ori"
     var
         Assert: Codeunit "Library Assert";
 
+    /// <summary>Seeds only the reserved shop for missing-invoice MCP checks; no connector configuration is needed.</summary>
+    [Test]
+    procedure A3SeedInvoiceGateShop()
+    var
+        Shop: Record "Shpfy Shop";
+    begin
+        Shop.SetRange(Code, 'BIFT98M');
+        Shop.DeleteAll();
+        Shop.Init();
+        Shop.Code := 'BIFT98M';
+        Shop.Enabled := true;
+        Shop.Insert();
+        Commit();
+    end;
+
+    /// <summary>Removes the reserved missing-input MCP shop and proves cleanup.</summary>
+    [Test]
+    procedure A4RemoveInvoiceGateShop()
+    var
+        Shop: Record "Shpfy Shop";
+    begin
+        Shop.SetRange(Code, 'BIFT98M');
+        Shop.DeleteAll();
+        Commit();
+        Assert.IsTrue(Shop.IsEmpty(), 'The invoice gate MCP shop is removed.');
+    end;
+
     /// <summary>Seeds an enabled shop, primary payment mapping and an already-exported invoice.</summary>
     [Test]
     procedure A1SeedFixture()
