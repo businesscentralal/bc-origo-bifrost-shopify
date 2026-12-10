@@ -20,9 +20,9 @@ codeunit 97598 "Shpfy MarkPaid Capture ori"
         EnteredOrders.Add(OrderId);
     end;
 
-    procedure Completed(OrderId: BigInteger; Outcome: Text)
+    procedure Completed(OrderId: BigInteger; OutcomeText: Text)
     begin
-        Outcomes.Set(OrderId, Outcome);
+        Outcomes.Set(OrderId, OutcomeText);
     end;
 
     procedure EnteredCount(OrderId: BigInteger): Integer
