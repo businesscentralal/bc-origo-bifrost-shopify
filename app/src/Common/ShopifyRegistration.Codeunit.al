@@ -16,6 +16,7 @@ codeunit 73731950 "Shopify Registration ori"
         AppInfo: ModuleInfo;
     begin
         NavApp.GetCurrentModuleInfo(AppInfo);
-        Registry.AddApp(Apps, AppInfo.Id(), CopyStr(AppInfo.Name(), 1, 250), 0);
+        // HttpRequired = false: no HttpClient in app/src; the Shopify Connector makes the API calls under its own HTTP setting.
+        Registry.AddApp(Apps, AppInfo.Id(), CopyStr(AppInfo.Name(), 1, 250), 0, false);
     end;
 }
