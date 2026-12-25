@@ -2,6 +2,10 @@
 
 ## [29.0.0.0] - Unreleased
 
+### Changed
+
+- #116: Bifrost Shopify registers with Foundation as not needing outbound HTTP (`HttpRequired` = false; the Shopify Connector makes the API calls under its own setting), so the Foundation setup wizard shows it as "Not needed". Foundation dependency floor 28.0.26.0 (app and tests); the AL-Go build probes the latest build of core `main` until this app's own release. No new object IDs.
+
 ### Fixed
 
 - #113: Runtime Package workflow synced from core (#1832): a BC major below the app's `application` is skipped with a step-summary line instead of failing. No new object IDs.

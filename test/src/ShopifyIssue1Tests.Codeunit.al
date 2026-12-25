@@ -27,17 +27,18 @@ codeunit 97400 "Shopify Issue 1 Tests ori"
         AssertLicenceAdminSetup(1039);
     end;
 
-    /// <summary>Checks that installing the adapter makes its module visible to Foundation.</summary>
+    /// <summary>Checks the registration and its outbound HTTP flag in English.</summary>
     [Test]
-    procedure RegistryContainsShopify()
-    var
-        TempApps: Record "Registered App ori" temporary;
-        Registry: Codeunit "App Registry ori";
-        AppId: Guid;
+    procedure RegistryContainsShopifyEnglish()
     begin
-        AppId := '61a67425-c1e2-45e1-85b5-9e01488f6c1d';
-        Registry.GetApps(TempApps);
-        Assert.IsTrue(TempApps.Get(AppId), 'Bifrost Shopify must be registered.');
+        AssertRegisteredWithoutHttp(1033);
+    end;
+
+    /// <summary>Checks the registration and its outbound HTTP flag in Icelandic.</summary>
+    [Test]
+    procedure RegistryContainsShopifyIcelandic()
+    begin
+        AssertRegisteredWithoutHttp(1039);
     end;
 
     /// <summary>Checks that repeated registry construction does not duplicate app metadata.</summary>
@@ -77,6 +78,23 @@ codeunit 97400 "Shopify Issue 1 Tests ori"
     procedure FullRoleCanReadRegistry()
     begin
         AssertRoleRegistration('BIFROST Full ori');
+    end;
+
+    local procedure AssertRegisteredWithoutHttp(LanguageId: Integer)
+    var
+        TempApps: Record "Registered App ori" temporary;
+        Registry: Codeunit "App Registry ori";
+        PreviousLanguage: Integer;
+        Registered: Boolean;
+    begin
+        PreviousLanguage := GlobalLanguage();
+        GlobalLanguage(LanguageId);
+        Registry.GetApps(TempApps);
+        Registered := TempApps.Get('61a67425-c1e2-45e1-85b5-9e01488f6c1d');
+        GlobalLanguage(PreviousLanguage);
+
+        Assert.IsTrue(Registered, 'Bifrost Shopify must be registered.');
+        Assert.IsFalse(TempApps."Http Required", 'Bifrost Shopify makes no outbound HTTP calls of its own.');
     end;
 
     local procedure AssertRoleRegistration(PermissionSetId: Code[20])

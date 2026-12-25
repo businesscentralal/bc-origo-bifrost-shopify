@@ -185,7 +185,7 @@ Repository: bc-origo-bifrost-shopify
 Default branch: main
 
 ## Dependencies
-- Bifrost Foundation (`7505e808-6e52-4b96-a328-82573391297a`, 28.0.22.0, current Foundation release 28.0.22)
+- Bifrost Foundation (`7505e808-6e52-4b96-a328-82573391297a`, 28.0.26.0; the build probes the latest build of core `main` until this app's own release)
 - Shopify Connector (Microsoft, 29.0.0.0; application floor 29.0.0.0)
 
 ## Naming Rules
