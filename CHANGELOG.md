@@ -4,7 +4,7 @@
 
 ### Changed
 
-- #116: Bifrost Shopify registers with Foundation as not needing outbound HTTP (`HttpRequired` = false; the Shopify Connector makes the API calls under its own setting), so the Foundation setup wizard shows it as "Not needed". Foundation dependency floor 28.0.26.0 (app, tests and the AL-Go core probing version). No new object IDs.
+- #116: Bifrost Shopify registers with Foundation as not needing outbound HTTP (`HttpRequired` = false; the Shopify Connector makes the API calls under its own setting), so the Foundation setup wizard shows it as "Not needed". Foundation dependency floor 28.0.26.0 (app and tests); the AL-Go build probes the latest build of core `main` until this app's own release. No new object IDs.
 
 ### Fixed
 
