@@ -230,7 +230,7 @@ codeunit 73732020 "Order CreateSalesDoc Impl ori" implements "Msg Interface ori"
         InvalidNextLbl: Label 'Send the Shopify Order Id as a number.', Comment = 'is-IS=Sendu auðkenni Shopify pöntunarinnar sem tölu.';
         NotFoundErr: Label 'Shopify order %1 was not found.', Comment = '%1 = Order Id||is-IS=Shopify pöntun %1 fannst ekki.';
         ImportedExpectedLbl: Label 'the Id of an imported order', Comment = 'is-IS=auðkenni innfluttrar pöntunar';
-        ImportFirstLbl: Label 'Import the order first, or read table 30118 with Data.Records.Get.', Comment = 'is-IS=Fluttu pöntunina fyrst inn eða lestu töflu 30118 með Data.Records.Get.';
+        ImportFirstLbl: Label 'Import the order first, or read table 30118 with Data.Records.Get.', Comment = 'is-IS=Flyttu pöntunina fyrst inn eða lestu töflu 30118 með Data.Records.Get.';
         ProcessedErr: Label 'Shopify order %1 already has a sales document.', Comment = '%1 = Order Id||is-IS=Shopify pöntun %1 hefur þegar sölugagn.';
         UnprocessedExpectedLbl: Label 'an order that is not processed', Comment = 'is-IS=pöntun sem hefur ekki verið unnin';
         NothingToDoLbl: Label 'Nothing to do.', Comment = 'is-IS=Ekkert að gera.';

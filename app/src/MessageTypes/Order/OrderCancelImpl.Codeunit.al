@@ -230,7 +230,7 @@ codeunit 73732042 "Order Cancel Impl ori" implements "Msg Interface ori", "Msg D
         NoPermissionErr: Label 'You do not have permission to cancel Shopify orders.', Comment = 'is-IS=Þú hefur ekki heimild til að afturkalla Shopify pantanir.';
         PermissionNextLbl: Label 'Ask an administrator for SHOPIFY Full ori and Microsoft Shopify permissions.', Comment = 'is-IS=Biddu kerfisstjóra um SHOPIFY Full ori og Shopify heimildir Microsoft.';
         OrderNotFoundErr: Label 'Shopify order %1 was not found.', Comment = '%1 = order ID||is-IS=Shopify pöntun %1 fannst ekki.';
-        OrderNextLbl: Label 'Import the order first and check its shop.', Comment = 'is-IS=Fluttu pöntunina fyrst inn og athugaðu verslun hennar.';
+        OrderNextLbl: Label 'Import the order first and check its shop.', Comment = 'is-IS=Flyttu pöntunina fyrst inn og athugaðu verslun hennar.';
         ShopNotFoundErr: Label 'Shopify shop %1 was not found.', Comment = '%1 = shop code||is-IS=Shopify verslun %1 fannst ekki.';
         ShopDisabledErr: Label 'Shopify shop %1 is disabled.', Comment = '%1 = shop code||is-IS=Shopify verslun %1 er óvirk.';
         ShopNextLbl: Label 'Configure and enable the shop before cancelling the order.', Comment = 'is-IS=Settu upp og virkjaðu verslunina áður en þú afturkallar pöntunina.';
