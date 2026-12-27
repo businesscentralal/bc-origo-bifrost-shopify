@@ -81,7 +81,7 @@ codeunit 73731960 "Order Import Impl ori" implements "Msg Interface ori", "Msg D
     var
         ContractMgt: Codeunit "Msg Contract Mgt ori";
     begin
-        Parameters.Add(ContractMgt.Parameter('shopCode', 'string', true, 'The Code of an enabled Shopify shop, e.g. from Data.Records.Get on table 30102.'));
+        Parameters.Add(ContractMgt.Parameter('shopCode', 'string', true, 'The Code of an enabled Shopify shop, e.g. from Data.Records.Get on table 30102. Send it as text; a number or boolean is read as its text.'));
         exit(true);
     end;
 
@@ -110,7 +110,7 @@ codeunit 73731960 "Order Import Impl ori" implements "Msg Interface ori", "Msg D
         ContractMgt: Codeunit "Msg Contract Mgt ori";
     begin
         Errors.Add(ContractMgt.ErrorEntry("Bifrost Error Code ori"::MissingParameter, 'Parameter "shopCode" is required.', 'The request has no shopCode. Nothing was changed.', 'Send data.shopCode with the code of the Shopify shop.'));
-        Errors.Add(ContractMgt.ErrorEntry("Bifrost Error Code ori"::InvalidParameterFormat, 'Parameter "shopCode" must be a text of 1 to 20 characters.', 'The value is empty or longer than a shop code. Nothing was changed.', 'Send the code of the Shopify shop.'));
+        Errors.Add(ContractMgt.ErrorEntry("Bifrost Error Code ori"::InvalidParameterFormat, 'Parameter "shopCode" must be a text of 1 to 20 characters.', 'The value is empty, null, an object, an array or longer than 20 characters. Nothing was changed.', 'Send the code of the Shopify shop.'));
         Errors.Add(ContractMgt.ErrorEntry("Bifrost Error Code ori"::RecordNotFound, 'Shopify shop {code} was not found.', 'No shop has this code. Nothing was changed.', 'Read table 30102 with Data.Records.Get to find the shop code.'));
         Errors.Add(ContractMgt.ErrorEntry("Bifrost Error Code ori"::PreconditionFailed, 'Shop {code} is not enabled.', 'The shop is not enabled. Nothing was changed.', 'Enable the shop and connect it to Shopify on the Shopify Shop Card.'));
         Errors.Add(ContractMgt.ErrorEntry("Bifrost Error Code ori"::BusinessCentralError, 'Can not import orders for shop {code}.', 'Shopify or Business Central refused: for example the connection or access token is missing, or Shopify returned errors. The text names the cause.', 'Fix the cause named in the text, then call again.'));

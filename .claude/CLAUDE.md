@@ -173,6 +173,14 @@ Issue #28 (checked against open PRs on 26 November 2026):
 
 Checked main and all open PRs (none) before allocation. Tests enumerate every Shopify message type and every contract example without executing requests or creating fixtures.
 
+## Issue 119 value-kind regression object
+
+| Type | ID | Object |
+| --- | --- | --- |
+| Test Codeunit | 97595 | Shopify Value Kind Tests ori |
+
+Checked main and open PRs #126 and #127 (97588) before allocation. The nine types read `shopCode` / `shipmentNo` with `TokenAsText`: a number or boolean is accepted as text and must stay accepted (released contract).
+
 ## Microsoft source
 Wrapped Microsoft app: Shopify Connector (`ec255f57-31d0-4ca2-b751-f2fa7c745abb`, minimum 28.0.0.0). Source: https://github.com/microsoft/BCApps/tree/main/src/Apps/W1/Shopify
 Read it there before designing message types.

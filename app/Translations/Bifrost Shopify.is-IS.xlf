@@ -387,12 +387,6 @@
           <note from="Developer" annotates="general" priority="2">is-IS=Færibreytan "{name}" hefur ógilt gildi.</note>
           <note from="Xliff Generator" annotates="general" priority="3">Codeunit Company Add Impl ori - Method GetErrors - NamedType InvalidMsgLbl</note>
         </trans-unit>
-        <trans-unit id="Codeunit 559219118 - Method 1158096087 - NamedType 4026014561" size-unit="char" translate="yes" xml:space="preserve">
-          <source>shopCode is empty or longer than 20 characters, customerNos is not an array of 1 to 100 customer numbers of at most 20 characters, or expectedCount is not an integer equal to the length of customerNos. Nothing was changed.</source>
-          <target>shopCode er autt eða lengra en 20 stafir, customerNos er ekki fylki með 1 til 100 viðskiptavinarnúmerum, mest 20 stafir hvert, eða expectedCount er ekki heiltala jöfn lengd customerNos. Engu var breytt.</target>
-          <note from="Developer" annotates="general" priority="2">is-IS=shopCode er autt eða lengra en 20 stafir, customerNos er ekki fylki með 1 til 100 viðskiptavinarnúmerum, mest 20 stafir hvert, eða expectedCount er ekki heiltala jöfn lengd customerNos. Engu var breytt.</note>
-          <note from="Xliff Generator" annotates="general" priority="3">Codeunit Company Add Impl ori - Method GetErrors - NamedType InvalidWhenLbl</note>
-        </trans-unit>
         <trans-unit id="Codeunit 559219118 - Method 1158096087 - NamedType 780995952" size-unit="char" translate="yes" xml:space="preserve">
           <source>Send the shop code as text, the customer numbers as an array of text, and expectedCount as the number of entries in that array.</source>
           <target>Sendu kóða verslunarinnar sem texta, viðskiptavinarnúmerin sem fylki af texta og expectedCount sem fjölda færslna í því fylki.</target>
@@ -458,12 +452,6 @@
           <target>shopify bæta við fyrirtæki, bæta viðskiptavini við sem fyrirtæki, stofna shopify fyrirtæki, b2b fyrirtæki úr viðskiptavini, bæta fyrirtæki við shopify</target>
           <note from="Developer" annotates="general" priority="2">is-IS=shopify bæta við fyrirtæki, bæta viðskiptavini við sem fyrirtæki, stofna shopify fyrirtæki, b2b fyrirtæki úr viðskiptavini, bæta fyrirtæki við shopify</note>
           <note from="Xliff Generator" annotates="general" priority="3">Codeunit Company Add Impl ori - Method GetKeywords - NamedType KeywordsLbl</note>
-        </trans-unit>
-        <trans-unit id="Codeunit 559219118 - Method 3615801952 - NamedType 351624416" size-unit="char" translate="yes" xml:space="preserve">
-          <source>The code of an enabled Shopify shop, e.g. from Data.Records.Get on table 30102.</source>
-          <target>Kóði virkrar Shopify verslunar, t.d. úr Data.Records.Get á töflu 30102.</target>
-          <note from="Developer" annotates="general" priority="2">is-IS=Kóði virkrar Shopify verslunar, t.d. úr Data.Records.Get á töflu 30102.</note>
-          <note from="Xliff Generator" annotates="general" priority="3">Codeunit Company Add Impl ori - Method GetParameters - NamedType ShopCodeParamLbl</note>
         </trans-unit>
         <trans-unit id="Codeunit 559219118 - Method 3615801952 - NamedType 3438095981" size-unit="char" translate="yes" xml:space="preserve">
           <source>Array of 1 to %1 customer numbers (text, at most 20 characters each), e.g. ["10000","20000"]. Every customer must exist. A repeated number is kept once. expectedCount is the length of the array as sent.</source>
@@ -2715,12 +2703,6 @@
           <note from="Developer" annotates="general" priority="2">is-IS=Færibreytan "{name}" hefur ógilt gildi.</note>
           <note from="Xliff Generator" annotates="general" priority="3">Codeunit Product AddItems Impl ori - Method GetErrors - NamedType InvalidMsgLbl</note>
         </trans-unit>
-        <trans-unit id="Codeunit 1205100244 - Method 1158096087 - NamedType 4026014561" size-unit="char" translate="yes" xml:space="preserve">
-          <source>shopCode is empty or longer than 20 characters, or itemNos is not an array of 1 to 100 item numbers of at most 20 characters. Nothing was changed.</source>
-          <target>shopCode er autt eða lengra en 20 stafir, eða itemNos er ekki fylki með 1 til 100 vörunúmerum, mest 20 stafir hvert. Engu var breytt.</target>
-          <note from="Developer" annotates="general" priority="2">is-IS=shopCode er autt eða lengra en 20 stafir, eða itemNos er ekki fylki með 1 til 100 vörunúmerum, mest 20 stafir hvert. Engu var breytt.</note>
-          <note from="Xliff Generator" annotates="general" priority="3">Codeunit Product AddItems Impl ori - Method GetErrors - NamedType InvalidWhenLbl</note>
-        </trans-unit>
         <trans-unit id="Codeunit 1205100244 - Method 1158096087 - NamedType 780995952" size-unit="char" translate="yes" xml:space="preserve">
           <source>Send the shop code as text and the item numbers as an array of text.</source>
           <target>Sendu kóða verslunarinnar sem texta og vörunúmerin sem fylki af texta.</target>
@@ -2798,12 +2780,6 @@
           <target>Bætir völdum vörum úr Business Central við eina Shopify verslun sem vörum með því að keyra skýrslu tengilsins Shpfy Add Item to Shopify (30106), kóðann á bak við aðgerðina Add Items á Shopify Products, svo athuganir og vörpunarreglur tengilsins keyra.</target>
           <note from="Developer" annotates="general" priority="2">is-IS=Bætir völdum vörum úr Business Central við eina Shopify verslun sem vörum með því að keyra skýrslu tengilsins Shpfy Add Item to Shopify (30106), kóðann á bak við aðgerðina Add Items á Shopify Products, svo athuganir og vörpunarreglur tengilsins keyra.</note>
           <note from="Xliff Generator" annotates="general" priority="3">Codeunit Product AddItems Impl ori - Method GetOverview - NamedType OverviewLbl</note>
-        </trans-unit>
-        <trans-unit id="Codeunit 1205100244 - Method 3615801952 - NamedType 351624416" size-unit="char" translate="yes" xml:space="preserve">
-          <source>The code of an enabled Shopify shop, e.g. from Data.Records.Get on table 30102.</source>
-          <target>Kóði virkrar Shopify verslunar, t.d. úr Data.Records.Get á töflu 30102.</target>
-          <note from="Developer" annotates="general" priority="2">is-IS=Kóði virkrar Shopify verslunar, t.d. úr Data.Records.Get á töflu 30102.</note>
-          <note from="Xliff Generator" annotates="general" priority="3">Codeunit Product AddItems Impl ori - Method GetParameters - NamedType ShopCodeParamLbl</note>
         </trans-unit>
         <trans-unit id="Codeunit 1205100244 - Method 3615801952 - NamedType 1082605406" size-unit="char" translate="yes" xml:space="preserve">
           <source>Array of 1 to %1 item numbers (text, at most 20 characters each), e.g. ["1896-S","1900-S"]. Every item must exist.</source>
@@ -3291,12 +3267,6 @@
           <note from="Developer" annotates="general" priority="2">is-IS=Færibreytan "shopCode" verður að vera texti, mest 20 stafir.</note>
           <note from="Xliff Generator" annotates="general" priority="3">Codeunit Product Sync Impl ori - Method GetErrors - NamedType InvalidMsgLbl</note>
         </trans-unit>
-        <trans-unit id="Codeunit 919515484 - Method 1158096087 - NamedType 4026014561" size-unit="char" translate="yes" xml:space="preserve">
-          <source>The value is empty or too long. Nothing was changed.</source>
-          <target>Gildið er tómt eða of langt. Engu var breytt.</target>
-          <note from="Developer" annotates="general" priority="2">is-IS=Gildið er tómt eða of langt. Engu var breytt.</note>
-          <note from="Xliff Generator" annotates="general" priority="3">Codeunit Product Sync Impl ori - Method GetErrors - NamedType InvalidWhenLbl</note>
-        </trans-unit>
         <trans-unit id="Codeunit 919515484 - Method 1158096087 - NamedType 780995952" size-unit="char" translate="yes" xml:space="preserve">
           <source>Send the Shopify shop code as text.</source>
           <target>Sendu kóða Shopify verslunarinnar sem texta.</target>
@@ -3374,12 +3344,6 @@
           <target>Keyrir vörusamstillingu tengilsins sjálfs fyrir eina Shopify verslun (skýrslan Shpfy Sync Products, ekki aðeins verð): flytur inn vörur frá Shopify og sendir breyttar vörur til Shopify eins og verslunin er uppsett, svo vörpunarreglur og athuganir tengilsins keyra.</target>
           <note from="Developer" annotates="general" priority="2">is-IS=Keyrir vörusamstillingu tengilsins sjálfs fyrir eina Shopify verslun (skýrslan Shpfy Sync Products, ekki aðeins verð): flytur inn vörur frá Shopify og sendir breyttar vörur til Shopify eins og verslunin er uppsett, svo vörpunarreglur og athuganir tengilsins keyra.</note>
           <note from="Xliff Generator" annotates="general" priority="3">Codeunit Product Sync Impl ori - Method GetOverview - NamedType OverviewLbl</note>
-        </trans-unit>
-        <trans-unit id="Codeunit 919515484 - Method 3615801952 - NamedType 351624416" size-unit="char" translate="yes" xml:space="preserve">
-          <source>The code of the Shopify shop, e.g. from Data.Records.Get on table 30102.</source>
-          <target>Kóði Shopify verslunarinnar, t.d. úr Data.Records.Get á töflu 30102.</target>
-          <note from="Developer" annotates="general" priority="2">is-IS=Kóði Shopify verslunarinnar, t.d. úr Data.Records.Get á töflu 30102.</note>
-          <note from="Xliff Generator" annotates="general" priority="3">Codeunit Product Sync Impl ori - Method GetParameters - NamedType ShopCodeParamLbl</note>
         </trans-unit>
         <trans-unit id="Codeunit 919515484 - Method 1033708611 - NamedType 1787450605" size-unit="char" translate="yes" xml:space="preserve">
           <source>You need to find the shop, e.g. table 30102 Shpfy Shop.</source>

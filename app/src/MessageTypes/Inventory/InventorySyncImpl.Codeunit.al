@@ -83,7 +83,7 @@ codeunit 73732030 "Inventory Sync Impl ori" implements "Msg Interface ori", "Msg
     var
         ContractMgt: Codeunit "Msg Contract Mgt ori";
     begin
-        Parameters.Add(ContractMgt.Parameter('shopCode', 'string', true, 'The code of the Shopify shop whose stock is sent, e.g. from Data.Records.Get on table 30102.'));
+        Parameters.Add(ContractMgt.Parameter('shopCode', 'string', true, 'The code of the Shopify shop whose stock is sent, e.g. from Data.Records.Get on table 30102. Send it as text; a number or boolean is read as its text.'));
         Parameters.Add(ContractMgt.Parameter('skipImport', 'boolean', false, 'True to skip importing the stock from Shopify before the stock is sent. Default false.'));
         Parameters.Add(ContractMgt.Parameter('variantIdFilter', 'string', false, 'A Shopify variant Id filter (for example 123|456) that limits which variants are synchronized. Default all variants.'));
         exit(true);
@@ -114,7 +114,7 @@ codeunit 73732030 "Inventory Sync Impl ori" implements "Msg Interface ori", "Msg
         ContractMgt: Codeunit "Msg Contract Mgt ori";
     begin
         Errors.Add(ContractMgt.ErrorEntry("Bifrost Error Code ori"::MissingParameter, 'Parameter "shopCode" is required.', 'The request has no shopCode. Nothing was changed.', 'Send data.shopCode with the code of a Shopify shop.'));
-        Errors.Add(ContractMgt.ErrorEntry("Bifrost Error Code ori"::InvalidParameterFormat, 'Parameter "shopCode" must be a text of 1 to 20 characters.', 'The shop code is empty, too long or not text. Nothing was changed.', 'Send the shop code as text.'));
+        Errors.Add(ContractMgt.ErrorEntry("Bifrost Error Code ori"::InvalidParameterFormat, 'Parameter "shopCode" must be a text of 1 to 20 characters.', 'The shop code is empty, null, an object, an array or longer than 20 characters. Nothing was changed.', 'Send the shop code as text.'));
         Errors.Add(ContractMgt.ErrorEntry("Bifrost Error Code ori"::InvalidParameterFormat, 'Parameter "skipImport" must be true or false.', 'The value is not a boolean. Nothing was changed.', 'Send true or false.'));
         Errors.Add(ContractMgt.ErrorEntry("Bifrost Error Code ori"::InvalidParameterFormat, 'Parameter "variantIdFilter" is not a valid filter: {filter}', 'The variant filter cannot be interpreted. Nothing was changed.', 'Send a valid filter such as 123|456 or leave it out.'));
         Errors.Add(ContractMgt.ErrorEntry("Bifrost Error Code ori"::RecordNotFound, 'Shopify shop {code} was not found.', 'No shop has this code. Nothing was changed.', 'Read table 30102 with Data.Records.Get to find the code.'));

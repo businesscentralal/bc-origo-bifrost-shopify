@@ -85,7 +85,7 @@ codeunit 73732100 "Product SyncImages Impl ori" implements "Msg Interface ori", 
     var
         ContractMgt: Codeunit "Msg Contract Mgt ori";
     begin
-        Parameters.Add(ContractMgt.Parameter('shopCode', 'string', true, 'The code of the Shopify shop, e.g. from Data.Records.Get on table 30102.'));
+        Parameters.Add(ContractMgt.Parameter('shopCode', 'string', true, 'The code of the Shopify shop, e.g. from Data.Records.Get on table 30102. Send it as text; a number or boolean is read as its text.'));
         Parameters.Add(ContractMgt.Parameter('productIdFilter', 'string', false, 'A filter on the Shopify product Id, such as 123|456. Leave it out for all products of the shop.'));
         exit(true);
     end;
@@ -116,7 +116,7 @@ codeunit 73732100 "Product SyncImages Impl ori" implements "Msg Interface ori", 
         ContractMgt: Codeunit "Msg Contract Mgt ori";
     begin
         Errors.Add(ContractMgt.ErrorEntry("Bifrost Error Code ori"::MissingParameter, 'Parameter "shopCode" is required.', 'The request has no shopCode. Nothing was changed.', 'Send data.shopCode with the Shopify shop code.'));
-        Errors.Add(ContractMgt.ErrorEntry("Bifrost Error Code ori"::InvalidParameterFormat, 'Parameter "shopCode" must be text of at most 20 characters.', 'The value is empty or too long. Nothing was changed.', 'Send the Shopify shop code as text.'));
+        Errors.Add(ContractMgt.ErrorEntry("Bifrost Error Code ori"::InvalidParameterFormat, 'Parameter "shopCode" must be text of at most 20 characters.', 'The value is empty, null, an object, an array or longer than 20 characters. Nothing was changed.', 'Send the Shopify shop code as text.'));
         Errors.Add(ContractMgt.ErrorEntry("Bifrost Error Code ori"::InvalidParameterFormat, 'Parameter "productIdFilter" is not a valid filter: {filter}', 'The product filter cannot be interpreted. Nothing was changed.', 'Send a valid filter such as 123|456 or leave it out.'));
         Errors.Add(ContractMgt.ErrorEntry("Bifrost Error Code ori"::RecordNotFound, 'Shopify shop {code} was not found.', 'No shop has this code. Nothing was changed.', 'Read table 30102 with Data.Records.Get.'));
         Errors.Add(ContractMgt.ErrorEntry("Bifrost Error Code ori"::PreconditionFailed, 'Shopify shop {code} is not enabled.', 'The shop is not enabled, so the connector cannot talk to Shopify. Nothing was changed.', 'Enable the shop on the Shopify Shop Card.'));
