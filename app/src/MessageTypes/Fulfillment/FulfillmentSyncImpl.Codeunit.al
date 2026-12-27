@@ -240,7 +240,7 @@ codeunit 73731980 "Fulfillment Sync Impl ori" implements "Msg Interface ori", "M
         LinesLbl: Label 'a shipment with item lines', Comment = 'is-IS=vöruafhending með vörulínum';
         NoOrderErr: Label 'The Shopify order %1 of shipment %2 is not imported.', Comment = '%1 = Shopify Order Id, %2 = Shipment No.||is-IS=Shopify pöntun %1 vöruafhendingar %2 er ekki innflutt.';
         ImportedOrderLbl: Label 'a shipment whose Shopify order is imported', Comment = 'is-IS=vöruafhending þar sem Shopify pöntunin er innflutt';
-        ImportOrderLbl: Label 'Import the Shopify order first.', Comment = 'is-IS=Fluttu Shopify pöntunina fyrst inn.';
+        ImportOrderLbl: Label 'Import the Shopify order first.', Comment = 'is-IS=Flyttu Shopify pöntunina fyrst inn.';
         RefusedErr: Label 'Can not send shipment %1 to Shopify. %2', Comment = '%1 = Shipment No., %2 = detailed text||is-IS=Ekki er hægt að senda vöruafhendingu %1 til Shopify. %2';
         SentExpectedLbl: Label 'a shipment Shopify can fulfill', Comment = 'is-IS=vöruafhending sem Shopify getur afgreitt';
         FixCauseLbl: Label 'Fix the cause named in the text, then call again.', Comment = 'is-IS=Lagaðu orsökina sem textinn nefnir og kallaðu aftur.';

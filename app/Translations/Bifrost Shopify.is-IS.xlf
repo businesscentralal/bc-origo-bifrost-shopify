@@ -1067,8 +1067,8 @@
         </trans-unit>
         <trans-unit id="Codeunit 1964054211 - Method 3571782927 - NamedType 974163739" size-unit="char" translate="yes" xml:space="preserve">
           <source>Import the Shopify order first.</source>
-          <target>Fluttu Shopify pöntunina fyrst inn.</target>
-          <note from="Developer" annotates="general" priority="2">is-IS=Fluttu Shopify pöntunina fyrst inn.</note>
+          <target>Flyttu Shopify pöntunina fyrst inn.</target>
+          <note from="Developer" annotates="general" priority="2">is-IS=Flyttu Shopify pöntunina fyrst inn.</note>
           <note from="Xliff Generator" annotates="general" priority="3">Codeunit Fulfillment Sync Impl ori - Method ExecuteBifrostTask - NamedType ImportOrderLbl</note>
         </trans-unit>
         <trans-unit id="Codeunit 1964054211 - Method 3571782927 - NamedType 1603624325" size-unit="char" translate="yes" xml:space="preserve">
@@ -1595,8 +1595,8 @@
         </trans-unit>
         <trans-unit id="Codeunit 2656532920 - Method 3571782927 - NamedType 3371615541" size-unit="char" translate="yes" xml:space="preserve">
           <source>Import the order first and check its shop.</source>
-          <target>Fluttu pöntunina fyrst inn og athugaðu verslun hennar.</target>
-          <note from="Developer" annotates="general" priority="2">is-IS=Fluttu pöntunina fyrst inn og athugaðu verslun hennar.</note>
+          <target>Flyttu pöntunina fyrst inn og athugaðu verslun hennar.</target>
+          <note from="Developer" annotates="general" priority="2">is-IS=Flyttu pöntunina fyrst inn og athugaðu verslun hennar.</note>
           <note from="Xliff Generator" annotates="general" priority="3">Codeunit Order Cancel Impl ori - Method ExecuteBifrostTask - NamedType OrderNextLbl</note>
         </trans-unit>
         <trans-unit id="Codeunit 2656532920 - Method 3571782927 - NamedType 1100090462" size-unit="char" translate="yes" xml:space="preserve">
@@ -1751,8 +1751,8 @@
         </trans-unit>
         <trans-unit id="Codeunit 4087984018 - Method 3571782927 - NamedType 1220520351" size-unit="char" translate="yes" xml:space="preserve">
           <source>Import the order first, or read table 30118 with Data.Records.Get.</source>
-          <target>Fluttu pöntunina fyrst inn eða lestu töflu 30118 með Data.Records.Get.</target>
-          <note from="Developer" annotates="general" priority="2">is-IS=Fluttu pöntunina fyrst inn eða lestu töflu 30118 með Data.Records.Get.</note>
+          <target>Flyttu pöntunina fyrst inn eða lestu töflu 30118 með Data.Records.Get.</target>
+          <note from="Developer" annotates="general" priority="2">is-IS=Flyttu pöntunina fyrst inn eða lestu töflu 30118 með Data.Records.Get.</note>
           <note from="Xliff Generator" annotates="general" priority="3">Codeunit Order CreateSalesDoc Impl ori - Method ExecuteBifrostTask - NamedType ImportFirstLbl</note>
         </trans-unit>
         <trans-unit id="Codeunit 4087984018 - Method 3571782927 - NamedType 4268774073" size-unit="char" translate="yes" xml:space="preserve">
@@ -1865,8 +1865,8 @@
         </trans-unit>
         <trans-unit id="Codeunit 343806596 - NamedType 1377788994" size-unit="char" translate="yes" xml:space="preserve">
           <source>expectedCount must be 1 to confirm overwriting this order.</source>
-          <target>expectedCount verður að vera 1 til að staðfesta yfirskrift þessarar pöntunar.</target>
-          <note from="Developer" annotates="general" priority="2">is-IS=expectedCount verður að vera 1 til að staðfesta yfirskrift þessarar pöntunar.</note>
+          <target>expectedCount verður að vera 1 til að staðfesta yfirskrifun þessarar pöntunar.</target>
+          <note from="Developer" annotates="general" priority="2">is-IS=expectedCount verður að vera 1 til að staðfesta yfirskrifun þessarar pöntunar.</note>
           <note from="Xliff Generator" annotates="general" priority="3">Codeunit Order ForceSync Impl ori - NamedType CountErr</note>
         </trans-unit>
         <trans-unit id="Codeunit 343806596 - NamedType 3791449231" size-unit="char" translate="yes" xml:space="preserve">
@@ -1889,8 +1889,8 @@
         </trans-unit>
         <trans-unit id="Codeunit 343806596 - NamedType 1808689917" size-unit="char" translate="yes" xml:space="preserve">
           <source>Send the existing orderId and expectedCount = 1 to confirm overwriting local data.</source>
-          <target>Sendu fyrirliggjandi orderId og expectedCount = 1 til að staðfesta yfirskrift staðbundinna gagna.</target>
-          <note from="Developer" annotates="general" priority="2">is-IS=Sendu fyrirliggjandi orderId og expectedCount = 1 til að staðfesta yfirskrift staðbundinna gagna.</note>
+          <target>Sendu fyrirliggjandi orderId og expectedCount = 1 til að staðfesta yfirskrifun staðbundinna gagna.</target>
+          <note from="Developer" annotates="general" priority="2">is-IS=Sendu fyrirliggjandi orderId og expectedCount = 1 til að staðfesta yfirskrifun staðbundinna gagna.</note>
           <note from="Xliff Generator" annotates="general" priority="3">Codeunit Order ForceSync Impl ori - NamedType InputNextLbl</note>
         </trans-unit>
         <trans-unit id="Codeunit 343806596 - NamedType 3177803720" size-unit="char" translate="yes" xml:space="preserve">
@@ -3719,8 +3719,8 @@
         </trans-unit>
         <trans-unit id="Codeunit 4086981307 - Method 3571782927 - NamedType 1220520351" size-unit="char" translate="yes" xml:space="preserve">
           <source>Import the refund first, or read table 30142 with Data.Records.Get.</source>
-          <target>Fluttu endurgreiðsluna fyrst inn eða lestu töflu 30142 með Data.Records.Get.</target>
-          <note from="Developer" annotates="general" priority="2">is-IS=Fluttu endurgreiðsluna fyrst inn eða lestu töflu 30142 með Data.Records.Get.</note>
+          <target>Flyttu endurgreiðsluna fyrst inn eða lestu töflu 30142 með Data.Records.Get.</target>
+          <note from="Developer" annotates="general" priority="2">is-IS=Flyttu endurgreiðsluna fyrst inn eða lestu töflu 30142 með Data.Records.Get.</note>
           <note from="Xliff Generator" annotates="general" priority="3">Codeunit Refund CrMemo Impl ori - Method ExecuteBifrostTask - NamedType ImportFirstLbl</note>
         </trans-unit>
         <trans-unit id="Codeunit 4086981307 - Method 3571782927 - NamedType 4268774073" size-unit="char" translate="yes" xml:space="preserve">

@@ -5,6 +5,7 @@ using Microsoft.Sales.Customer;
 using Origo.Bifrost;
 using Origo.Bifrost.Shopify;
 using System.TestLibraries.Utilities;
+using System.Utilities;
 
 /// <summary>
 /// Issue #19: Shopify.Company.Add. The live Shopify API is not called. The stand-in 97528 stores the company, the main
@@ -400,14 +401,21 @@ codeunit 97527 "Shpfy Company Add Test ori"
     local procedure ExecuteRaw(RequestText: Text) ResponseJson: JsonObject
     var
         Dispatcher: Codeunit "Dispatcher ori";
+        ResponseTempBlob: Codeunit "Temp Blob";
         RequestContent: BigText;
         ResponseContent: BigText;
+        ResponseStream: InStream;
         ResponseContentType: Text[100];
         MessageVersion: Enum "Message Version ori";
+        EmptyTaskId: Guid;
+        MessageId: Guid;
+        ResponseTime: Duration;
         ResponseText: Text;
     begin
         RequestContent.AddText(RequestText);
-        Dispatcher.Execute("Message Type ori"::"Shopify.Company.Add", MessageVersion, '', '', 'application/json', RequestContent, ResponseContent, ResponseContentType);
+        Dispatcher.EnqueueAndProcess("Message Type ori"::"Shopify.Company.Add", MessageVersion, '', '', 'application/json', RequestContent, EmptyTaskId, GlobalLanguage(), MessageId, ResponseTempBlob, ResponseContentType, ResponseTime, true);
+        ResponseTempBlob.CreateInStream(ResponseStream, TextEncoding::UTF8);
+        ResponseContent.Read(ResponseStream);
         ResponseContent.GetSubText(ResponseText, 1);
         ResponseJson.ReadFrom(ResponseText);
     end;
