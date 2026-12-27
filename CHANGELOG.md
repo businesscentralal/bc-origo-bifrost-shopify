@@ -14,6 +14,7 @@
 
 ### Fixed
 
+- #120: Correct Icelandic import instructions (Flyttu) and overwrite confirmations (yfirskrifun) in Shopify next steps and refusals, including the matching XLIFF translations. No new object IDs.
 - #122: the `Shopify.Order.Import` permission test (codeunit 97472) now proves the refusal: the read role gets `PermissionDenied` without reaching the connector or writing orders, and the same request succeeds with the full role, in 1033 and 1039. Test-only; new test permission set 97588 (Execute on `Name/Value Buffer`, which Foundation's daily usage-sync check needs under the lowered roles).
 - #121: `Shopify.Product.AddItemsAsVariants` help wraps its example parameters in the complete `type`/`data` request envelope. Every example of every Shopify message type is checked through the public contract interface, including under the Read role. New test codeunit and test permission set 97594.
 

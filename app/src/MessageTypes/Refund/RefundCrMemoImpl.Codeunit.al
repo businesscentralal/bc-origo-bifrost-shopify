@@ -231,7 +231,7 @@ codeunit 73731954 "Refund CrMemo Impl ori" implements "Msg Interface ori", "Msg 
         InvalidNextLbl: Label 'Send the Shopify Refund Id as a number.', Comment = 'is-IS=Sendu auðkenni Shopify endurgreiðslunnar sem tölu.';
         NotFoundErr: Label 'Shopify refund %1 was not found.', Comment = '%1 = Refund Id||is-IS=Shopify endurgreiðsla %1 fannst ekki.';
         ImportedExpectedLbl: Label 'the Id of an imported refund', Comment = 'is-IS=auðkenni innfluttrar endurgreiðslu';
-        ImportFirstLbl: Label 'Import the refund first, or read table 30142 with Data.Records.Get.', Comment = 'is-IS=Fluttu endurgreiðsluna fyrst inn eða lestu töflu 30142 með Data.Records.Get.';
+        ImportFirstLbl: Label 'Import the refund first, or read table 30142 with Data.Records.Get.', Comment = 'is-IS=Flyttu endurgreiðsluna fyrst inn eða lestu töflu 30142 með Data.Records.Get.';
         ProcessedErr: Label 'Shopify refund %1 is already processed.', Comment = '%1 = Refund Id||is-IS=Shopify endurgreiðsla %1 hefur þegar verið unnin.';
         UnprocessedExpectedLbl: Label 'a refund that is not processed', Comment = 'is-IS=endurgreiðsla sem hefur ekki verið unnin';
         NothingToDoLbl: Label 'Nothing to do.', Comment = 'is-IS=Ekkert að gera.';

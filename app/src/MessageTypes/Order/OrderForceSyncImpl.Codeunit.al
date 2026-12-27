@@ -323,8 +323,8 @@ codeunit 73731951 "Order ForceSync Impl ori" implements "Msg Interface ori", "Ms
         PermissionNextLbl: Label 'Ask an administrator for SHOPIFY Full ori and Microsoft Shopify permissions.', Comment = 'is-IS=Biddu kerfisstjóra um SHOPIFY Full ori og Microsoft Shopify heimildir.';
         MissingErr: Label 'Parameter "%1" is required.', Comment = '%1 = parameter name||is-IS=Færibreytan "%1" er nauðsynleg.';
         InvalidErr: Label 'Use JSON integers, with an orderId greater than zero.', Comment = 'is-IS=Notaðu JSON heiltölur og orderId stærra en núll.';
-        InputNextLbl: Label 'Send the existing orderId and expectedCount = 1 to confirm overwriting local data.', Comment = 'is-IS=Sendu fyrirliggjandi orderId og expectedCount = 1 til að staðfesta yfirskrift staðbundinna gagna.';
-        CountErr: Label 'expectedCount must be 1 to confirm overwriting this order.', Comment = 'is-IS=expectedCount verður að vera 1 til að staðfesta yfirskrift þessarar pöntunar.';
+        InputNextLbl: Label 'Send the existing orderId and expectedCount = 1 to confirm overwriting local data.', Comment = 'is-IS=Sendu fyrirliggjandi orderId og expectedCount = 1 til að staðfesta yfirskrifun staðbundinna gagna.';
+        CountErr: Label 'expectedCount must be 1 to confirm overwriting this order.', Comment = 'is-IS=expectedCount verður að vera 1 til að staðfesta yfirskrifun þessarar pöntunar.';
         OrderMissingErr: Label 'The Shopify order does not exist locally.', Comment = 'is-IS=Shopify pöntunin er ekki til staðbundið.';
         ImportNextLbl: Label 'Import the order with Shopify.Order.Import first.', Comment = 'is-IS=Flyttu pöntunina fyrst inn með Shopify.Order.Import.';
         ShopMissingErr: Label 'The Shopify shop was not found.', Comment = 'is-IS=Shopify verslunin fannst ekki.';
