@@ -8,7 +8,7 @@
 
 ### Fixed
 
-- #122: the `Shopify.Order.Import` permission test (codeunit 97472) now proves the refusal: the read role gets `PermissionDenied` without reaching the connector or writing orders, and the same request succeeds with the full role, in 1033 and 1039. Test-only; no new object IDs.
+- #122: the `Shopify.Order.Import` permission test (codeunit 97472) now proves the refusal: the read role gets `PermissionDenied` without reaching the connector or writing orders, and the same request succeeds with the full role, in 1033 and 1039. Test-only; new test permission set 97588 (Execute on `Name/Value Buffer`, which Foundation's daily usage-sync check needs under the lowered roles).
 - #113: Runtime Package workflow synced from core (#1832): a BC major below the app's `application` is skipped with a step-summary line instead of failing. No new object IDs.
 - #109: the Alpaca v2.11 container wait no longer hangs when Test reconnects to the container Default already started. A live app-info answer skips the replayed log, which does not contain `Ready for connections!`. Otherwise Test fails after 10 minutes (5 with no new log line) and Default after 20 minutes (10 with no new log line), with a clear message. No new object IDs.
 - Test `AutoCreditMemoShopIsRefused` (codeunit 97470) passes an explicit language (1033) for its English call so the suite passes when the Bifrost Setup or company language is Icelandic (#96). No new objects.

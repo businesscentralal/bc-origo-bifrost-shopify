@@ -145,6 +145,7 @@ codeunit 97472 "Shopify Order Import Tests ori"
         LowerPermissions.StartLoggingNAVPermissions();
         LowerPermissions.SetExactPermissionSet('BIFROST Read ori');
         LowerPermissions.AddPermissionSet('Shpfy - Read');
+        LowerPermissions.AddPermissionSet('SHPFY DISPATCH ori');
         Response := Support.Execute("Message Type ori"::"Shopify.Order.Import", '{"shopCode":"XMOCK90"}');
         LowerPermissions.StopLoggingNAVPermissions();
         Assert.AreEqual('PermissionDenied', Support.ReadText(Response, 'code'), 'Read role: ' + Format(Response));
@@ -156,6 +157,7 @@ codeunit 97472 "Shopify Order Import Tests ori"
         LowerPermissions.SetExactPermissionSet('BIFROST Full ori');
         LowerPermissions.AddPermissionSet('D365 BUS FULL ACCESS');
         LowerPermissions.AddPermissionSet('Shpfy - Admin');
+        LowerPermissions.AddPermissionSet('SHPFY DISPATCH ori');
         Response := Support.Execute("Message Type ori"::"Shopify.Order.Import", '{"shopCode":"XMOCK90"}');
         LowerPermissions.StopLoggingNAVPermissions();
         GlobalLanguage(PreviousLanguage);
