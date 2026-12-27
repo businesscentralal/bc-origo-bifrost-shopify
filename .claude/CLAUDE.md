@@ -164,6 +164,15 @@ Issue #28 (checked against open PRs on 26 November 2026):
 - Enum extension/value 73731951 `Order ForceSync MsgType ori` / `Shopify.Order.ForceSync`.
 - Test codeunits 97524 `Shopify ForceSync Tests ori`, 97525 `Shopify ForceSync Stub ori`, 97526 `Shopify ForceSync Fixture ori`.
 
+## Issue 121 help-example regression objects
+
+| Type | ID | Object |
+| --- | --- | --- |
+| Test Codeunit | 97594 | Shopify Example Tests ori |
+| Test PermissionSet | 97594 | SHPFY EXAMPLE TEST ori |
+
+Checked main and all open PRs (none) before allocation. Tests enumerate every Shopify message type and every contract example without executing requests or creating fixtures.
+
 ## Microsoft source
 Wrapped Microsoft app: Shopify Connector (`ec255f57-31d0-4ca2-b751-f2fa7c745abb`, minimum 28.0.0.0). Source: https://github.com/microsoft/BCApps/tree/main/src/Apps/W1/Shopify
 Read it there before designing message types.

@@ -196,7 +196,7 @@ codeunit 73732050 "Product AddVariants Impl ori" implements "Msg Interface ori",
     var
         ContractMgt: Codeunit "Msg Contract Mgt ori";
     begin
-        Examples.Add(ContractMgt.Example('Add two items as variants', '{"productId":123456,"itemNos":["1000","1001"],"expectedCount":2}',
+        Examples.Add(ContractMgt.Example('Add two items as variants', '{"type":"Shopify.Product.AddItemsAsVariants","data":{"productId":123456,"itemNos":["1000","1001"],"expectedCount":2}}',
             '{"status":"Success","productId":123456,"shopCode":"MAIN","itemsRequested":2,"variantsAdded":2,"results":[{"itemNo":"1000","outcome":"Added","message":""},{"itemNo":"1001","outcome":"Added","message":""}]}'));
         exit(true);
     end;
