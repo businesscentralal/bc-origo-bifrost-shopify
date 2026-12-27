@@ -113,20 +113,58 @@ codeunit 97472 "Shopify Order Import Tests ori"
         Cleanup();
     end;
 
-    /// <summary>A caller without the app permissions is refused.</summary>
+    /// <summary>The read role is refused before the connector, while the full role runs the same request, in English.</summary>
     [Test]
     procedure CallerWithoutPermissionIsRefused()
+    begin
+        CheckImportPermission(1033);
+    end;
+
+    /// <summary>The read role is refused before the connector, while the full role runs the same request, in Icelandic.</summary>
+    [Test]
+    procedure CallerWithoutPermissionIsRefusedIcelandic()
+    begin
+        CheckImportPermission(1039);
+    end;
+
+    // #122: same request and same mock shop for both roles; the connector report is replaced, so Shopify is never contacted.
+    local procedure CheckImportPermission(LanguageId: Integer)
     var
+        OrderHeader: Record "Shpfy Order Header";
+        Support: Codeunit "Shopify Success Support ori";
+        ConnectorStub: Codeunit "Shopify Success Stub ori";
         Response: JsonObject;
+        PreviousLanguage: Integer;
     begin
         Initialize();
-        SeedShop(true);
+        Support.Seed();
+        BindSubscription(ConnectorStub);
+        PreviousLanguage := GlobalLanguage();
+        GlobalLanguage(LanguageId);
+
         LowerPermissions.StartLoggingNAVPermissions();
         LowerPermissions.SetExactPermissionSet('BIFROST Read ori');
-        Response := ExecuteRaw('{"shopCode":"' + ShopCodeTok + '"}');
+        LowerPermissions.AddPermissionSet('Shpfy - Read');
+        Response := Support.Execute("Message Type ori"::"Shopify.Order.Import", '{"shopCode":"XMOCK90"}');
         LowerPermissions.StopLoggingNAVPermissions();
-        Assert.AreNotEqual('Success', ReadText(Response, 'status'), 'Caller without permission must be refused.');
-        Cleanup();
+        Assert.AreEqual('PermissionDenied', Support.ReadText(Response, 'code'), 'Read role: ' + Format(Response));
+        Assert.AreEqual(0, ConnectorStub.GetImportCalls(), 'Read role never reaches the connector.');
+        OrderHeader.SetRange("Shop Code", 'XMOCK90');
+        Assert.RecordIsEmpty(OrderHeader);
+
+        LowerPermissions.StartLoggingNAVPermissions();
+        LowerPermissions.SetExactPermissionSet('BIFROST Full ori');
+        LowerPermissions.AddPermissionSet('D365 BUS FULL ACCESS');
+        LowerPermissions.AddPermissionSet('Shpfy - Admin');
+        Response := Support.Execute("Message Type ori"::"Shopify.Order.Import", '{"shopCode":"XMOCK90"}');
+        LowerPermissions.StopLoggingNAVPermissions();
+        GlobalLanguage(PreviousLanguage);
+        UnbindSubscription(ConnectorStub);
+        Assert.AreEqual('Success', Support.ReadText(Response, 'status'), 'Full role: ' + Format(Response));
+        Assert.AreEqual(1, ConnectorStub.GetImportCalls(), 'Full role reaches the connector once.');
+
+        Support.Cleanup();
+        Support.AssertClean();
     end;
 
     local procedure Initialize()
