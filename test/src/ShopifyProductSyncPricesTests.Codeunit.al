@@ -1,13 +1,14 @@
 namespace Origo.Bifrost.Shopify.Test;
 
-using Microsoft.Integration.Shopify;
 using Microsoft.Finance.GeneralLedger.Setup;
 using Microsoft.Finance.VAT.Setup;
+using Microsoft.Integration.Shopify;
 using Microsoft.Inventory.Item;
 using Microsoft.Inventory.Setup;
 using Microsoft.Sales.Document;
 using Origo.Bifrost;
 using System.TestLibraries.Utilities;
+using System.Utilities;
 
 /// <summary>
 /// Issue #9: Shopify.Product.SyncPrices. The call that sends changed variant prices to the live Shopify GraphQL API
@@ -23,6 +24,9 @@ codeunit 97440 "Shpfy Prod SyncPrices Test ori"
         Assert: Codeunit "Library Assert";
         LowerPermissions: Codeunit "Library - Lower Permissions";
         ShopCodeTok: Label 'BIFT9', Locked = true;
+        SyncPricesFailureEnuTok: Label 'Can not send the prices of shop BIFT9 to Shopify.', Locked = true;
+        SyncPricesFailureIslTok: Label 'Ekki er hægt að senda verð verslunar BIFT9 til Shopify.', Locked = true;
+        UnsupportedTestLanguageErr: Label 'Unsupported connector expectation language: %1.', Locked = true;
 
     /// <summary>An enabled shop without mapped products runs the connector price sync and succeeds with nothing to send.</summary>
     [Test]
@@ -56,6 +60,7 @@ codeunit 97440 "Shpfy Prod SyncPrices Test ori"
         Assert.AreEqual('Error', ReadText(Response, 'status'), 'Connector failure status.');
         Assert.AreEqual('BusinessCentralError', ReadText(Response, 'code'), 'Connector failure code.');
         ResponseText := ReadText(Response, 'error');
+        Assert.IsTrue(ResponseText.StartsWith(ExpectedSyncPricesFailure()), 'The app refusal sentence must use the test session language: ' + ResponseText);
         Shop.Get(ShopCodeTok);
         ShopRef.GetTable(Shop);
         Assert.IsTrue(ResponseText.Contains(ShopRef.Field(2).Caption()), 'The refusal must name the connector cause (missing Shopify Admin URL), not a setup failure: ' + ResponseText);
@@ -285,16 +290,35 @@ codeunit 97440 "Shpfy Prod SyncPrices Test ori"
     local procedure ExecuteRaw(RequestText: Text) ResponseJson: JsonObject
     var
         Dispatcher: Codeunit "Dispatcher ori";
+        ResponseTempBlob: Codeunit "Temp Blob";
         RequestContent: BigText;
         ResponseContent: BigText;
+        ResponseStream: InStream;
         ResponseContentType: Text[100];
         MessageVersion: Enum "Message Version ori";
+        EmptyTaskId: Guid;
+        MessageId: Guid;
+        ResponseTime: Duration;
         ResponseText: Text;
     begin
         RequestContent.AddText(RequestText);
-        Dispatcher.Execute("Message Type ori"::"Shopify.Product.SyncPrices", MessageVersion, '', '', 'application/json', RequestContent, ResponseContent, ResponseContentType);
+        Dispatcher.EnqueueAndProcess("Message Type ori"::"Shopify.Product.SyncPrices", MessageVersion, '', '', 'application/json', RequestContent, EmptyTaskId, GlobalLanguage(), MessageId, ResponseTempBlob, ResponseContentType, ResponseTime, true);
+        ResponseTempBlob.CreateInStream(ResponseStream, TextEncoding::UTF8);
+        ResponseContent.Read(ResponseStream);
         ResponseContent.GetSubText(ResponseText, 1);
         ResponseJson.ReadFrom(ResponseText);
+    end;
+
+    local procedure ExpectedSyncPricesFailure(): Text
+    begin
+        case GlobalLanguage() of
+            1033:
+                exit(SyncPricesFailureEnuTok);
+            1039:
+                exit(SyncPricesFailureIslTok);
+            else
+                Error(UnsupportedTestLanguageErr, GlobalLanguage());
+        end;
     end;
 
     local procedure ReadText(JsonObj: JsonObject; PropertyName: Text): Text
