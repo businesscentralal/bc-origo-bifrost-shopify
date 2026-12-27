@@ -87,7 +87,7 @@ codeunit 73732040 "Product AddItems Impl ori" implements "Msg Interface ori", "M
     procedure GetParameters(var Parameters: JsonArray): Boolean
     var
         ContractMgt: Codeunit "Msg Contract Mgt ori";
-        ShopCodeParamLbl: Label 'The code of an enabled Shopify shop, e.g. from Data.Records.Get on table 30102.', Comment = 'is-IS=Kóði virkrar Shopify verslunar, t.d. úr Data.Records.Get á töflu 30102.';
+        ShopCodeParamLbl: Label 'The code of an enabled Shopify shop, e.g. from Data.Records.Get on table 30102. Send it as text; a number or boolean is read as its text.', Locked = true;
         ItemNosParamLbl: Label 'Array of 1 to %1 item numbers (text, at most 20 characters each), e.g. ["1896-S","1900-S"]. Every item must exist.', Comment = '%1 = maximum number of items||is-IS=Fylki með 1 til %1 vörunúmerum (texti, mest 20 stafir hvert), t.d. ["1896-S","1900-S"]. Allar vörurnar verða að vera til.';
     begin
         Parameters.Add(ContractMgt.Parameter('shopCode', 'string', true, ShopCodeParamLbl));
@@ -126,7 +126,7 @@ codeunit 73732040 "Product AddItems Impl ori" implements "Msg Interface ori", "M
         MissingWhenLbl: Label 'The request has no shopCode or no itemNos. Nothing was changed.', Comment = 'is-IS=Beiðnin hefur ekkert shopCode eða ekkert itemNos. Engu var breytt.';
         MissingNextLbl: Label 'Send data.shopCode and data.itemNos.', Comment = 'is-IS=Sendu data.shopCode og data.itemNos.';
         InvalidMsgLbl: Label 'Parameter "{name}" has an invalid value.', Comment = 'is-IS=Færibreytan "{name}" hefur ógilt gildi.';
-        InvalidWhenLbl: Label 'shopCode is empty or longer than 20 characters, or itemNos is not an array of 1 to 100 item numbers of at most 20 characters. Nothing was changed.', Comment = 'is-IS=shopCode er autt eða lengra en 20 stafir, eða itemNos er ekki fylki með 1 til 100 vörunúmerum, mest 20 stafir hvert. Engu var breytt.';
+        InvalidWhenLbl: Label 'shopCode is empty, null, an object, an array or longer than 20 characters, or itemNos is not an array of 1 to 100 item numbers of at most 20 characters. Nothing was changed.', Locked = true;
         InvalidNextLbl: Label 'Send the shop code as text and the item numbers as an array of text.', Comment = 'is-IS=Sendu kóða verslunarinnar sem texta og vörunúmerin sem fylki af texta.';
         NotFoundMsgLbl: Label 'Shopify shop {code} or item {no} was not found.', Comment = 'is-IS=Shopify verslun {code} eða vara {no} fannst ekki.';
         NotFoundWhenLbl: Label 'No shop has this code, or one of the item numbers is not an item. Nothing was changed.', Comment = 'is-IS=Engin verslun hefur þennan kóða, eða eitt vörunúmeranna er ekki vara. Engu var breytt.';

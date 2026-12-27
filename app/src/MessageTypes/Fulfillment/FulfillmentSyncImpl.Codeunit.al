@@ -89,7 +89,7 @@ codeunit 73731980 "Fulfillment Sync Impl ori" implements "Msg Interface ori", "M
     var
         ContractMgt: Codeunit "Msg Contract Mgt ori";
     begin
-        Parameters.Add(ContractMgt.Parameter('shipmentNo', 'string', true, 'The No. of the posted sales shipment, e.g. from Data.Records.Get on table 110.'));
+        Parameters.Add(ContractMgt.Parameter('shipmentNo', 'string', true, 'The No. of the posted sales shipment, e.g. from Data.Records.Get on table 110. Send it as text; a number or boolean is read as its text.'));
         exit(true);
     end;
 
@@ -118,7 +118,7 @@ codeunit 73731980 "Fulfillment Sync Impl ori" implements "Msg Interface ori", "M
         ContractMgt: Codeunit "Msg Contract Mgt ori";
     begin
         Errors.Add(ContractMgt.ErrorEntry("Bifrost Error Code ori"::MissingParameter, 'Parameter "shipmentNo" is required.', 'The request has no shipmentNo. Nothing was changed.', 'Send data.shipmentNo with the posted shipment No.'));
-        Errors.Add(ContractMgt.ErrorEntry("Bifrost Error Code ori"::InvalidParameterFormat, 'Parameter "shipmentNo" must be text of at most 20 characters.', 'The value is empty or too long. Nothing was changed.', 'Send the posted sales shipment No.'));
+        Errors.Add(ContractMgt.ErrorEntry("Bifrost Error Code ori"::InvalidParameterFormat, 'Parameter "shipmentNo" must be text of at most 20 characters.', 'The value is empty, null, an object, an array or longer than 20 characters. Nothing was changed.', 'Send the posted sales shipment No.'));
         Errors.Add(ContractMgt.ErrorEntry("Bifrost Error Code ori"::RecordNotFound, 'Posted sales shipment {no} was not found.', 'No posted sales shipment has this No. Nothing was changed.', 'Read table 110 with Data.Records.Get.'));
         Errors.Add(ContractMgt.ErrorEntry("Bifrost Error Code ori"::PreconditionFailed, 'Shipment {no} does not belong to a Shopify order, was already sent, or has no item lines to send.', 'The shipment cannot be fulfilled in Shopify. Nothing was changed.', 'Use a shipment of an imported Shopify order that has item lines and no fulfillment yet.'));
         Errors.Add(ContractMgt.ErrorEntry("Bifrost Error Code ori"::BusinessCentralError, 'Can not send shipment {no} to Shopify.', 'Shopify or the connector refused or did not answer, or Shopify created no fulfillment. The shipment keeps its previous state and nothing is stored.', 'Fix the cause named in the text (shop connection, fulfillment order), then call again.'));

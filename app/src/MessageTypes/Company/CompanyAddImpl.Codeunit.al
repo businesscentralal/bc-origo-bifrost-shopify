@@ -89,7 +89,7 @@ codeunit 73732070 "Company Add Impl ori" implements "Msg Interface ori", "Msg Di
     procedure GetParameters(var Parameters: JsonArray): Boolean
     var
         ContractMgt: Codeunit "Msg Contract Mgt ori";
-        ShopCodeParamLbl: Label 'The code of an enabled Shopify shop, e.g. from Data.Records.Get on table 30102.', Comment = 'is-IS=Kóði virkrar Shopify verslunar, t.d. úr Data.Records.Get á töflu 30102.';
+        ShopCodeParamLbl: Label 'The code of an enabled Shopify shop, e.g. from Data.Records.Get on table 30102. Send it as text; a number or boolean is read as its text.', Locked = true;
         CustomerNosParamLbl: Label 'Array of 1 to %1 customer numbers (text, at most 20 characters each), e.g. ["10000","20000"]. Every customer must exist. A repeated number is kept once. expectedCount is the length of the array as sent.', Comment = '%1 = maximum number of customers||is-IS=Fylki með 1 til %1 viðskiptavinarnúmerum (texti, mest 20 stafir hvert), t.d. ["10000","20000"]. Allir viðskiptavinirnir verða að vera til. Endurtekið númer er geymt einu sinni. expectedCount er lengd fylkisins eins og það er sent.';
         ExpectedCountParamLbl: Label 'Integer equal to the number of entries in customerNos, including any repeat. The call is refused when it differs.', Comment = 'is-IS=Heiltala jöfn fjölda færslna í customerNos, að meðtöldum endurtekningum. Kallinu er hafnað þegar hún er önnur.';
     begin
@@ -136,7 +136,7 @@ codeunit 73732070 "Company Add Impl ori" implements "Msg Interface ori", "Msg Di
         MissingWhenLbl: Label 'The request has no shopCode, no customerNos or no expectedCount. Nothing was changed.', Comment = 'is-IS=Beiðnin hefur ekkert shopCode, ekkert customerNos eða ekkert expectedCount. Engu var breytt.';
         MissingNextLbl: Label 'Send data.shopCode, data.customerNos and data.expectedCount.', Comment = 'is-IS=Sendu data.shopCode, data.customerNos og data.expectedCount.';
         InvalidMsgLbl: Label 'Parameter "{name}" has an invalid value.', Comment = 'is-IS=Færibreytan "{name}" hefur ógilt gildi.';
-        InvalidWhenLbl: Label 'shopCode is empty or longer than 20 characters, customerNos is not an array of 1 to 100 customer numbers of at most 20 characters, or expectedCount is not an integer equal to the length of customerNos. Nothing was changed.', Comment = 'is-IS=shopCode er autt eða lengra en 20 stafir, customerNos er ekki fylki með 1 til 100 viðskiptavinarnúmerum, mest 20 stafir hvert, eða expectedCount er ekki heiltala jöfn lengd customerNos. Engu var breytt.';
+        InvalidWhenLbl: Label 'shopCode is empty, null, an object, an array or longer than 20 characters, customerNos is not an array of 1 to 100 customer numbers of at most 20 characters, or expectedCount is not an integer equal to the length of customerNos. Nothing was changed.', Locked = true;
         InvalidNextLbl: Label 'Send the shop code as text, the customer numbers as an array of text, and expectedCount as the number of entries in that array.', Comment = 'is-IS=Sendu kóða verslunarinnar sem texta, viðskiptavinarnúmerin sem fylki af texta og expectedCount sem fjölda færslna í því fylki.';
         NotFoundMsgLbl: Label 'Shopify shop {code} or customer {no} was not found.', Comment = 'is-IS=Shopify verslun {code} eða viðskiptavinur {no} fannst ekki.';
         NotFoundWhenLbl: Label 'No shop has this code, or one of the customer numbers is not a customer. Nothing was changed.', Comment = 'is-IS=Engin verslun hefur þennan kóða, eða eitt viðskiptavinarnúmeranna er ekki viðskiptavinur. Engu var breytt.';

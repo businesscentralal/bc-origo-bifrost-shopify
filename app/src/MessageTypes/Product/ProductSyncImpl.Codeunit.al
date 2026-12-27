@@ -85,7 +85,7 @@ codeunit 73732010 "Product Sync Impl ori" implements "Msg Interface ori", "Msg D
     procedure GetParameters(var Parameters: JsonArray): Boolean
     var
         ContractMgt: Codeunit "Msg Contract Mgt ori";
-        ShopCodeParamLbl: Label 'The code of the Shopify shop, e.g. from Data.Records.Get on table 30102.', Comment = 'is-IS=Kóði Shopify verslunarinnar, t.d. úr Data.Records.Get á töflu 30102.';
+        ShopCodeParamLbl: Label 'The code of the Shopify shop, e.g. from Data.Records.Get on table 30102. Send it as text; a number or boolean is read as its text.', Locked = true;
     begin
         Parameters.Add(ContractMgt.Parameter('shopCode', 'string', true, ShopCodeParamLbl));
         exit(true);
@@ -120,7 +120,7 @@ codeunit 73732010 "Product Sync Impl ori" implements "Msg Interface ori", "Msg D
         MissingWhenLbl: Label 'The request has no shopCode. Nothing was changed.', Comment = 'is-IS=Beiðnin hefur ekkert shopCode. Engu var breytt.';
         MissingNextLbl: Label 'Send data.shopCode with the Shopify shop code.', Comment = 'is-IS=Sendu data.shopCode með kóða Shopify verslunarinnar.';
         InvalidMsgLbl: Label 'Parameter "shopCode" must be text of at most 20 characters.', Comment = 'is-IS=Færibreytan "shopCode" verður að vera texti, mest 20 stafir.';
-        InvalidWhenLbl: Label 'The value is empty or too long. Nothing was changed.', Comment = 'is-IS=Gildið er tómt eða of langt. Engu var breytt.';
+        InvalidWhenLbl: Label 'The value is empty, null, an object, an array or longer than 20 characters. Nothing was changed.', Locked = true;
         InvalidNextLbl: Label 'Send the Shopify shop code as text.', Comment = 'is-IS=Sendu kóða Shopify verslunarinnar sem texta.';
         NotFoundMsgLbl: Label 'Shopify shop {code} was not found.', Comment = 'is-IS=Shopify verslun {code} fannst ekki.';
         NotFoundWhenLbl: Label 'No shop has this code. Nothing was changed.', Comment = 'is-IS=Engin verslun hefur þennan kóða. Engu var breytt.';
