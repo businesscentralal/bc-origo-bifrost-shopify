@@ -1,5 +1,11 @@
 # Changelog
 
+## [29.0.1.0] - Unreleased
+
+### Fixed
+
+- #123: Shopify test codeunits 97440 and 97527 dispatch in the test session language without committing, independently of the Bifrost default language. The price-sync refusal test also checks the app sentence in English and Icelandic while preserving the connector's original error text. No new object IDs.
+
 ## [29.0.0.0] - Unreleased
 
 ### Changed
@@ -9,6 +15,7 @@
 ### Fixed
 
 - #120: Correct Icelandic import instructions (Flyttu) and overwrite confirmations (yfirskrifun) in Shopify next steps and refusals, including the matching XLIFF translations. No new object IDs.
+- #122: the `Shopify.Order.Import` permission test (codeunit 97472) now proves the refusal: the read role gets `PermissionDenied` without reaching the connector or writing orders, and the same request succeeds with the full role, in 1033 and 1039. Test-only; new test permission set 97588 (Execute on `Name/Value Buffer`, which Foundation's daily usage-sync check needs under the lowered roles).
 - #121: `Shopify.Product.AddItemsAsVariants` help wraps its example parameters in the complete `type`/`data` request envelope. Every example of every Shopify message type is checked through the public contract interface, including under the Read role. New test codeunit and test permission set 97594.
 
 - #113: Runtime Package workflow synced from core (#1832): a BC major below the app's `application` is skipped with a step-summary line instead of failing. No new object IDs.
