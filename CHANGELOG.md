@@ -1,5 +1,11 @@
 # Changelog
 
+## [29.0.1.0] - Unreleased
+
+### Fixed
+
+- #123: Shopify test codeunits 97440 and 97527 dispatch in the test session language without committing, independently of the Bifrost default language. The price-sync refusal test also checks the app sentence in English and Icelandic while preserving the connector's original error text. No new object IDs.
+
 ## [29.0.0.0] - Unreleased
 
 ### Changed
@@ -8,7 +14,6 @@
 
 ### Fixed
 
-- #123: Shopify test codeunits 97440 and 97527 dispatch in the test session language without committing, independently of the Bifrost default language. The price-sync refusal test also checks the app sentence in English and Icelandic while preserving the connector's original error text. No new object IDs.
 - #121: `Shopify.Product.AddItemsAsVariants` help wraps its example parameters in the complete `type`/`data` request envelope. Every example of every Shopify message type is checked through the public contract interface, including under the Read role. New test codeunit and test permission set 97594.
 
 - #113: Runtime Package workflow synced from core (#1832): a BC major below the app's `application` is skipped with a step-summary line instead of failing. No new object IDs.
