@@ -8,7 +8,7 @@ using System.TestLibraries.Utilities;
 
 /// <summary>
 /// Issue #30: self-seeded fixture for MCP checks of Shopify.Refund.CreateCreditMemo. SeedFixture commits a shop,
-/// order and two refunds; RemoveFixture deletes them again together with any credit memo that was created.
+/// order and four refunds; RemoveFixture deletes them again together with any credit memo that was created.
 /// Run in this order, the two functions leave no data behind.
 /// </summary>
 codeunit 97402 "Shopify Refund MCP Fixture ori"
@@ -21,7 +21,7 @@ codeunit 97402 "Shopify Refund MCP Fixture ori"
         Assert: Codeunit "Library Assert";
         ShopCodeTok: Label 'MCP30', Locked = true;
 
-    /// <summary>Seeds shop MCP30 with a processed order (refund 940000011) and an unprocessed order (refund 940000012).</summary>
+    /// <summary>Seeds shop MCP30 with a processed order (refund 940000011), an unprocessed order (refund 940000012), a refund with a line counted at order import (940000013) and one with a pending transaction (940000014).</summary>
     [Test]
     procedure A1SeedFixture()
     var
@@ -46,6 +46,9 @@ codeunit 97402 "Shopify Refund MCP Fixture ori"
         Shop.Modify();
         SeedRefund(940000011, 930000011, Customer."No.", true);
         SeedRefund(940000012, 930000012, Customer."No.", false);
+        SeedRefund(940000013, 930000013, Customer."No.", true);
+        SeedRefund(940000014, 930000014, Customer."No.", true);
+        SeedNotReady(940000013, 940000014);
         Commit();
         Assert.IsTrue(Shop.Get(ShopCodeTok), 'Fixture shop exists.');
     end;
@@ -83,6 +86,25 @@ codeunit 97402 "Shopify Refund MCP Fixture ori"
         RefundHeader.Insert();
     end;
 
+    local procedure SeedNotReady(CountedRefundId: BigInteger; PendingRefundId: BigInteger)
+    var
+        RefundLine: Record "Shpfy Refund Line";
+        OrderTransaction: Record "Shpfy Order Transaction";
+    begin
+        RefundLine.Init();
+        RefundLine."Refund Id" := CountedRefundId;
+        RefundLine."Refund Line Id" := 950000011;
+        RefundLine."Can Create Credit Memo" := false;
+        RefundLine.Insert();
+        OrderTransaction.Init();
+        OrderTransaction."Shopify Transaction Id" := 960000011;
+        OrderTransaction."Shopify Order Id" := 930000014;
+        OrderTransaction."Refund Id" := PendingRefundId;
+        OrderTransaction.Type := "Shpfy Transaction Type"::Refund;
+        OrderTransaction.Status := "Shpfy Transaction Status"::Pending;
+        OrderTransaction.Insert();
+    end;
+
     local procedure RemoveAll()
     var
         Shop: Record "Shpfy Shop";
@@ -91,21 +113,27 @@ codeunit 97402 "Shopify Refund MCP Fixture ori"
         DocLink: Record "Shpfy Doc. Link To Doc.";
         SalesHeader: Record "Sales Header";
         Customer: Record Customer;
+        RefundLine: Record "Shpfy Refund Line";
+        OrderTransaction: Record "Shpfy Order Transaction";
         CustomerNo: Code[20];
     begin
         OrderHeader.SetRange("Shop Code", ShopCodeTok);
         if OrderHeader.FindFirst() then
             CustomerNo := OrderHeader."Sell-to Customer No.";
         DocLink.SetRange("Shopify Document Type", "Shpfy Shop Document Type"::"Shopify Shop Refund");
-        DocLink.SetFilter("Shopify Document Id", '940000011|940000012');
+        DocLink.SetFilter("Shopify Document Id", '940000011..940000014');
         if DocLink.FindSet() then
             repeat
                 if SalesHeader.Get(SalesHeader."Document Type"::"Credit Memo", DocLink."Document No.") then
                     SalesHeader.Delete(true);
             until DocLink.Next() = 0;
         DocLink.DeleteAll();
-        RefundHeader.SetFilter("Refund Id", '940000011|940000012');
+        RefundHeader.SetFilter("Refund Id", '940000011..940000014');
         RefundHeader.DeleteAll(true);
+        RefundLine.SetFilter("Refund Id", '940000011..940000014');
+        RefundLine.DeleteAll();
+        OrderTransaction.SetFilter("Refund Id", '940000011..940000014');
+        OrderTransaction.DeleteAll();
         OrderHeader.DeleteAll(true);
         if Shop.Get(ShopCodeTok) then
             Shop.Delete(true);

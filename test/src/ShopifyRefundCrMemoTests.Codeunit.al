@@ -210,7 +210,6 @@ codeunit 97401 "Shopify Refund Tests ori"
     var
         Response: JsonObject;
         RefundId: BigInteger;
-        PreviousLanguage: Integer;
         Index: Integer;
         Before: Integer;
     begin
@@ -220,10 +219,7 @@ codeunit 97401 "Shopify Refund Tests ori"
             SeedRefundLine(RefundId, 950000000 + Index, false);
         SeedRefundLine(RefundId, 950000009, true);
         Before := CreditMemoCount();
-        PreviousLanguage := GlobalLanguage();
-        GlobalLanguage(LanguageId);
-        Response := Execute(RefundId);
-        GlobalLanguage(PreviousLanguage);
+        Response := ExecuteInLanguage(RefundId, LanguageId);
         AssertRefusal(Response, 'PreconditionFailed', ExpectedError, ExpectedNextStep);
         AssertRefundUntouched(RefundId, Before);
         Cleanup();
@@ -233,17 +229,13 @@ codeunit 97401 "Shopify Refund Tests ori"
     var
         Response: JsonObject;
         RefundId: BigInteger;
-        PreviousLanguage: Integer;
         Before: Integer;
     begin
         Initialize();
         RefundId := SeedRefund(true, true);
         SeedTransaction(960000001, RefundId, "Shpfy Transaction Type"::Refund, "Shpfy Transaction Status"::Pending);
         Before := CreditMemoCount();
-        PreviousLanguage := GlobalLanguage();
-        GlobalLanguage(LanguageId);
-        Response := Execute(RefundId);
-        GlobalLanguage(PreviousLanguage);
+        Response := ExecuteInLanguage(RefundId, LanguageId);
         AssertRefusal(Response, 'PreconditionFailed', ExpectedError, ExpectedNextStep);
         AssertRefundUntouched(RefundId, Before);
         Cleanup();
@@ -254,18 +246,14 @@ codeunit 97401 "Shopify Refund Tests ori"
         SilentRefusal: Codeunit "Shopify Silent Refusal ori";
         Response: JsonObject;
         RefundId: BigInteger;
-        PreviousLanguage: Integer;
         Before: Integer;
     begin
         Initialize();
         RefundId := SeedRefund(true, true);
         Before := CreditMemoCount();
-        PreviousLanguage := GlobalLanguage();
-        GlobalLanguage(LanguageId);
         BindSubscription(SilentRefusal);
-        Response := Execute(RefundId);
+        Response := ExecuteInLanguage(RefundId, LanguageId);
         UnbindSubscription(SilentRefusal);
-        GlobalLanguage(PreviousLanguage);
         AssertRefusal(Response, 'BusinessCentralError', ExpectedError, ExpectedNextStep);
         Assert.AreEqual(Before, CreditMemoCount(), 'No credit memo.');
         Cleanup();
@@ -430,6 +418,25 @@ codeunit 97401 "Shopify Refund Tests ori"
     local procedure Execute(RefundId: BigInteger): JsonObject
     begin
         exit(ExecuteRaw('{"refundId":' + Format(RefundId, 0, 9) + '}'));
+    end;
+
+    // Dispatcher.Execute answers in the Bifrost default language, so the language checks pass an explicit language id.
+    local procedure ExecuteInLanguage(RefundId: BigInteger; LanguageId: Integer) ResponseJson: JsonObject
+    var
+        Dispatcher: Codeunit "Dispatcher ori";
+        RequestContent: BigText;
+        ResponseContent: BigText;
+        ResponseContentType: Text[100];
+        EmptyTaskId: Guid;
+        MessageId: Guid;
+        ResponseTime: Duration;
+        ResponseText: Text;
+    begin
+        RequestContent.AddText('{"refundId":' + Format(RefundId, 0, 9) + '}');
+        Commit();
+        Dispatcher.EnqueueAndProcess("Message Type ori"::"Shopify.Refund.CreateCreditMemo", "Message Version ori"::"1.0", '', '', 'application/json', RequestContent, EmptyTaskId, LanguageId, MessageId, ResponseContent, ResponseContentType, ResponseTime);
+        ResponseContent.GetSubText(ResponseText, 1);
+        ResponseJson.ReadFrom(ResponseText);
     end;
 
     local procedure ExecuteRaw(RequestText: Text) ResponseJson: JsonObject
