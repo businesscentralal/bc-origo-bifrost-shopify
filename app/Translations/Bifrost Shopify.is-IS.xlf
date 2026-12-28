@@ -3657,6 +3657,18 @@
           <note from="Developer" annotates="general" priority="2">is-IS=Notað til að senda núverandi söluverð (og samanburðarverð og einingarkostnað) þegar tengdra vara til Shopify fyrir eina verslun. Býr ekki til vörur og flytur ekkert inn.</note>
           <note from="Xliff Generator" annotates="general" priority="3">Codeunit Product SyncPrices Impl ori - Method GetSelectionDescription - NamedType SelectionLbl</note>
         </trans-unit>
+        <trans-unit id="Codeunit 4086981307 - Method 3571782927 - NamedType 1325842457" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Business Central gave no reason.</source>
+          <target>Business Central gaf enga ástæðu.</target>
+          <note from="Developer" annotates="general" priority="2">is-IS=Business Central gaf enga ástæðu.</note>
+          <note from="Xliff Generator" annotates="general" priority="3">Codeunit Refund CrMemo Impl ori - Method ExecuteBifrostTask - NamedType NoReasonLbl</note>
+        </trans-unit>
+        <trans-unit id="Codeunit 4086981307 - Method 3571782927 - NamedType 1293490260" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Open the refund in Business Central.</source>
+          <target>Opnaðu endurgreiðsluna í Business Central.</target>
+          <note from="Developer" annotates="general" priority="2">is-IS=Opnaðu endurgreiðsluna í Business Central.</note>
+          <note from="Xliff Generator" annotates="general" priority="3">Codeunit Refund CrMemo Impl ori - Method ExecuteBifrostTask - NamedType OpenRefundLbl</note>
+        </trans-unit>
         <trans-unit id="Codeunit 4086981307 - Method 3571782927 - NamedType 64258721" size-unit="char" translate="yes" xml:space="preserve">
           <source>You do not have the permissions to create credit memos from Shopify refunds.</source>
           <target>Þú hefur ekki heimildir til að búa til kreditreikninga úr Shopify endurgreiðslum.</target>
@@ -3794,6 +3806,48 @@
           <target>Notað fyrir innflutta Shopify endurgreiðslu þar sem verslun er stillt á Auto Create Credit Memo og enginn kreditreikningur er til. Flytur ekki inn endurgreiðslur frá Shopify og bókar ekki kreditreikninginn.</target>
           <note from="Developer" annotates="general" priority="2">is-IS=Notað fyrir innflutta Shopify endurgreiðslu þar sem verslun er stillt á Auto Create Credit Memo og enginn kreditreikningur er til. Flytur ekki inn endurgreiðslur frá Shopify og bókar ekki kreditreikninginn.</note>
           <note from="Xliff Generator" annotates="general" priority="3">Codeunit Refund CrMemo Impl ori - Method GetSelectionDescription - NamedType SelectionLbl</note>
+        </trans-unit>
+        <trans-unit id="Codeunit 4086981307 - Method 2745767557 - NamedType 902683105" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Refund line %2 of Shopify refund %1 was already counted when the order was imported and reduced the order.</source>
+          <target>Endurgreiðslulína %2 í Shopify endurgreiðslu %1 var þegar tekin til greina við innflutning pöntunarinnar og lækkaði pöntunina.</target>
+          <note from="Developer" annotates="general" priority="2">%1 = Refund Id, %2 = Refund Line Id||is-IS=Endurgreiðslulína %2 í Shopify endurgreiðslu %1 var þegar tekin til greina við innflutning pöntunarinnar og lækkaði pöntunina.</note>
+          <note from="Xliff Generator" annotates="general" priority="3">Codeunit Refund CrMemo Impl ori - Method RefuseCountedRefundLines - NamedType OneLineErr</note>
+        </trans-unit>
+        <trans-unit id="Codeunit 4086981307 - Method 2745767557 - NamedType 1196014879" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Shopify refund %1 has %3 refund lines that were already counted when the order was imported and reduced the order. The first is line %2.</source>
+          <target>Endurgreiðslulínur í Shopify endurgreiðslu %1 voru þegar teknar til greina við innflutning pöntunarinnar og lækkuðu pöntunina. Fjöldi lína: %3. Sú fyrsta er %2.</target>
+          <note from="Developer" annotates="general" priority="2">%1 = Refund Id, %2 = Refund Line Id, %3 = number of lines||is-IS=Endurgreiðslulínur í Shopify endurgreiðslu %1 voru þegar teknar til greina við innflutning pöntunarinnar og lækkuðu pöntunina. Fjöldi lína: %3. Sú fyrsta er %2.</note>
+          <note from="Xliff Generator" annotates="general" priority="3">Codeunit Refund CrMemo Impl ori - Method RefuseCountedRefundLines - NamedType MoreLinesErr</note>
+        </trans-unit>
+        <trans-unit id="Codeunit 4086981307 - Method 2745767557 - NamedType 3586354225" size-unit="char" translate="yes" xml:space="preserve">
+          <source>a refund whose lines were not counted at order import</source>
+          <target>endurgreiðsla þar sem línurnar voru ekki teknar til greina við innflutning pöntunar</target>
+          <note from="Developer" annotates="general" priority="2">is-IS=endurgreiðsla þar sem línurnar voru ekki teknar til greina við innflutning pöntunar</note>
+          <note from="Xliff Generator" annotates="general" priority="3">Codeunit Refund CrMemo Impl ori - Method RefuseCountedRefundLines - NamedType ReadyExpectedLbl</note>
+        </trans-unit>
+        <trans-unit id="Codeunit 4086981307 - Method 2745767557 - NamedType 2315256494" size-unit="char" translate="yes" xml:space="preserve">
+          <source>No credit memo is needed for these lines. Compare the order with the refund lines (table 30145).</source>
+          <target>Ekki þarf kreditreikning fyrir þessar línur. Berðu pöntunina saman við endurgreiðslulínurnar (tafla 30145).</target>
+          <note from="Developer" annotates="general" priority="2">is-IS=Ekki þarf kreditreikning fyrir þessar línur. Berðu pöntunina saman við endurgreiðslulínurnar (tafla 30145).</note>
+          <note from="Xliff Generator" annotates="general" priority="3">Codeunit Refund CrMemo Impl ori - Method RefuseCountedRefundLines - NamedType NoMemoNeededLbl</note>
+        </trans-unit>
+        <trans-unit id="Codeunit 4086981307 - Method 732001323 - NamedType 4271795982" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Shopify refund %1 has a pending refund transaction.</source>
+          <target>Shopify endurgreiðsla %1 er með endurgreiðslufærslu sem bíður afgreiðslu.</target>
+          <note from="Developer" annotates="general" priority="2">%1 = Refund Id||is-IS=Shopify endurgreiðsla %1 er með endurgreiðslufærslu sem bíður afgreiðslu.</note>
+          <note from="Xliff Generator" annotates="general" priority="3">Codeunit Refund CrMemo Impl ori - Method RefusePendingTransaction - NamedType PendingErr</note>
+        </trans-unit>
+        <trans-unit id="Codeunit 4086981307 - Method 732001323 - NamedType 817594457" size-unit="char" translate="yes" xml:space="preserve">
+          <source>a refund with no pending refund transaction</source>
+          <target>endurgreiðsla án endurgreiðslufærslu sem bíður afgreiðslu</target>
+          <note from="Developer" annotates="general" priority="2">is-IS=endurgreiðsla án endurgreiðslufærslu sem bíður afgreiðslu</note>
+          <note from="Xliff Generator" annotates="general" priority="3">Codeunit Refund CrMemo Impl ori - Method RefusePendingTransaction - NamedType SettledExpectedLbl</note>
+        </trans-unit>
+        <trans-unit id="Codeunit 4086981307 - Method 732001323 - NamedType 230850041" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Import the refund again when the payment has gone through, then call again.</source>
+          <target>Flyttu endurgreiðsluna aftur inn þegar greiðslan hefur gengið í gegn og kallaðu svo aftur.</target>
+          <note from="Developer" annotates="general" priority="2">is-IS=Flyttu endurgreiðsluna aftur inn þegar greiðslan hefur gengið í gegn og kallaðu svo aftur.</note>
+          <note from="Xliff Generator" annotates="general" priority="3">Codeunit Refund CrMemo Impl ori - Method RefusePendingTransaction - NamedType ImportAgainLbl</note>
         </trans-unit>
         <trans-unit id="Codeunit 1750517901 - Method 589592733 - NamedType 3035447022" size-unit="char" translate="yes" xml:space="preserve">
           <source>Create a Shopify shop</source>

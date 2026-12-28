@@ -118,7 +118,9 @@ codeunit 73731954 "Refund CrMemo Impl ori" implements "Msg Interface ori", "Msg 
         Errors.Add(ContractMgt.ErrorEntry("Bifrost Error Code ori"::RecordNotFound, 'Shopify refund {id} was not found.', 'No imported refund has this Id. Nothing was changed.', 'Import the refund first, or read table 30142 with Data.Records.Get.'));
         Errors.Add(ContractMgt.ErrorEntry("Bifrost Error Code ori"::PreconditionFailed, 'Shopify refund {id} already has a credit memo or was processed.', 'The refund is already processed. Nothing was changed.', 'Nothing to do.'));
         Errors.Add(ContractMgt.ErrorEntry("Bifrost Error Code ori"::PreconditionFailed, 'Shop {code} does not create credit memos automatically.', 'The shop''s Return and Refund Process is not Auto Create Credit Memo. Nothing was changed.', 'Set the shop''s Return and Refund Process to Auto Create Credit Memo.'));
-        Errors.Add(ContractMgt.ErrorEntry("Bifrost Error Code ori"::BusinessCentralError, 'Can not create a credit memo for the refund {id}.', 'Business Central refused: the Shopify order is not processed yet, a refund line cannot create a credit memo, refund transactions are pending, or setup is missing. The refund keeps the error text and nothing is created.', 'Fix the cause named in the text, then call again.'));
+        Errors.Add(ContractMgt.ErrorEntry("Bifrost Error Code ori"::BusinessCentralError, 'Can not create a credit memo for the refund {id}.', 'Business Central refused: the Shopify order is not processed yet or setup is missing. The refund keeps the error text and nothing is created. When Business Central gives no reason, the text says so.', 'Fix the cause named in the text, then call again. When no reason was given, open the refund in Business Central.'));
+        Errors.Add(ContractMgt.ErrorEntry("Bifrost Error Code ori"::PreconditionFailed, 'Shopify refund {id} has refund lines that were already counted at order import.', 'A refund line has Can Create Credit Memo = false: the refund was taken into account when the order was imported and reduced the order. The text names the first line and the number of lines. Nothing was changed.', 'No credit memo is needed for these lines. Compare the order with the refund lines (table 30145). Calling again does not help.'));
+        Errors.Add(ContractMgt.ErrorEntry("Bifrost Error Code ori"::PreconditionFailed, 'Shopify refund {id} has a pending refund transaction.', 'Table 30133 holds a transaction of this refund with type Refund and status Pending, so the refunded amount is not final. Nothing was changed.', 'Import the refund again when the payment has gone through, then call again.'));
         exit(true);
     end;
 
@@ -131,7 +133,9 @@ codeunit 73731954 "Refund CrMemo Impl ori" implements "Msg Interface ori", "Msg 
     begin
         Preconditions.Add('The refund is imported and not yet processed (no linked credit memo).');
         Preconditions.Add('The shop''s Return and Refund Process is Auto Create Credit Memo.');
-        Preconditions.Add('The Shopify order of the refund is processed and no refund line is blocked from creating a credit memo.');
+        Preconditions.Add('The Shopify order of the refund is processed.');
+        Preconditions.Add('No refund line was already counted at order import (Can Create Credit Memo = false, table 30145).');
+        Preconditions.Add('No transaction of the refund with type Refund is Pending (table 30133).');
         Effect.Add('effect', 'write');
         Effect.Add('changes', 'Runs the shop''s refund process (Shpfy Create Sales Doc. Refund): inserts and releases a sales document of the shop''s Process Returns As type with its lines, and links it to the refund. The Shopify code commits (Commit()) before and after the creation, so the result is kept even if a later step of the message fails.');
         Effect.Add('idempotent', false);
@@ -195,7 +199,7 @@ codeunit 73731954 "Refund CrMemo Impl ori" implements "Msg Interface ori", "Msg 
     /// <returns>True; the chapter was supplied.</returns>
     procedure GetNotes(var Notes: Text): Boolean
     begin
-        Notes := 'Not idempotent: a second call on the same refund answers that it is already processed. The shop must have Return and Refund Process = Auto Create Credit Memo. The Shopify code commits before and after the creation. A refusal from the Shopify process is returned as a refusal and creates nothing; the refund keeps the error text on its Has Processing Error and Last Error Description fields. Permissions: SHOPIFY Full ori, plus the Microsoft Shopify permissions for the refund and sales documents.';
+        Notes := 'Not idempotent: a second call on the same refund answers that it is already processed. The shop must have Return and Refund Process = Auto Create Credit Memo. The Shopify code commits before and after the creation. Refund lines already counted at order import and pending refund transactions are refused before the Shopify process runs. A refusal from the Shopify process is returned as a refusal and creates nothing; the refund keeps the error text on its Has Processing Error and Last Error Description fields. Permissions: SHOPIFY Full ori, plus the Microsoft Shopify permissions for the refund and sales documents.';
         exit(true);
     end;
 
@@ -220,7 +224,10 @@ codeunit 73731954 "Refund CrMemo Impl ori" implements "Msg Interface ori", "Msg 
         ErrorInfo: ErrorInfo;
         RefundIdText: Text;
         ErrorText: Text;
+        NextStep: Text;
         RefundId: BigInteger;
+        NoReasonLbl: Label 'Business Central gave no reason.', Comment = 'is-IS=Business Central gaf enga ástæðu.';
+        OpenRefundLbl: Label 'Open the refund in Business Central.', Comment = 'is-IS=Opnaðu endurgreiðsluna í Business Central.';
         NoPermissionErr: Label 'You do not have the permissions to create credit memos from Shopify refunds.', Comment = 'is-IS=Þú hefur ekki heimildir til að búa til kreditreikninga úr Shopify endurgreiðslum.';
         PermissionExpectedLbl: Label 'a user with the permission set SHOPIFY Full ori and the Shopify Connector permissions', Comment = 'is-IS=notandi með heimildasettið SHOPIFY Full ori og heimildir Shopify Connector';
         AskAdminLbl: Label 'Ask an administrator to assign the permission set SHOPIFY Full ori.', Comment = 'is-IS=Biddu kerfisstjóra um að úthluta heimildasettinu SHOPIFY Full ori.';
@@ -280,10 +287,20 @@ codeunit 73731954 "Refund CrMemo Impl ori" implements "Msg Interface ori", "Msg 
                 Argument.RespondWithError("Bifrost Error Code ori"::PreconditionFailed, ErrorInfo.Message, 'refundId', Format(RefundId, 0, 9), CreatedExpectedLbl, FixCauseLbl);
                 exit;
             end;
+        // Codeunit Shpfy RetRefProc Cr.Memo returns an empty document without an error text in these two cases.
+        if RefuseCountedRefundLines(Argument, RefundId) then
+            exit;
+        if RefusePendingTransaction(Argument, RefundId) then
+            exit;
         SalesHeader := RefundProcess.CreateSalesDocument("Shpfy Source Document Type"::Refund, RefundId);
         if SalesHeader."No." = '' then begin
             ErrorText := ReadLastError(RefundId);
-            Argument.RespondWithError("Bifrost Error Code ori"::BusinessCentralError, StrSubstNo(RefusedErr, RefundId, ErrorText), 'refundId', Format(RefundId, 0, 9), CreatedExpectedLbl, FixCauseLbl);
+            NextStep := FixCauseLbl;
+            if ErrorText = '' then begin
+                ErrorText := NoReasonLbl;
+                NextStep := OpenRefundLbl;
+            end;
+            Argument.RespondWithError("Bifrost Error Code ori"::BusinessCentralError, StrSubstNo(RefusedErr, RefundId, ErrorText), 'refundId', Format(RefundId, 0, 9), CreatedExpectedLbl, NextStep);
             exit;
         end;
         ResponseJson.Add('status', 'Success');
@@ -293,6 +310,45 @@ codeunit 73731954 "Refund CrMemo Impl ori" implements "Msg Interface ori", "Msg 
         ResponseJson.Add('documentStatus', Format(SalesHeader.Status));
         Argument.SetResponseJson(ResponseJson);
         Argument."Content Type" := Argument.GetContentTypeJson();
+    end;
+
+    local procedure RefuseCountedRefundLines(var Argument: Record "Message Argument ori"; RefundId: BigInteger): Boolean
+    var
+        RefundLine: Record "Shpfy Refund Line";
+        ErrorText: Text;
+        LineCount: Integer;
+        OneLineErr: Label 'Refund line %2 of Shopify refund %1 was already counted when the order was imported and reduced the order.', Comment = '%1 = Refund Id, %2 = Refund Line Id||is-IS=Endurgreiðslulína %2 í Shopify endurgreiðslu %1 var þegar tekin til greina við innflutning pöntunarinnar og lækkaði pöntunina.';
+        MoreLinesErr: Label 'Shopify refund %1 has %3 refund lines that were already counted when the order was imported and reduced the order. The first is line %2.', Comment = '%1 = Refund Id, %2 = Refund Line Id, %3 = number of lines||is-IS=Endurgreiðslulínur í Shopify endurgreiðslu %1 voru þegar teknar til greina við innflutning pöntunarinnar og lækkuðu pöntunina. Fjöldi lína: %3. Sú fyrsta er %2.';
+        ReadyExpectedLbl: Label 'a refund whose lines were not counted at order import', Comment = 'is-IS=endurgreiðsla þar sem línurnar voru ekki teknar til greina við innflutning pöntunar';
+        NoMemoNeededLbl: Label 'No credit memo is needed for these lines. Compare the order with the refund lines (table 30145).', Comment = 'is-IS=Ekki þarf kreditreikning fyrir þessar línur. Berðu pöntunina saman við endurgreiðslulínurnar (tafla 30145).';
+    begin
+        RefundLine.SetRange("Refund Id", RefundId);
+        RefundLine.SetRange("Can Create Credit Memo", false);
+        if not RefundLine.FindFirst() then
+            exit(false);
+        LineCount := RefundLine.Count();
+        if LineCount = 1 then
+            ErrorText := StrSubstNo(OneLineErr, RefundId, RefundLine."Refund Line Id")
+        else
+            ErrorText := StrSubstNo(MoreLinesErr, RefundId, RefundLine."Refund Line Id", LineCount);
+        Argument.RespondWithError("Bifrost Error Code ori"::PreconditionFailed, ErrorText, 'refundId', Format(RefundId, 0, 9), ReadyExpectedLbl, NoMemoNeededLbl);
+        exit(true);
+    end;
+
+    local procedure RefusePendingTransaction(var Argument: Record "Message Argument ori"; RefundId: BigInteger): Boolean
+    var
+        OrderTransaction: Record "Shpfy Order Transaction";
+        PendingErr: Label 'Shopify refund %1 has a pending refund transaction.', Comment = '%1 = Refund Id||is-IS=Shopify endurgreiðsla %1 er með endurgreiðslufærslu sem bíður afgreiðslu.';
+        SettledExpectedLbl: Label 'a refund with no pending refund transaction', Comment = 'is-IS=endurgreiðsla án endurgreiðslufærslu sem bíður afgreiðslu';
+        ImportAgainLbl: Label 'Import the refund again when the payment has gone through, then call again.', Comment = 'is-IS=Flyttu endurgreiðsluna aftur inn þegar greiðslan hefur gengið í gegn og kallaðu svo aftur.';
+    begin
+        OrderTransaction.SetRange("Refund Id", RefundId);
+        OrderTransaction.SetRange(Type, "Shpfy Transaction Type"::Refund);
+        OrderTransaction.SetRange(Status, "Shpfy Transaction Status"::Pending);
+        if OrderTransaction.IsEmpty() then
+            exit(false);
+        Argument.RespondWithError("Bifrost Error Code ori"::PreconditionFailed, StrSubstNo(PendingErr, RefundId), 'refundId', Format(RefundId, 0, 9), SettledExpectedLbl, ImportAgainLbl);
+        exit(true);
     end;
 
     local procedure ReadLastError(RefundId: BigInteger): Text
