@@ -3,6 +3,7 @@ namespace Origo.Bifrost.Shopify.Test;
 using Microsoft.Integration.Shopify;
 using Origo.Bifrost;
 using System.TestLibraries.Utilities;
+using System.Utilities;
 
 /// <summary>Verifies issue 86 through the public Dispatcher in English and Icelandic without calling Shopify.</summary>
 codeunit 97580 "Shopify App Status Tests ori"
@@ -29,7 +30,7 @@ codeunit 97580 "Shopify App Status Tests ori"
             Result := ExecuteAs('SHPFY FND READ ori', 'SHPFY SHOP READ ori', 'Bifrost Shopify', LanguageId);
             Assert.AreEqual('app', ReadText(Result, 'statusSource'), 'The app answers for itself.');
             Assert.AreEqual('true', LowerCase(ReadText(Result, 'ready')), 'The enabled shop is read.');
-            Assert.AreEqual('Data.Records.Get', ReadText(Result, 'nextMessageType'), 'The normal next step is kept.');
+            Assert.AreEqual(ReadyText(LanguageId), ReadText(Result, 'nextStep'), 'The normal next step is kept.');
         end;
     end;
 
@@ -158,19 +159,15 @@ codeunit 97580 "Shopify App Status Tests ori"
     var
         Response: JsonObject;
         Token: JsonToken;
-        PreviousLanguage: Integer;
     begin
         LoadDispatcher();
-        PreviousLanguage := GlobalLanguage();
-        GlobalLanguage(LanguageId);
         LowerPermissions.StartLoggingNAVPermissions();
         LowerPermissions.SetExactPermissionSet(RoleId);
         LowerPermissions.AddPermissionSet('SHPFY DISPATCH ori');
         if ExtraRoleId <> '' then
             LowerPermissions.AddPermissionSet(ExtraRoleId);
-        Response := ExecuteDirect("Message Type ori"::"Help.Apps.Get", AppName);
+        Response := ExecuteDirect("Message Type ori"::"Help.Apps.Get", AppName, LanguageId);
         LowerPermissions.StopLoggingNAVPermissions();
-        GlobalLanguage(PreviousLanguage);
         Assert.AreEqual('Success', ReadText(Response, 'status'), RoleId + ': ' + Format(Response));
         Response.Get('result', Token);
         exit(Token.AsObject());
@@ -182,22 +179,25 @@ codeunit 97580 "Shopify App Status Tests ori"
     /// </summary>
     local procedure LoadDispatcher()
     begin
-        ExecuteDirect("Message Type ori"::"Help.WhoAmI.Get", '');
+        ExecuteDirect("Message Type ori"::"Help.WhoAmI.Get", '', GlobalLanguage());
     end;
 
-    local procedure ExecuteDirect(MessageType: Enum "Message Type ori"; AppName: Text[250]) Response: JsonObject
+    local procedure ExecuteDirect(MessageType: Enum "Message Type ori"; AppName: Text[250]; LanguageId: Integer) Response: JsonObject
     var
         Dispatcher: Codeunit "Dispatcher ori";
+        ResponseTempBlob: Codeunit "Temp Blob";
         RequestContent: BigText;
-        ResponseContent: BigText;
+        ResponseInStream: InStream;
         ResponseContentType: Text[100];
         MessageVersion: Enum "Message Version ori";
-        ResponseText: Text;
+        TaskId: Guid;
+        MessageId: Guid;
+        ResponseTime: Duration;
     begin
         RequestContent.AddText('{}');
-        Dispatcher.Execute(MessageType, MessageVersion, AppName, '', 'application/json', RequestContent, ResponseContent, ResponseContentType);
-        ResponseContent.GetSubText(ResponseText, 1);
-        Response.ReadFrom(ResponseText);
+        Dispatcher.EnqueueAndProcess(MessageType, MessageVersion, AppName, '', 'application/json', RequestContent, TaskId, LanguageId, MessageId, ResponseTempBlob, ResponseContentType, ResponseTime, true);
+        ResponseTempBlob.CreateInStream(ResponseInStream, TextEncoding::UTF8);
+        Response.ReadFrom(ResponseInStream);
     end;
 
     local procedure SeedOnlyEnabledShop()
@@ -228,6 +228,13 @@ codeunit 97580 "Shopify App Status Tests ori"
         if LanguageId = 1039 then
             exit('Ekki er hægt að lesa uppsetningu Shopify. Biddu kerfisstjóra um lesheimild á Shopify verslanir, til dæmis heimildasettið Shpfy - Read.');
         exit('The Shopify setup cannot be read. Ask an administrator for read permission on Shopify shops, for example the permission set Shpfy - Read.');
+    end;
+
+    local procedure ReadyText(LanguageId: Integer): Text
+    begin
+        if LanguageId = 1039 then
+            exit('Lestu Shopify verslanir með Data.Records.Get áður en þú velur verslun til að vinna með.');
+        exit('Read the Shopify shops with Data.Records.Get before choosing a shop to work with.');
     end;
 
     local procedure FindApp(Result: JsonObject; ListName: Text; AppName: Text; var Entry: JsonObject): Boolean
