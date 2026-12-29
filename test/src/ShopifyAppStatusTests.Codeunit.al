@@ -160,6 +160,7 @@ codeunit 97580 "Shopify App Status Tests ori"
         Token: JsonToken;
         PreviousLanguage: Integer;
     begin
+        LoadDispatcher();
         PreviousLanguage := GlobalLanguage();
         GlobalLanguage(LanguageId);
         LowerPermissions.StartLoggingNAVPermissions();
@@ -167,7 +168,7 @@ codeunit 97580 "Shopify App Status Tests ori"
         LowerPermissions.AddPermissionSet('SHPFY DISPATCH ori');
         if ExtraRoleId <> '' then
             LowerPermissions.AddPermissionSet(ExtraRoleId);
-        Response := ExecuteDirect(AppName);
+        Response := ExecuteDirect("Message Type ori"::"Help.Apps.Get", AppName);
         LowerPermissions.StopLoggingNAVPermissions();
         GlobalLanguage(PreviousLanguage);
         Assert.AreEqual('Success', ReadText(Response, 'status'), RoleId + ': ' + Format(Response));
@@ -175,7 +176,16 @@ codeunit 97580 "Shopify App Status Tests ori"
         exit(Token.AsObject());
     end;
 
-    local procedure ExecuteDirect(AppName: Text[250]) Response: JsonObject
+    /// <summary>
+    /// Runs another message type with full rights. Foundation's read and API roles do not grant execute on Foundation's own
+    /// message task; that is not what these tests are about. Help.WhoAmI.Get does not raise the app status event.
+    /// </summary>
+    local procedure LoadDispatcher()
+    begin
+        ExecuteDirect("Message Type ori"::"Help.WhoAmI.Get", '');
+    end;
+
+    local procedure ExecuteDirect(MessageType: Enum "Message Type ori"; AppName: Text[250]) Response: JsonObject
     var
         Dispatcher: Codeunit "Dispatcher ori";
         RequestContent: BigText;
@@ -185,7 +195,7 @@ codeunit 97580 "Shopify App Status Tests ori"
         ResponseText: Text;
     begin
         RequestContent.AddText('{}');
-        Dispatcher.Execute("Message Type ori"::"Help.Apps.Get", MessageVersion, AppName, '', 'application/json', RequestContent, ResponseContent, ResponseContentType);
+        Dispatcher.Execute(MessageType, MessageVersion, AppName, '', 'application/json', RequestContent, ResponseContent, ResponseContentType);
         ResponseContent.GetSubText(ResponseText, 1);
         Response.ReadFrom(ResponseText);
     end;
