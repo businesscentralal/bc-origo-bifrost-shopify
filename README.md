@@ -139,4 +139,4 @@ site repository and is published at <https://docs.bifrost.origo.is>.
 
 `Shopify.Company.Sync` synchronizes one shop’s B2B companies and BC customer links according to its company settings. Call with `{"shopCode":"WEBSHOP"}`; the response echoes import/export settings and local company counts. Full permission is required. The runtime contract supplies Overview, Notes and Examples.
 
-`Help.Apps.Get` reports this app's setup status: create a Shopify shop, then enable it; the check reads local setup without contacting Shopify.
+`Help.Apps.Get` reports this app's setup status: create a Shopify shop, then enable it; the check reads local setup without contacting Shopify. A caller without read permission on Shopify shops gets `ready` false and a next step that names the missing permission.
