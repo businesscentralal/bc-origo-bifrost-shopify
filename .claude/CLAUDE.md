@@ -253,6 +253,9 @@ Key rules always in effect:
 | Codeunit | 73731957 | Shopify App Status ori |
 | Test Codeunit | 97580 | Shopify App Status Tests ori |
 | Test Codeunit | 97581 | Shopify Status Fixture ori |
+| Test PermissionSet | 97589 | SHPFY FND READ ori (#131) |
+| Test PermissionSet | 97597 | SHPFY FND FULL ori (#131) |
+| Test PermissionSet | 97599 | SHPFY SHOP READ ori (#131) |
 
 Main and all open PRs (none) checked before allocation.
 

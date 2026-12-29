@@ -4,6 +4,7 @@
 
 ### Fixed
 
+- #131: `Help.Apps.Get` answers for a user without this app's permission sets. The status codeunit 73731957 carries its own execute right, and a user without read permission on Shopify shops gets `ready` false and a translated next step that names the permission instead of a permission error. Answers for users who can read the shops are unchanged. New tests in codeunit 97580 and test permission sets 97589, 97597 and 97599. No new app object IDs.
 - #124: `Shopify.Refund.CreateCreditMemo` names the cause of the two refusals Microsoft returns without one: refund lines already counted at order import and a pending refund transaction are refused as `PreconditionFailed`. A refusal without any error text says that Business Central gave no reason. New test codeunit 97403.
 - #123: Shopify test codeunits 97440 and 97527 dispatch in the test session language without committing, independently of the Bifrost default language. The price-sync refusal test also checks the app sentence in English and Icelandic while preserving the connector's original error text. No new object IDs.
 

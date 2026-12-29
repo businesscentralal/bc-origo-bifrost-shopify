@@ -3879,6 +3879,12 @@
           <note from="Developer" annotates="general" priority="2">is-IS=Lestu Shopify verslanir með Data.Records.Get áður en þú velur verslun til að vinna með.</note>
           <note from="Xliff Generator" annotates="general" priority="3">Codeunit Shopify App Status ori - Method GetAppStatus - NamedType ReadyActionLbl</note>
         </trans-unit>
+        <trans-unit id="Codeunit 1750517901 - Method 589592733 - NamedType 3536838758" size-unit="char" translate="yes" xml:space="preserve">
+          <source>The Shopify setup cannot be read. Ask an administrator for read permission on Shopify shops, for example the permission set Shpfy - Read.</source>
+          <target>Ekki er hægt að lesa uppsetningu Shopify. Biddu kerfisstjóra um lesheimild á Shopify verslanir, til dæmis heimildasettið Shpfy - Read.</target>
+          <note from="Developer" annotates="general" priority="2">is-IS=Ekki er hægt að lesa uppsetningu Shopify. Biddu kerfisstjóra um lesheimild á Shopify verslanir, til dæmis heimildasettið Shpfy - Read.</note>
+          <note from="Xliff Generator" annotates="general" priority="3">Codeunit Shopify App Status ori - Method GetAppStatus - NamedType NoReadPermissionLbl</note>
+        </trans-unit>
         <trans-unit id="Codeunit 1750517901 - Method 589592733 - NamedType 3600075692" size-unit="char" translate="yes" xml:space="preserve">
           <source>Readiness means at least one Shopify shop is enabled. This check does not contact Shopify or test the connection.</source>
           <target>Uppsetning er tilbúin þegar að minnsta kosti ein Shopify verslun er virk. Þessi athugun hefur ekki samband við Shopify og prófar ekki tenginguna.</target>

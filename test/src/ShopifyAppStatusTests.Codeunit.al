@@ -12,6 +12,77 @@ codeunit 97580 "Shopify App Status Tests ori"
 
     var
         Assert: Codeunit "Library Assert";
+        LowerPermissions: Codeunit "Library - Lower Permissions";
+
+    // The role tests (#131) come first: Business Central remembers an execute right for the rest of the session, so a test
+    // that ran this app's status codeunit with full rights before them would hide a missing execute right.
+
+    /// <summary>A caller who can read the shops gets the normal answer without any permission set of this app (#131).</summary>
+    [Test]
+    procedure ReadableShopWithoutThisAppGetsTheAnswer()
+    var
+        Result: JsonObject;
+        LanguageId: Integer;
+    begin
+        SeedOnlyEnabledShop();
+        foreach LanguageId in LanguageIds() do begin
+            Result := ExecuteAs('SHPFY FND READ ori', 'SHPFY SHOP READ ori', 'Bifrost Shopify', LanguageId);
+            Assert.AreEqual('app', ReadText(Result, 'statusSource'), 'The app answers for itself.');
+            Assert.AreEqual('true', LowerCase(ReadText(Result, 'ready')), 'The enabled shop is read.');
+            Assert.AreEqual('Data.Records.Get', ReadText(Result, 'nextMessageType'), 'The normal next step is kept.');
+        end;
+    end;
+
+    /// <summary>The read Foundation role without this app's own sets gets an answer for this app and for Foundation (#131).</summary>
+    [Test]
+    procedure ReadRoleWithoutThisAppGetsAnAnswer()
+    begin
+        VerifyRole('SHPFY FND READ ori');
+    end;
+
+    /// <summary>The full Foundation role without this app's own sets gets an answer for this app and for Foundation (#131).</summary>
+    [Test]
+    procedure FullRoleWithoutThisAppGetsAnAnswer()
+    begin
+        VerifyRole('SHPFY FND FULL ori');
+    end;
+
+    /// <summary>The Foundation API role, which this app does not extend, gets an answer for this app and for Foundation (#131).</summary>
+    [Test]
+    procedure ApiRoleGetsAnAnswer()
+    begin
+        VerifyRole('BIFROST API ori');
+    end;
+
+    /// <summary>The read Foundation role, as assigned with this app's extension, gets an answer for this app and for Foundation (#131).</summary>
+    [Test]
+    procedure ReadRoleGetsAnAnswer()
+    begin
+        VerifyRole('BIFROST Read ori');
+    end;
+
+    /// <summary>The full Foundation role, as assigned with this app's extension, gets an answer for this app and for Foundation (#131).</summary>
+    [Test]
+    procedure FullRoleGetsAnAnswer()
+    begin
+        VerifyRole('BIFROST Full ori');
+    end;
+
+    /// <summary>The overview of all apps also answers a caller without any permission set of this app (#131).</summary>
+    [Test]
+    procedure OverviewWithoutThisAppGetsAnAnswer()
+    var
+        Result: JsonObject;
+        Entry: JsonObject;
+        LanguageId: Integer;
+    begin
+        SeedOnlyEnabledShop();
+        foreach LanguageId in LanguageIds() do begin
+            Result := ExecuteAs('SHPFY FND READ ori', '', '', LanguageId);
+            Assert.IsTrue(FindApp(Result, 'setupNotFinished', 'Bifrost Shopify', Entry), 'The unreadable setup is listed as not finished: ' + Format(Result));
+            Assert.AreEqual(UnreadableText(LanguageId), ReadText(Entry, 'nextStep'), 'The overview says how to get read permission.');
+        end;
+    end;
 
     /// <summary>No shop is not ready and offers the first setup step in both languages.</summary>
     [Test]
@@ -67,6 +138,101 @@ codeunit 97580 "Shopify App Status Tests ori"
             Assert.AreEqual(ReadText(BeforeResult, 'nextStep'), ReadText(AfterResult, 'nextStep'), 'Another app keeps its next step.');
             Assert.AreEqual(ReadText(BeforeResult, 'statusSource'), ReadText(AfterResult, 'statusSource'), 'Another app keeps its status source.');
         end;
+    end;
+
+    local procedure VerifyRole(RoleId: Code[20])
+    var
+        OtherResult: JsonObject;
+        LanguageId: Integer;
+    begin
+        // An enabled shop exists, so a ready answer would mean that the shops were read.
+        SeedOnlyEnabledShop();
+        foreach LanguageId in LanguageIds() do begin
+            VerifyUnreadable(ExecuteAs(RoleId, '', 'Bifrost Shopify', LanguageId), LanguageId);
+            OtherResult := ExecuteAs(RoleId, '', 'Bifrost Foundation', LanguageId);
+            Assert.IsTrue(OtherResult.Contains('ready'), 'Another app gets its answer.');
+        end;
+    end;
+
+    local procedure ExecuteAs(RoleId: Code[20]; ExtraRoleId: Code[20]; AppName: Text[250]; LanguageId: Integer): JsonObject
+    var
+        Response: JsonObject;
+        Token: JsonToken;
+        PreviousLanguage: Integer;
+    begin
+        PreviousLanguage := GlobalLanguage();
+        GlobalLanguage(LanguageId);
+        LowerPermissions.StartLoggingNAVPermissions();
+        LowerPermissions.SetExactPermissionSet(RoleId);
+        LowerPermissions.AddPermissionSet('SHPFY DISPATCH ori');
+        if ExtraRoleId <> '' then
+            LowerPermissions.AddPermissionSet(ExtraRoleId);
+        Response := ExecuteDirect(AppName);
+        LowerPermissions.StopLoggingNAVPermissions();
+        GlobalLanguage(PreviousLanguage);
+        Assert.AreEqual('Success', ReadText(Response, 'status'), RoleId + ': ' + Format(Response));
+        Response.Get('result', Token);
+        exit(Token.AsObject());
+    end;
+
+    local procedure ExecuteDirect(AppName: Text[250]) Response: JsonObject
+    var
+        Dispatcher: Codeunit "Dispatcher ori";
+        RequestContent: BigText;
+        ResponseContent: BigText;
+        ResponseContentType: Text[100];
+        MessageVersion: Enum "Message Version ori";
+        ResponseText: Text;
+    begin
+        RequestContent.AddText('{}');
+        Dispatcher.Execute("Message Type ori"::"Help.Apps.Get", MessageVersion, AppName, '', 'application/json', RequestContent, ResponseContent, ResponseContentType);
+        ResponseContent.GetSubText(ResponseText, 1);
+        Response.ReadFrom(ResponseText);
+    end;
+
+    local procedure SeedOnlyEnabledShop()
+    var
+        Shop: Record "Shpfy Shop";
+    begin
+        Shop.DeleteAll(false);
+        SeedShop('X131-ENABLED', true);
+    end;
+
+    local procedure VerifyUnreadable(Result: JsonObject; LanguageId: Integer)
+    var
+        Token: JsonToken;
+    begin
+        Assert.AreEqual('app', ReadText(Result, 'statusSource'), 'The app answers for itself.');
+        Result.Get('ready', Token);
+        Assert.IsFalse(Token.AsValue().AsBoolean(), 'An unreadable setup is not ready.');
+        Assert.AreEqual(UnreadableText(LanguageId), ReadText(Result, 'nextStep'), 'The next step names the missing permission.');
+        Assert.IsFalse(Result.Contains('nextPageUrl'), 'No page link to a page the caller cannot open.');
+        if Result.Get('setupSteps', Token) then
+            Assert.AreEqual(0, Token.AsArray().Count(), 'No step is reported, because its state is unknown.');
+        Result.Get('notes', Token);
+        Assert.AreEqual(1, Token.AsArray().Count(), 'Detail explains the local-only check.');
+    end;
+
+    local procedure UnreadableText(LanguageId: Integer): Text
+    begin
+        if LanguageId = 1039 then
+            exit('Ekki er hægt að lesa uppsetningu Shopify. Biddu kerfisstjóra um lesheimild á Shopify verslanir, til dæmis heimildasettið Shpfy - Read.');
+        exit('The Shopify setup cannot be read. Ask an administrator for read permission on Shopify shops, for example the permission set Shpfy - Read.');
+    end;
+
+    local procedure FindApp(Result: JsonObject; ListName: Text; AppName: Text; var Entry: JsonObject): Boolean
+    var
+        Token: JsonToken;
+        EntryToken: JsonToken;
+    begin
+        if not Result.Get(ListName, Token) then
+            exit(false);
+        foreach EntryToken in Token.AsArray() do begin
+            Entry := EntryToken.AsObject();
+            if ReadText(Entry, 'name') = AppName then
+                exit(true);
+        end;
+        exit(false);
     end;
 
     local procedure VerifyState(LanguageId: Integer; HasShop: Boolean; IsReady: Boolean)
