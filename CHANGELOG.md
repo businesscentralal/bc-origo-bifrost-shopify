@@ -8,6 +8,10 @@
 - #124: `Shopify.Refund.CreateCreditMemo` names the cause of the two refusals Microsoft returns without one: refund lines already counted at order import and a pending refund transaction are refused as `PreconditionFailed`. A refusal without any error text says that Business Central gave no reason. New test codeunit 97403.
 - #123: Shopify test codeunits 97440 and 97527 dispatch in the test session language without committing, independently of the Bifrost default language. The price-sync refusal test also checks the app sentence in English and Icelandic while preserving the connector's original error text. No new object IDs.
 
+### Maintenance
+
+- #133: CodeCop and UICop run for the app and the test app, and the warnings they show are fixed: the test app no longer hides four rules, and its files are named after their objects. No object, field, public procedure or behaviour changes. No new object IDs.
+
 ## [29.0.0.0] - Unreleased
 
 ### Changed

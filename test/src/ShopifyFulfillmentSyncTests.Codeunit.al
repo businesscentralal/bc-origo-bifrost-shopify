@@ -323,6 +323,7 @@ codeunit 97430 "Shpfy Fulfill Sync Tests ori"
         Impl: Codeunit "Fulfillment Sync Impl ori";
         SavedLanguage: Integer;
         Enabled: Boolean;
+        EnabledInLanguageLbl: Label 'Exact Full enables Shopify.Fulfillment.Sync in %1.', Comment = '%1 = language ID', Locked = true;
     begin
         Initialize();
         Seed(930000029, true, true, 0);
@@ -331,7 +332,7 @@ codeunit 97430 "Shpfy Fulfill Sync Tests ori"
         ApplyRole(Role::Full);
         Enabled := Impl.IsEnabled();
         GlobalLanguage(SavedLanguage);
-        Assert.IsTrue(Enabled, StrSubstNo('Exact Full enables Shopify.Fulfillment.Sync in %1.', LanguageId));
+        Assert.IsTrue(Enabled, StrSubstNo(EnabledInLanguageLbl, LanguageId));
     end;
 
     local procedure RunFullMinusRequest() Response: JsonObject
