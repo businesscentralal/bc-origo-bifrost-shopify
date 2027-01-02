@@ -94,15 +94,11 @@ codeunit 73732064 "Suggest Payments Run ori"
     [CommitBehavior(CommitBehavior::Error)]
     local procedure RunConnector(var Transactions: Record "Shpfy Order Transaction"; LastLineNo: Integer)
     var
-        TransactionRef: RecordRef;
         Handled: Boolean;
     begin
         OnBeforeRunConnector(Transactions, Options, Handled);
-        if not Handled then begin
-            // The selection goes in as a record: the report does not apply a filter sent in the request XML.
-            TransactionRef.GetTable(Transactions);
-            Report.Execute(30118, BuildRequestXml(), TransactionRef);
-        end;
+        if not Handled then
+            Report.Execute(30118, BuildRequestXml(Transactions));
         SetDocumentNos(LastLineNo);
     end;
 
@@ -136,7 +132,8 @@ codeunit 73732064 "Suggest Payments Run ori"
             until Lines.Next() = 0;
     end;
 
-    local procedure BuildRequestXml(): Text
+    // var: a record passed by value loses its filters, and the report would then get every transaction.
+    local procedure BuildRequestXml(var Transactions: Record "Shpfy Order Transaction"): Text
     var
         TypeHelper: Codeunit "Type Helper";
         Xml: TextBuilder;
@@ -144,6 +141,7 @@ codeunit 73732064 "Suggest Payments Run ori"
         FieldNames: List of [Text];
         Token: JsonToken;
         FieldName: Text;
+        ViewText: Text;
         Value: Text;
         Index: Integer;
     begin
@@ -157,7 +155,8 @@ codeunit 73732064 "Suggest Payments Run ori"
                 FieldName := FieldNames.Get(Index);
                 Xml.Append('<Field name="' + TypeHelper.HtmlEncode(FieldName) + '">' + TypeHelper.HtmlEncode(Value) + '</Field>');
             end;
-        Xml.Append('</Options></ReportParameters>');
+        ViewText := Transactions.GetView(false);
+        Xml.Append('</Options><DataItems><DataItem name="OrderTransaction">' + TypeHelper.HtmlEncode(ViewText) + '</DataItem></DataItems></ReportParameters>');
         exit(Xml.ToText());
     end;
 
