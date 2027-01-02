@@ -23,8 +23,8 @@ codeunit 73732064 "Suggest Payments Run ori"
         Lines: Record "Gen. Journal Line";
         UIGuard: Codeunit "Suggest Payments UI Guard ori";
         BeforeCount: Integer;
+        LastLineNo: Integer;
         IdFilter: Text;
-        Handled: Boolean;
         ChangedLbl: Label 'The eligible transaction count changed. Refresh the count and retry.', Comment = 'is-IS=Fjöldi gildra færslna breyttist. Endurnýjaðu fjöldann og reyndu aftur.';
     begin
         Lines.LockTable();
@@ -36,10 +36,12 @@ codeunit 73732064 "Suggest Payments Run ori"
         Lines.SetRange("Journal Template Name", TemplateName);
         Lines.SetRange("Journal Batch Name", BatchName);
         BeforeCount := Lines.Count();
+        if Lines.FindLast() then
+            LastLineNo := Lines."Line No.";
         if ExpectedCount > 0 then begin
             Transactions.SetFilter("Shopify Transaction Id", IdFilter);
             BindSubscription(UIGuard);
-            RunConnector(Transactions, Handled);
+            RunConnector(Transactions, LastLineNo);
             UnbindSubscription(UIGuard);
         end;
         LinesCreated := Lines.Count() - BeforeCount;
@@ -90,31 +92,68 @@ codeunit 73732064 "Suggest Payments Run ori"
     end;
 
     [CommitBehavior(CommitBehavior::Error)]
-    local procedure RunConnector(var Transactions: Record "Shpfy Order Transaction"; var Handled: Boolean)
+    local procedure RunConnector(var Transactions: Record "Shpfy Order Transaction"; LastLineNo: Integer)
+    var
+        Handled: Boolean;
     begin
         OnBeforeRunConnector(Transactions, Options, Handled);
         if not Handled then
             Report.Execute(30118, BuildRequestXml(Transactions));
+        SetDocumentNos(LastLineNo);
     end;
 
-    local procedure BuildRequestXml(Transactions: Record "Shpfy Order Transaction"): Text
+    // The report replaces its starting number with the batch's number series when its request page opens, so the
+    // requested number is set here: same transaction, and only on the lines the report added after LastLineNo.
+    local procedure SetDocumentNos(LastLineNo: Integer)
+    var
+        Lines: Record "Gen. Journal Line";
+        Token: JsonToken;
+        DocumentNo: Text;
+        NewNoPerLine: Boolean;
+        NoRoomErr: Label 'Document number %1 is longer than %2 characters. Choose a starting document number with room for all the lines', Comment = '%1 = document number, %2 = maximum length||is-IS=Skjalanúmerið %1 er lengra en %2 stafir. Veldu upphafsnúmer skjals sem rúmar allar línurnar';
+    begin
+        if Options.Get('startingDocumentNo', Token) then
+            DocumentNo := Token.AsValue().AsText();
+        if DocumentNo = '' then
+            exit;
+        if Options.Get('newDocNoPerLine', Token) then
+            NewNoPerLine := Token.AsValue().AsBoolean();
+        Lines.SetRange("Journal Template Name", TemplateName);
+        Lines.SetRange("Journal Batch Name", BatchName);
+        Lines.SetFilter("Line No.", '>%1', LastLineNo);
+        if Lines.FindSet(true) then
+            repeat
+                if StrLen(DocumentNo) > MaxStrLen(Lines."Document No.") then
+                    Error(NoRoomErr, DocumentNo, MaxStrLen(Lines."Document No."));
+                Lines."Document No." := CopyStr(DocumentNo, 1, MaxStrLen(Lines."Document No."));
+                Lines.Modify(true);
+                if NewNoPerLine then
+                    DocumentNo := IncStr(DocumentNo);
+            until Lines.Next() = 0;
+    end;
+
+    // var: a record passed by value loses its filters, and the report would then get every transaction.
+    local procedure BuildRequestXml(var Transactions: Record "Shpfy Order Transaction"): Text
     var
         TypeHelper: Codeunit "Type Helper";
         Xml: TextBuilder;
         OptionNames: List of [Text];
         FieldNames: List of [Text];
         Token: JsonToken;
+        FieldName: Text;
+        ViewText: Text;
         Value: Text;
         Index: Integer;
-        ViewText: Text;
     begin
-        OptionNames := 'journalTemplateName,journalBatchName,postingDate,startingDocumentNo,newDocNoPerLine,gateway,orderNoInDescription'.Split(',');
-        FieldNames := 'JnlTemplateName,JnlBatchName,Posting Date,Starting Document No.,New Doc. No. Per Line,Transaction Gateway,Order No. In Description'.Split(',');
+        OptionNames := 'journalTemplateName,journalBatchName,postingDate,newDocNoPerLine,gateway,orderNoInDescription'.Split(',');
+        // The report reads its options by the source expression of each request page field, not by the control name.
+        FieldNames := 'GenJournalLine."Journal Template Name",GenJournalLine."Journal Batch Name",PostingDate,DocNoPerLine,Gateway,OrderNoInDescription'.Split(',');
         Xml.Append('<?xml version="1.0" standalone="yes"?><ReportParameters name="Suggest Shopify Payments" id="30118"><Options>');
         for Index := 1 to OptionNames.Count() do
             if Options.Get(OptionNames.Get(Index), Token) then begin
                 Value := Token.AsValue().AsText();
-                Xml.Append('<Field name="' + FieldNames.Get(Index) + '">' + TypeHelper.HtmlEncode(Value) + '</Field>');
+                FieldName := FieldNames.Get(Index);
+                Xml.Append('<Field name="' + TypeHelper.HtmlEncode(FieldName) + '">' + TypeHelper.HtmlEncode(Value) + '</Field>');
             end;
         ViewText := Transactions.GetView(false);
         Xml.Append('</Options><DataItems><DataItem name="OrderTransaction">' + TypeHelper.HtmlEncode(ViewText) + '</DataItem></DataItems></ReportParameters>');

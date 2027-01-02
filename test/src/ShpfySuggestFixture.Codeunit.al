@@ -68,6 +68,7 @@ codeunit 97562 "Shpfy Suggest Fixture ori"
         InsertTransaction(3400004, 'CARD', CreateDateTime(20261126D, 120000T));
         InsertTransaction(3400005, 'FAIL', CreateDateTime(20261126D, 120000T));
         InsertTransaction(3400006, 'COMMIT', CreateDateTime(20261126D, 120000T));
+        InsertTransaction(3400007, 'SILENT', CreateDateTime(20261126D, 120000T));
         InsertTransaction(3400008, 'CARD', CreateDateTime(20261126D, 120000T));
         InsertTransaction(3400009, 'CARD', CreateDateTime(20261126D, 120000T));
         Ledger.Init();

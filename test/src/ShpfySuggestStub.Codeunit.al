@@ -54,6 +54,8 @@ codeunit 97561 "Shpfy Suggest Stub ori"
                 Line.Insert();
                 if Transactions.Gateway = 'FAIL' then
                     Error(FailureLbl);
+                if Transactions.Gateway = 'SILENT' then
+                    Error('');
                 if Transactions.Gateway = 'COMMIT' then
                     Commit();
             until Transactions.Next() = 0;

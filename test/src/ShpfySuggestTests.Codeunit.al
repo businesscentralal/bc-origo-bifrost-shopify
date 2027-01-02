@@ -4,6 +4,7 @@ using Microsoft.Finance.GeneralLedger.Journal;
 using Microsoft.Integration.Shopify;
 using Origo.Bifrost;
 using System.TestLibraries.Utilities;
+using System.Utilities;
 
 /// <summary>Issue #34: public dispatcher coverage of mock-only payment suggestions and atomic refusals.</summary>
 codeunit 97560 "Shpfy Suggest Tests ori"
@@ -167,14 +168,28 @@ codeunit 97560 "Shpfy Suggest Tests ori"
     [Test]
     procedure AC04_FailureRollsBack()
     begin
-        AssertRefusal('{"journalTemplateName":"BIFT34","journalBatchName":"DEFAULT","postingDate":"2026-11-26","shopCode":"BIFT34","gateway":"FAIL","expectedCount":1}', 'BusinessCentralError', 'connector');
+        AssertRefusal('{"journalTemplateName":"BIFT34","journalBatchName":"DEFAULT","postingDate":"2026-11-26","shopCode":"BIFT34","gateway":"FAIL","expectedCount":1}', 'BusinessCentralError', '');
     end;
 
     /// <summary>AC04_CommitIsRefused: typed refusal before any journal change.</summary>
     [Test]
     procedure AC04_CommitIsRefused()
     begin
-        AssertRefusal('{"journalTemplateName":"BIFT34","journalBatchName":"DEFAULT","postingDate":"2026-11-26","shopCode":"BIFT34","gateway":"COMMIT","expectedCount":1}', 'BusinessCentralError', 'connector');
+        AssertRefusal('{"journalTemplateName":"BIFT34","journalBatchName":"DEFAULT","postingDate":"2026-11-26","shopCode":"BIFT34","gateway":"COMMIT","expectedCount":1}', 'BusinessCentralError', '');
+    end;
+
+    /// <summary>#135 AC3: a failure without any error text says so, in English.</summary>
+    [Test]
+    procedure SilentFailureSaysNoReason()
+    begin
+        CheckSilentFailure(1033, 'The Shopify payment suggestion failed: Business Central gave no reason. Journal lines from this run were rolled back.');
+    end;
+
+    /// <summary>#135 AC3: a failure without any error text says so, in Icelandic.</summary>
+    [Test]
+    procedure SilentFailureSaysNoReasonIcelandic()
+    begin
+        CheckSilentFailure(1039, 'Tillaga að Shopify greiðslum mistókst: Business Central gaf enga ástæðu. Færslur í bók úr þessari keyrslu voru afturkallaðar.');
     end;
 
     /// <summary>AC03: expectedCount is mandatory even for an empty selection.</summary>
@@ -251,6 +266,19 @@ codeunit 97560 "Shpfy Suggest Tests ori"
         Fixture.Remove();
     end;
 
+    local procedure CheckSilentFailure(LanguageId: Integer; ExpectedError: Text)
+    var
+        Response: JsonObject;
+    begin
+        Fixture.Seed();
+        Response := ExecuteInLanguage('{"journalTemplateName":"BIFT34","journalBatchName":"DEFAULT","postingDate":"2026-11-26","shopCode":"BIFT34","gateway":"SILENT","expectedCount":1}', LanguageId);
+        Assert.AreEqual('BusinessCentralError', ReadText(Response, 'code'), 'Silent failure code.');
+        Assert.AreEqual(ExpectedError, ReadText(Response, 'error'), 'Silent failure text.');
+        Assert.IsFalse(Response.Contains('parameter'), 'No parameter is named.');
+        Assert.AreEqual(1, LineCount(), 'The run is rolled back.');
+        Fixture.Remove();
+    end;
+
     local procedure AssertSuccess(Extra: Text; Count: Integer)
     var
         Response: JsonObject;
@@ -299,6 +327,28 @@ codeunit 97560 "Shpfy Suggest Tests ori"
     local procedure BaseRequest(Count: Integer): Text
     begin
         exit('{"journalTemplateName":"BIFT34","journalBatchName":"DEFAULT","postingDate":"2026-11-26","shopCode":"BIFT34","gateway":"CARD","expectedCount":' + Format(Count, 0, 9) + '}');
+    end;
+
+    local procedure ExecuteInLanguage(RequestText: Text; LanguageId: Integer) Response: JsonObject
+    var
+        Dispatcher: Codeunit "Dispatcher ori";
+        ResponseTempBlob: Codeunit "Temp Blob";
+        RequestContent: BigText;
+        ResponseContent: BigText;
+        ResponseStream: InStream;
+        ContentType: Text[100];
+        Version: Enum "Message Version ori";
+        EmptyTaskId: Guid;
+        MessageId: Guid;
+        ResponseTime: Duration;
+        ResponseText: Text;
+    begin
+        RequestContent.AddText(RequestText);
+        Dispatcher.EnqueueAndProcess("Message Type ori"::"Shopify.Transaction.SuggestPayments", Version, '', '', 'application/json', RequestContent, EmptyTaskId, LanguageId, MessageId, ResponseTempBlob, ContentType, ResponseTime, true);
+        ResponseTempBlob.CreateInStream(ResponseStream, TextEncoding::UTF8);
+        ResponseContent.Read(ResponseStream);
+        ResponseContent.GetSubText(ResponseText, 1);
+        Response.ReadFrom(ResponseText);
     end;
 
     local procedure ExecuteRaw(RequestText: Text) Response: JsonObject

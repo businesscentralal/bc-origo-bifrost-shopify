@@ -74,7 +74,7 @@ codeunit 73732063 "Suggest Payments Impl ori" implements "Msg Interface ori", "M
     var
         ContractMgt: Codeunit "Msg Contract Mgt ori";
     begin
-        Target.Add(ContractMgt.TargetEntry('Gen. Journal Batch', 'data.journalTemplateName, data.journalBatchName', 'An existing batch in a Cash Receipts template.'));
+        Target.Add(ContractMgt.TargetEntry('Gen. Journal Batch', 'data.journalTemplateName, data.journalBatchName', 'An existing batch in a Cash Receipts template that uses the Cash Receipt Journal page.'));
         exit(true);
     end;
 
@@ -85,7 +85,7 @@ codeunit 73732063 "Suggest Payments Impl ori" implements "Msg Interface ori", "M
     var
         ContractMgt: Codeunit "Msg Contract Mgt ori";
     begin
-        Parameters.Add(ContractMgt.Parameter('journalTemplateName', 'string', true, 'Existing Cash Receipts template name, 1 to 10 characters.'));
+        Parameters.Add(ContractMgt.Parameter('journalTemplateName', 'string', true, 'Existing journal template name, 1 to 10 characters. Its type must be Cash Receipts and its page must be Cash Receipt Journal (Page ID 255).'));
         Parameters.Add(ContractMgt.Parameter('journalBatchName', 'string', true, 'Existing journal batch name, 1 to 10 characters.'));
         Parameters.Add(ContractMgt.Parameter('postingDate', 'string', true, 'Required ISO date, YYYY-MM-DD.'));
         Parameters.Add(ContractMgt.Parameter('expectedCount', 'integer', true, 'Exact nonnegative eligible transaction count using the filters described in Notes.'));
@@ -93,9 +93,9 @@ codeunit 73732063 "Suggest Payments Impl ori" implements "Msg Interface ori", "M
         Parameters.Add(ContractMgt.Parameter('createdAtFrom', 'string', false, 'Inclusive ISO 8601 Created At lower bound.'));
         Parameters.Add(ContractMgt.Parameter('createdAtTo', 'string', false, 'Inclusive ISO 8601 Created At upper bound.'));
         Parameters.Add(ContractMgt.Parameter('gateway', 'string', false, 'Optional exact gateway, up to 30 characters.'));
-        Parameters.Add(ContractMgt.Parameter('startingDocumentNo', 'string', false, 'Optional starting document number, up to 20 characters; must contain a number.'));
-        Parameters.Add(ContractMgt.Parameter('newDocNoPerLine', 'boolean', false, 'New document number per line. Default false.'));
-        Parameters.Add(ContractMgt.Parameter('orderNoInDescription', 'boolean', false, 'Include order number in the description. Default false.'));
+        Parameters.Add(ContractMgt.Parameter('startingDocumentNo', 'string', false, 'Optional starting document number, up to 20 characters; must contain a number. Every new line gets it, or the first line when newDocNoPerLine is true. Without it the lines get the next number of the number series of the batch, or no number when the batch has no series.'));
+        Parameters.Add(ContractMgt.Parameter('newDocNoPerLine', 'boolean', false, 'New document number per line, counted up from startingDocumentNo or from the number series of the batch. Has no effect when there is neither. Default false.'));
+        Parameters.Add(ContractMgt.Parameter('orderNoInDescription', 'boolean', false, 'Show the Shopify order number in the description instead of the Shopify order ID. Default false.'));
         exit(true);
     end;
 
@@ -127,9 +127,9 @@ codeunit 73732063 "Suggest Payments Impl ori" implements "Msg Interface ori", "M
         Errors.Add(ContractMgt.ErrorEntry("Bifrost Error Code ori"::MissingParameter, 'Required parameter is missing.', 'Nothing changed.', 'Send the required parameter.'));
         Errors.Add(ContractMgt.ErrorEntry("Bifrost Error Code ori"::InvalidParameterFormat, 'Invalid or unknown parameter.', 'Nothing changed.', 'Read the parameter contract and use ISO dates or timestamps.'));
         Errors.Add(ContractMgt.ErrorEntry("Bifrost Error Code ori"::RecordNotFound, 'Journal template, batch or shop not found.', 'Nothing changed.', 'Read the relevant table using Data.Records.Get.'));
-        Errors.Add(ContractMgt.ErrorEntry("Bifrost Error Code ori"::PreconditionFailed, 'Expected count, template type or shop state does not match.', 'Nothing changed.', 'Use a Cash Receipts template, enabled shops and refresh the eligible count.'));
+        Errors.Add(ContractMgt.ErrorEntry("Bifrost Error Code ori"::PreconditionFailed, 'Expected count, template type, template page or shop state does not match.', 'Nothing changed.', 'Use a Cash Receipts template that uses the Cash Receipt Journal page, enabled shops and refresh the eligible count.'));
         Errors.Add(ContractMgt.ErrorEntry("Bifrost Error Code ori"::PermissionDenied, 'Permission to suggest payments is required.', 'Nothing changed.', 'Ask an administrator for SHOPIFY Full ori and journal permissions.'));
-        Errors.Add(ContractMgt.ErrorEntry("Bifrost Error Code ori"::BusinessCentralError, 'Connector run failed.', 'Journal writes made by this run were rolled back.', 'Correct the cause and refresh the eligible count before retrying.'));
+        Errors.Add(ContractMgt.ErrorEntry("Bifrost Error Code ori"::BusinessCentralError, 'The report failed. The text contains the error of Business Central, and no parameter is named.', 'Journal writes made by this run were rolled back.', 'Fix the cause in Business Central, refresh the eligible count and call again.'));
         exit(true);
     end;
 
@@ -200,7 +200,7 @@ codeunit 73732063 "Suggest Payments Impl ori" implements "Msg Interface ori", "M
     /// <returns>True; the chapter was supplied.</returns>
     procedure GetNotes(var Notes: Text): Boolean
     begin
-        Notes := 'Idempotent: transactions used on customer ledger entries or already present in any general journal are excluded. Count table 30133 with Type=Capture|Sale|Refund, Status=Success, Used=false and the same optional Shop, Gateway and Created At filters; exclude transaction IDs in table 81. A repeat with the refreshed expectedCount creates no duplicate lines. The count can exceed the resulting lines because connector business rules may skip transactions or split a payment. Dates use YYYY-MM-DD; Created At bounds use ISO 8601 timestamps and are inclusive. All selected shops must be enabled. The report is isolated with Codeunit.Run and explicit connector commits are refused; failure rolls back all lines from this run. SHOPIFY Full ori plus Microsoft journal and connector permissions are required.';
+        Notes := 'Idempotent: transactions used on customer ledger entries or already present in any general journal are excluded. Count table 30133 with Type=Capture|Sale|Refund, Status=Success, Used=false and the same optional Shop, Gateway and Created At filters; exclude transaction IDs in table 81. A repeat with the refreshed expectedCount creates no duplicate lines. The count can exceed the resulting lines because connector business rules may skip transactions or split a payment. Dates use YYYY-MM-DD; Created At bounds use ISO 8601 timestamps and are inclusive. All selected shops must be enabled. Document numbers: startingDocumentNo goes on every new line, or counts up from line to line when newDocNoPerLine is true; a number that grows past 20 characters fails the run. Without startingDocumentNo the lines get the next number of the number series of the batch and newDocNoPerLine counts up from it; a batch without a series gives lines without a document number. The number series itself is not used up. The report is isolated with Codeunit.Run and explicit connector commits are refused; failure rolls back all lines from this run. SHOPIFY Full ori plus Microsoft journal and connector permissions are required.';
         exit(true);
     end;
 
@@ -303,13 +303,18 @@ codeunit 73732063 "Suggest Payments Impl ori" implements "Msg Interface ori", "M
             Refuse(Argument, "Bifrost Error Code ori"::InvalidParameterFormat, 'createdAtTo');
             exit;
         end;
-        JnlTemplate.SetLoadFields(Type);
+        JnlTemplate.SetLoadFields(Type, "Page ID");
         if not JnlTemplate.Get(CopyStr(TemplateName, 1, 10)) then begin
             Refuse(Argument, "Bifrost Error Code ori"::RecordNotFound, 'journalTemplateName');
             exit;
         end;
         if JnlTemplate.Type <> JnlTemplate.Type::"Cash Receipts" then begin
             Refuse(Argument, "Bifrost Error Code ori"::PreconditionFailed, 'journalTemplateName');
+            exit;
+        end;
+        // With exactly one template on this page the report always writes to that one, so another template is refused.
+        if JnlTemplate."Page ID" <> Page::"Cash Receipt Journal" then begin
+            RefuseTemplatePage(Argument, JnlTemplate.Name);
             exit;
         end;
         if not Batch.Get(JnlTemplate.Name, CopyStr(BatchName, 1, 10)) then begin
@@ -363,7 +368,7 @@ codeunit 73732063 "Suggest Payments Impl ori" implements "Msg Interface ori", "M
         Commit();
         ClearLastError();
         if not Runner.Run() then begin
-            Refuse(Argument, "Bifrost Error Code ori"::BusinessCentralError, 'connector');
+            RefuseFailedRun(Argument, GetLastErrorText());
             exit;
         end;
         Response.Add('status', 'Success');
@@ -382,7 +387,6 @@ codeunit 73732063 "Suggest Payments Impl ori" implements "Msg Interface ori", "M
         NotFoundLbl: Label 'The record for parameter %1 was not found.', Comment = '%1 = parameter||is-IS=Færsla fyrir færibreytu %1 fannst ekki.';
         PreconditionLbl: Label 'Parameter %1 does not meet the preconditions: use a Cash Receipts template, an enabled shop and the exact eligible count.', Comment = '%1 = parameter||is-IS=Færibreytan %1 uppfyllir ekki forsendur: notaðu inngreiðslubók, virka verslun og nákvæman fjölda gildra færslna.';
         DeniedLbl: Label 'You do not have permission to suggest Shopify payments.', Comment = 'is-IS=Þú hefur ekki heimild til að leggja til Shopify greiðslur.';
-        FailedLbl: Label 'The Shopify payment suggestion failed. Journal lines from this run were rolled back.', Comment = 'is-IS=Tillaga að Shopify greiðslum mistókst. Færslur í bók úr þessari keyrslu voru afturkallaðar.';
         ExpectedLbl: Label 'a valid parameter matching the message contract', Comment = 'is-IS=gild færibreyta sem samsvarar samningi skilaboða';
         NextLbl: Label 'Read the message help, correct the parameter and refresh the eligible count before retrying.', Comment = 'is-IS=Lestu hjálp skilaboðanna, leiðréttu færibreytuna og endurnýjaðu fjölda gildra færslna áður en þú reynir aftur.';
         MessageText: Text;
@@ -398,10 +402,30 @@ codeunit 73732063 "Suggest Payments Impl ori" implements "Msg Interface ori", "M
                 MessageText := StrSubstNo(PreconditionLbl, Parameter);
             Code::PermissionDenied:
                 MessageText := DeniedLbl;
-            else
-                MessageText := FailedLbl;
         end;
         Argument.RespondWithError(Code, MessageText, Parameter, '', ExpectedLbl, NextLbl);
+    end;
+
+    local procedure RefuseTemplatePage(var Argument: Record "Message Argument ori"; TemplateName: Code[10])
+    var
+        TemplatePageLbl: Label 'Journal template %1 does not use the Cash Receipt Journal page.', Comment = '%1 = journal template name||is-IS=Sniðmát færslubókar %1 notar ekki síðuna Inngreiðslubók.';
+        TemplateExpectedLbl: Label 'a Cash Receipts template that uses the Cash Receipt Journal page', Comment = 'is-IS=sniðmát af tegundinni Inngreiðsla sem notar síðuna Inngreiðslubók';
+        TemplateNextLbl: Label 'Choose a journal template that uses the Cash Receipt Journal page (Page ID 255), then call again.', Comment = 'is-IS=Veldu sniðmát færslubókar sem notar síðuna Inngreiðslubók (síðukenni 255) og kallaðu aftur.';
+    begin
+        Argument.RespondWithError("Bifrost Error Code ori"::PreconditionFailed, StrSubstNo(TemplatePageLbl, TemplateName), 'journalTemplateName', TemplateName, TemplateExpectedLbl, TemplateNextLbl);
+    end;
+
+    // No request field is known to be the cause, so neither a parameter nor an expected value is named.
+    local procedure RefuseFailedRun(var Argument: Record "Message Argument ori"; Reason: Text)
+    var
+        FailedLbl: Label 'The Shopify payment suggestion failed: %1. Journal lines from this run were rolled back.', Comment = '%1 = error text from Business Central||is-IS=Tillaga að Shopify greiðslum mistókst: %1. Færslur í bók úr þessari keyrslu voru afturkallaðar.';
+        NoReasonLbl: Label 'Business Central gave no reason', Comment = 'is-IS=Business Central gaf enga ástæðu';
+        FailedNextLbl: Label 'Fix the cause in Business Central, refresh the eligible count and call again.', Comment = 'is-IS=Lagaðu orsökina í Business Central, endurnýjaðu fjölda gildra færslna og kallaðu aftur.';
+    begin
+        Reason := Reason.Trim().TrimEnd('.');
+        if Reason = '' then
+            Reason := NoReasonLbl;
+        Argument.RespondWithError("Bifrost Error Code ori"::BusinessCentralError, StrSubstNo(FailedLbl, Reason), '', '', '', FailedNextLbl);
     end;
 
     local procedure ReadText(var Argument: Record "Message Argument ori"; Request: JsonObject; ParameterName: Text; Required: Boolean; MaxLength: Integer; var Value: Text): Boolean
