@@ -3939,12 +3939,6 @@
           <note from="Developer" annotates="general" priority="2">is-IS=Þú hefur ekki heimild til að leggja til Shopify greiðslur.</note>
           <note from="Xliff Generator" annotates="general" priority="3">Codeunit Suggest Payments Impl ori - Method Refuse - NamedType DeniedLbl</note>
         </trans-unit>
-        <trans-unit id="Codeunit 3128270315 - Method 2962684526 - NamedType 751038299" size-unit="char" translate="yes" xml:space="preserve">
-          <source>The Shopify payment suggestion failed. Journal lines from this run were rolled back.</source>
-          <target>Tillaga að Shopify greiðslum mistókst. Færslur í bók úr þessari keyrslu voru afturkallaðar.</target>
-          <note from="Developer" annotates="general" priority="2">is-IS=Tillaga að Shopify greiðslum mistókst. Færslur í bók úr þessari keyrslu voru afturkallaðar.</note>
-          <note from="Xliff Generator" annotates="general" priority="3">Codeunit Suggest Payments Impl ori - Method Refuse - NamedType FailedLbl</note>
-        </trans-unit>
         <trans-unit id="Codeunit 3128270315 - Method 2962684526 - NamedType 4120398360" size-unit="char" translate="yes" xml:space="preserve">
           <source>a valid parameter matching the message contract</source>
           <target>gild færibreyta sem samsvarar samningi skilaboða</target>
@@ -3957,11 +3951,53 @@
           <note from="Developer" annotates="general" priority="2">is-IS=Lestu hjálp skilaboðanna, leiðréttu færibreytuna og endurnýjaðu fjölda gildra færslna áður en þú reynir aftur.</note>
           <note from="Xliff Generator" annotates="general" priority="3">Codeunit Suggest Payments Impl ori - Method Refuse - NamedType NextLbl</note>
         </trans-unit>
+        <trans-unit id="Codeunit 3128270315 - Method 298013788 - NamedType 751038299" size-unit="char" translate="yes" xml:space="preserve">
+          <source>The Shopify payment suggestion failed: %1. Journal lines from this run were rolled back.</source>
+          <target>Tillaga að Shopify greiðslum mistókst: %1. Færslur í bók úr þessari keyrslu voru afturkallaðar.</target>
+          <note from="Developer" annotates="general" priority="2">%1 = error text from Business Central||is-IS=Tillaga að Shopify greiðslum mistókst: %1. Færslur í bók úr þessari keyrslu voru afturkallaðar.</note>
+          <note from="Xliff Generator" annotates="general" priority="3">Codeunit Suggest Payments Impl ori - Method RefuseFailedRun - NamedType FailedLbl</note>
+        </trans-unit>
+        <trans-unit id="Codeunit 3128270315 - Method 298013788 - NamedType 1325842457" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Business Central gave no reason</source>
+          <target>Business Central gaf enga ástæðu</target>
+          <note from="Developer" annotates="general" priority="2">is-IS=Business Central gaf enga ástæðu</note>
+          <note from="Xliff Generator" annotates="general" priority="3">Codeunit Suggest Payments Impl ori - Method RefuseFailedRun - NamedType NoReasonLbl</note>
+        </trans-unit>
+        <trans-unit id="Codeunit 3128270315 - Method 298013788 - NamedType 2572614026" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Fix the cause in Business Central, refresh the eligible count and call again.</source>
+          <target>Lagaðu orsökina í Business Central, endurnýjaðu fjölda gildra færslna og kallaðu aftur.</target>
+          <note from="Developer" annotates="general" priority="2">is-IS=Lagaðu orsökina í Business Central, endurnýjaðu fjölda gildra færslna og kallaðu aftur.</note>
+          <note from="Xliff Generator" annotates="general" priority="3">Codeunit Suggest Payments Impl ori - Method RefuseFailedRun - NamedType FailedNextLbl</note>
+        </trans-unit>
+        <trans-unit id="Codeunit 3128270315 - Method 2448902723 - NamedType 1811063051" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Journal template %1 does not use the Cash Receipt Journal page.</source>
+          <target>Sniðmát færslubókar %1 notar ekki síðuna Inngreiðslubók.</target>
+          <note from="Developer" annotates="general" priority="2">%1 = journal template name||is-IS=Sniðmát færslubókar %1 notar ekki síðuna Inngreiðslubók.</note>
+          <note from="Xliff Generator" annotates="general" priority="3">Codeunit Suggest Payments Impl ori - Method RefuseTemplatePage - NamedType TemplatePageLbl</note>
+        </trans-unit>
+        <trans-unit id="Codeunit 3128270315 - Method 2448902723 - NamedType 983393152" size-unit="char" translate="yes" xml:space="preserve">
+          <source>a Cash Receipts template that uses the Cash Receipt Journal page</source>
+          <target>sniðmát af tegundinni Inngreiðsla sem notar síðuna Inngreiðslubók</target>
+          <note from="Developer" annotates="general" priority="2">is-IS=sniðmát af tegundinni Inngreiðsla sem notar síðuna Inngreiðslubók</note>
+          <note from="Xliff Generator" annotates="general" priority="3">Codeunit Suggest Payments Impl ori - Method RefuseTemplatePage - NamedType TemplateExpectedLbl</note>
+        </trans-unit>
+        <trans-unit id="Codeunit 3128270315 - Method 2448902723 - NamedType 1064480159" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Choose a journal template that uses the Cash Receipt Journal page (Page ID 255), then call again.</source>
+          <target>Veldu sniðmát færslubókar sem notar síðuna Inngreiðslubók (síðukenni 255) og kallaðu aftur.</target>
+          <note from="Developer" annotates="general" priority="2">is-IS=Veldu sniðmát færslubókar sem notar síðuna Inngreiðslubók (síðukenni 255) og kallaðu aftur.</note>
+          <note from="Xliff Generator" annotates="general" priority="3">Codeunit Suggest Payments Impl ori - Method RefuseTemplatePage - NamedType TemplateNextLbl</note>
+        </trans-unit>
         <trans-unit id="Codeunit 66941812 - Method 1665861916 - NamedType 1068406684" size-unit="char" translate="yes" xml:space="preserve">
           <source>The eligible transaction count changed. Refresh the count and retry.</source>
           <target>Fjöldi gildra færslna breyttist. Endurnýjaðu fjöldann og reyndu aftur.</target>
           <note from="Developer" annotates="general" priority="2">is-IS=Fjöldi gildra færslna breyttist. Endurnýjaðu fjöldann og reyndu aftur.</note>
           <note from="Xliff Generator" annotates="general" priority="3">Codeunit Suggest Payments Run ori - Method OnRun - NamedType ChangedLbl</note>
+        </trans-unit>
+        <trans-unit id="Codeunit 66941812 - Method 1533908585 - NamedType 4178684853" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Document number %1 is longer than %2 characters. Choose a starting document number with room for all the lines</source>
+          <target>Skjalanúmerið %1 er lengra en %2 stafir. Veldu upphafsnúmer skjals sem rúmar allar línurnar</target>
+          <note from="Developer" annotates="general" priority="2">%1 = document number, %2 = maximum length||is-IS=Skjalanúmerið %1 er lengra en %2 stafir. Veldu upphafsnúmer skjals sem rúmar allar línurnar</note>
+          <note from="Xliff Generator" annotates="general" priority="3">Codeunit Suggest Payments Run ori - Method SetDocumentNos - NamedType NoRoomErr</note>
         </trans-unit>
         <trans-unit id="EnumExtension 1797064395 - EnumValue 3327462878 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve" al-object-target="Enum 1896130297">
           <source>Shopify.Company.Sync</source>
